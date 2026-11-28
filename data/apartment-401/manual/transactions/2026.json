@@ -1265,29 +1265,6 @@
     },
     {
       "faab": 0,
-      "id": "e6ac5b87-3443-48c7-9ae1-aedb3cd7d095",
-      "items": [
-        {
-          "fromSlug": null,
-          "playerId": "11577",
-          "toSlug": "eric-wong"
-        },
-        {
-          "fromSlug": "eric-wong",
-          "playerId": "4037",
-          "toSlug": null
-        }
-      ],
-      "kind": "waiver",
-      "ownerSlugs": [
-        "eric-wong"
-      ],
-      "timestamp": 1791359099987,
-      "vetoed": false,
-      "week": 5
-    },
-    {
-      "faab": 0,
       "id": "7075294d-3d35-4848-803e-dce28fced223",
       "items": [
         {
@@ -1304,6 +1281,29 @@
       "kind": "waiver",
       "ownerSlugs": [
         "isaac-edejer"
+      ],
+      "timestamp": 1791359099987,
+      "vetoed": false,
+      "week": 5
+    },
+    {
+      "faab": 0,
+      "id": "e6ac5b87-3443-48c7-9ae1-aedb3cd7d095",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "11577",
+          "toSlug": "eric-wong"
+        },
+        {
+          "fromSlug": "eric-wong",
+          "playerId": "4037",
+          "toSlug": null
+        }
+      ],
+      "kind": "waiver",
+      "ownerSlugs": [
+        "eric-wong"
       ],
       "timestamp": 1791359099987,
       "vetoed": false,
@@ -4161,6 +4161,24 @@
         "charlie-stoksik"
       ],
       "timestamp": 1795675524003,
+      "vetoed": false,
+      "week": 12
+    },
+    {
+      "faab": 0,
+      "id": "e9eff548-de62-4b5d-8276-b077510fec95",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "13296",
+          "toSlug": "eric-wong"
+        }
+      ],
+      "kind": "add",
+      "ownerSlugs": [
+        "eric-wong"
+      ],
+      "timestamp": 1795812928091,
       "vetoed": false,
       "week": 12
     }

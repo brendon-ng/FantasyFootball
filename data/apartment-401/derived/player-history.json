@@ -31045,6 +31045,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 2
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "eric-wong",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1795812928091,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 12
     }
   ],
   "13298": [

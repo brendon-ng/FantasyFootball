@@ -1541,6 +1541,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 11
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "josh-greenebaum",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1795839113749,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 12
     }
   ],
   "3257": [
@@ -2695,6 +2707,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 2
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "josh-greenebaum",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1795831229444,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 12
     }
   ],
   "4195": [
@@ -4545,6 +4569,19 @@
       "tradeId": "1403477335876845568",
       "type": "trade",
       "week": 1
+    },
+    {
+      "action": "trade",
+      "faabSpent": null,
+      "fromSlug": "josh-greenebaum",
+      "ownerSlug": "joe-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1795849073666,
+      "toSlug": "joe-gibbons",
+      "tradeId": "1432213309725097984",
+      "type": "trade",
+      "week": 12
     }
   ],
   "5892": [
@@ -7393,6 +7430,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 7
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "brendon-ng",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1795815650715,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 12
     }
   ],
   "8123": [
@@ -7534,6 +7583,18 @@
       "tradeId": "1419134860513087488",
       "type": "trade",
       "week": 7
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "josh-greenebaum",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1795831166657,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 12
     }
   ],
   "8129": [
@@ -9272,6 +9333,19 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 7
+    },
+    {
+      "action": "trade",
+      "faabSpent": null,
+      "fromSlug": "josh-greenebaum",
+      "ownerSlug": "joe-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1795849073666,
+      "toSlug": "joe-gibbons",
+      "tradeId": "1432213309725097984",
+      "type": "trade",
+      "week": 12
     }
   ],
   "9484": [
@@ -10495,6 +10569,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 11
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "josh-greenebaum",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1795839113749,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 12
     }
   ],
   "10218": [
@@ -11600,6 +11686,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "brendon-ng",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1795815635867,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 12
     }
   ],
   "11565": [
@@ -12277,6 +12375,19 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "trade",
+      "faabSpent": null,
+      "fromSlug": "josh-greenebaum",
+      "ownerSlug": "joe-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1795849073666,
+      "toSlug": "joe-gibbons",
+      "tradeId": "1432213309725097984",
+      "type": "trade",
+      "week": 12
     }
   ],
   "11610": [
@@ -15477,6 +15588,19 @@
       "tradeId": "1408648890504220672",
       "type": "trade",
       "week": 3
+    },
+    {
+      "action": "trade",
+      "faabSpent": null,
+      "fromSlug": "joe-gibbons",
+      "ownerSlug": "josh-greenebaum",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1795849073666,
+      "toSlug": "josh-greenebaum",
+      "tradeId": "1432213309725097984",
+      "type": "trade",
+      "week": 12
     }
   ],
   "12519": [
@@ -16456,6 +16580,19 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 12
+    },
+    {
+      "action": "trade",
+      "faabSpent": null,
+      "fromSlug": "joe-gibbons",
+      "ownerSlug": "josh-greenebaum",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1795849073666,
+      "toSlug": "josh-greenebaum",
+      "tradeId": "1432213309725097984",
+      "type": "trade",
+      "week": 12
     }
   ],
   "13276": [
@@ -16785,6 +16922,19 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 8
+    },
+    {
+      "action": "trade",
+      "faabSpent": null,
+      "fromSlug": "joe-gibbons",
+      "ownerSlug": "josh-greenebaum",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1795849073666,
+      "toSlug": "josh-greenebaum",
+      "tradeId": "1432213309725097984",
+      "type": "trade",
+      "week": 12
     }
   ],
   "13296": [
