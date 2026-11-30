@@ -4181,6 +4181,29 @@
       "timestamp": 1795812928091,
       "vetoed": false,
       "week": 12
+    },
+    {
+      "faab": 0,
+      "id": "b0a7cf99-91e0-4103-b1bb-ba1ad81842e9",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "10213",
+          "toSlug": "eric-wong"
+        },
+        {
+          "fromSlug": "eric-wong",
+          "playerId": "13269",
+          "toSlug": null
+        }
+      ],
+      "kind": "add",
+      "ownerSlugs": [
+        "eric-wong"
+      ],
+      "timestamp": 1795979431401,
+      "vetoed": false,
+      "week": 12
     }
   ]
 }

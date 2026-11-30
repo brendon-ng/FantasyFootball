@@ -1886,7 +1886,7 @@
     "birth_date": "1994-10-10",
     "full_name": "Marquez Valdes-Scantling",
     "position": "WR",
-    "team": "PIT",
+    "team": null,
     "years_exp": 8
   },
   "5094": {
@@ -2110,7 +2110,7 @@
     "birth_date": "1997-05-27",
     "full_name": "Daniel Jones",
     "position": "QB",
-    "team": null,
+    "team": "ATL",
     "years_exp": 7
   },
   "5872": {
@@ -2432,7 +2432,7 @@
     "birth_date": "1998-03-02",
     "full_name": "Tua Tagovailoa",
     "position": "QB",
-    "team": "ATL",
+    "team": null,
     "years_exp": 6
   },
   "6770": {
@@ -3188,7 +3188,7 @@
     "birth_date": "2000-02-19",
     "full_name": "Dameon Pierce",
     "position": "RB",
-    "team": null,
+    "team": "CHI",
     "years_exp": 4
   },
   "8130": {
@@ -3895,7 +3895,7 @@
     "birth_date": "2000-09-13",
     "full_name": "Jaleel McLaughlin",
     "position": "RB",
-    "team": "CLE",
+    "team": null,
     "years_exp": 3
   },
   "11533": {

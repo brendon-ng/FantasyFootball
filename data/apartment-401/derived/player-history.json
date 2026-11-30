@@ -26412,6 +26412,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 12
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "eric-wong",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1795979431401,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 12
     }
   ],
   "10218": [
@@ -30901,6 +30913,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 11
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "eric-wong",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1795979431401,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 12
     }
   ],
   "13274": [

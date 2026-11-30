@@ -39246,6 +39246,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "cassidy-pensa",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1795971416654,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 12
     }
   ],
   "8129": [
@@ -52177,6 +52189,20 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    }
+  ],
+  "13394": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "cassidy-pensa",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1795971416654,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 12
     }
   ],
   "13413": [
