@@ -2,13 +2,21 @@
  * Records the season odds over time — see `lib/odds-history.ts` for the format
  * and the rules, and `.github/workflows/odds.yml` for when this runs.
  *
- *   node scripts/odds.ts record --out=.odds-history [--push] [--max-minutes=340] [--league=<slug>]
+ *   node scripts/odds.ts record --out=.odds-history [--push] [--hold] [--max-minutes=340] [--league=<slug>]
  *   LEAGUE=<slug> node scripts/odds.ts sample
  *
  * `record` is the watcher. It reads the NFL's clock once a minute, decides per
  * league whether a sample is due, and stays alive only while football that
  * matters is being played or is about to be; otherwise it takes whatever quiet
  * samples are due and exits, and the next cron run picks up.
+ *
+ * `--hold` keeps it alive through the quiet stretches too, until
+ * `--max-minutes`, for as long as some league has a season to record. The
+ * workflow runs it that way and then starts its own successor, because GitHub
+ * runs a 15-minute cron so rarely that "the next cron run picks up" turned out
+ * to mean hours, and a kickoff missed is a window that cannot be recorded
+ * afterwards. Quiet, it polls the NFL clock every five minutes rather than
+ * every one.
  *
  * `sample` computes ONE league's odds and prints them as JSON. It is always a
  * CHILD PROCESS, for two reasons:
@@ -280,6 +288,8 @@ async function nflGames(): Promise<NflGame[] | null> {
 const STAY_FOR_KICKOFF_SECONDS = 75 * 60;
 /** Two windows this close together are one: a job boundary, not a break in play. */
 const WINDOW_JOIN_SECONDS = 15 * 60;
+/** Under `--hold` with no football near, how often to look at the NFL clock. */
+const QUIET_POLL_SECONDS = 5 * 60;
 /** Commit at most this often while live; always on exit. */
 const PUSH_EVERY_SECONDS = 5 * 60;
 
@@ -291,6 +301,12 @@ interface LeagueState {
   starterTeams: Record<string, number> | null;
   lastSampleAt: number;
   wasActive: boolean;
+  /**
+   * Whether this league has a season worth staying up for. Only a definitive
+   * answer changes it — "no live season" or "nothing left to play" clears it,
+   * a recorded sample sets it — so a transient outage does not end a hold.
+   */
+  live: boolean;
 }
 
 function readJson<T>(path: string): T | null {
@@ -453,15 +469,27 @@ async function record() {
   const out = arg("out") ?? ".odds-history";
   const pushing = flag("push");
   const once = flag("once");
+  const hold = flag("hold");
   const deadline = now() + Number(arg("max-minutes") ?? 340) * 60;
   const states = leagues().map(
-    (slug): LeagueState => ({ slug, season: null, index: null, weeks: new Map(), starterTeams: null, lastSampleAt: 0, wasActive: false }),
+    (slug): LeagueState => ({
+      slug,
+      season: null,
+      index: null,
+      weeks: new Map(),
+      starterTeams: null,
+      lastSampleAt: 0,
+      wasActive: false,
+      live: false,
+    }),
   );
   // Seed each league from its newest recorded season, so the hourly quiet
   // cadence survives across runs.
   for (const st of states) {
     const seasons = readJson<OddsLeagueIndex>(join(out, st.slug, "index.json"))?.seasons ?? [];
     if (seasons.length) loadSeason(out, st, seasons[seasons.length - 1]);
+    // A recorded season is reason enough to hold until the first sample says otherwise.
+    st.live = st.season != null;
   }
   let lastPush = now();
   let dirty = false;
@@ -487,12 +515,14 @@ async function record() {
       if (due || closing) {
         const s = await runSample(st.slug);
         if (s.status === "ok") {
+          st.live = true;
           const stored = apply(out, st, s, activity > 0, closing);
           dirty = true;
           log(`${st.slug} w${s.week} activity=${activity} every ${interval}m ${stored ? "STORED" : "unchanged"}`);
         } else {
           log(`${st.slug} idle: ${s.reason}`);
           st.lastSampleAt = t;
+          if (s.reason === "no live season" || s.reason === "nothing left to play") st.live = false;
         }
       }
       // Recomputed after the sample, which may have just learned the starters.
@@ -505,15 +535,17 @@ async function record() {
     }
 
     const nextKickoff = Math.min(...games.filter((g) => !g.done && !g.inProgress && g.start > t).map((g) => g.start));
-    const stay =
-      !once && now() < deadline && (onField.length > 0 || nextKickoff - t <= STAY_FOR_KICKOFF_SECONDS);
+    const football = onField.length > 0 || nextKickoff - t <= STAY_FOR_KICKOFF_SECONDS;
+    const stay = !once && now() < deadline && (football || (hold && states.some((st) => st.live)));
     if (dirty && (!stay || now() - lastPush >= PUSH_EVERY_SECONDS)) {
       push(out, pushing);
       lastPush = now();
       dirty = false;
     }
     if (!stay) break;
-    await new Promise((r) => setTimeout(r, Math.max(5, 60 - (now() - t)) * 1000));
+    // Quiet under --hold: look again in five minutes, never past the deadline.
+    const tick = football ? 60 : Math.min(QUIET_POLL_SECONDS, Math.max(0, deadline - now()));
+    await new Promise((r) => setTimeout(r, Math.max(5, tick - (now() - t)) * 1000));
   }
   if (dirty) push(out, pushing);
 }

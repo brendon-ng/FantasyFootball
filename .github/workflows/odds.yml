@@ -4,23 +4,42 @@ name: Record season odds
 # onto the orphan `odds-history` branch. See lib/odds-history.ts for the format
 # and the sampling rules, and scripts/odds.ts for the recorder.
 #
-# EVERY 15 MINUTES, BUT MOST RUNS DO ALMOST NOTHING. The recorder samples each
-# league hourly when no football is on, and exits as soon as it has; a run in
-# quiet time is a checkout and a few seconds of Node. When a league's starters
-# are on the field — or a kickoff is within 75 minutes — it STAYS UP and samples
-# as often as once a minute, for up to 5h40m, and the next queued run carries on
-# from there. The NFL's own clock decides, read from Sleeper's scores feed, so a
-# Wednesday, Friday or Saturday game needs nothing here.
+# A RELAY, NOT A CRON JOB. Each run holds for 5h40m (`--hold`): it samples each
+# league hourly when nothing is on, and as often as once a minute while a
+# league's starters are playing or a kickoff is within 75 minutes. When it ends
+# it STARTS ITS OWN SUCCESSOR, so the watch is continuous for as long as a
+# season has something left to record.
 #
-# Off the quarter-hour (:07, :22, …) because GitHub delays cron runs that land
-# on :00 the most, and a run that starts late at kickoff costs the first
-# minutes of a game.
+# WHY NOT JUST CRON. GitHub runs scheduled workflows best-effort, and for this
+# repo that has meant almost never at high frequency: in the first 21 hours this
+# workflow's 15-minute schedule fired ZERO times out of 84, and deploy.yml's
+# 15-minute game-window crons manage about two runs per Sunday out of 28. A
+# kickoff the recorder is not awake for is a window that can never be recorded
+# afterwards.
+#
+# WHY THE SUCCESSOR ACTUALLY RUNS. Events made with the workflow's own
+# GITHUB_TOKEN normally start nothing — GitHub suppresses that to prevent
+# recursion — but `workflow_dispatch` is the documented exception, and it is
+# not subject to the scheduler's throttling.
+#
+# THE CRON STAYS, as the restarter. If a run dies early or GitHub drops the
+# dispatch, whichever scheduled run eventually fires restarts the relay. Firing
+# more often would not help it fire at all.
+#
+# TWO GUARDS ON THE RELAY:
+# - A run that lasted under 20 minutes does not start a successor. Otherwise a
+#   recorder that crashes on start would restart itself every few seconds,
+#   forever. In the offseason the recorder exits at once (no league has a
+#   season), so the relay stops by itself and the cron checks in.
+# - A CANCELLED run does not start one, so cancelling the running job in the
+#   Actions tab stops the relay. Setting the repository variable ODDS_RELAY to
+#   `off` stops it for good, until the variable changes.
 #
 # THE ONE WRITER. `cancel-in-progress: false` with a concurrency group means a
-# long watch is never interrupted and at most one run waits behind it — so the
-# recorder's force-push of the day's amended commit can never race another.
-# Runs that pile up behind a long Sunday watch are CANCELLED by GitHub, which is
-# expected; only the newest waits.
+# run is never interrupted and at most one waits behind it — so the recorder's
+# force-push of the day's amended commit can never race another. A dispatched
+# successor and a cron run waiting at the same time collapse to one: GitHub
+# cancels the older pending run, which is expected.
 #
 # NO npm ci: the recorder and everything it imports are dependency-free
 # TypeScript that Node runs directly.
@@ -31,11 +50,14 @@ name: Record season odds
 
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    # Off the hour (:07, :37): GitHub delays runs that land on :00 the most.
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  # To start the next run in the relay.
+  actions: write
 
 concurrency:
   group: odds
@@ -46,6 +68,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
+      - name: Note the start time
+        run: echo "STARTED_AT=$(date +%s)" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
@@ -66,4 +91,19 @@ jobs:
           fi
 
       - name: Record
-        run: node --no-warnings scripts/odds.ts record --out=.odds-history --push --max-minutes=340
+        run: node --no-warnings scripts/odds.ts record --out=.odds-history --push --hold --max-minutes=340
+
+      # Runs after a failure too: a recorder that crashed four hours in should
+      # still hand over. Not after a cancel — that is how a person stops it.
+      - name: Start the next run
+        if: ${{ (success() || failure()) && vars.ODDS_RELAY != 'off' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          elapsed=$(( $(date +%s) - STARTED_AT ))
+          if [ "$elapsed" -lt 1200 ]; then
+            echo "Ran ${elapsed}s, under 20 minutes: not starting a successor."
+            exit 0
+          fi
+          gh workflow run odds.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
+          echo "Started the next run after ${elapsed}s."

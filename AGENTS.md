@@ -1946,7 +1946,9 @@ shared time axis. Linked from under the standings' odds columns; NOT IN THE
 NAV, for the same reason as `/lab`.
 
 THERE IS NO SERVER, SO A WORKFLOW RECORDS IT. `.github/workflows/odds.yml` runs
-`scripts/odds.ts record` every 15 minutes and writes to an ORPHAN BRANCH,
+`scripts/odds.ts record --hold` as a RELAY — each run stays up 5h40m and then
+dispatches its own successor, with an hourly cron only as the restarter (see
+Automation for why) — and writes to an ORPHAN BRANCH,
 `odds-history`, which the browser reads straight off `raw.githubusercontent.com`
 (gzipped, `access-control-allow-origin: *`, five-minute cache). Not `main`: a
 Sunday writes every few minutes, which would bury the real history and race
@@ -2770,16 +2772,30 @@ on the matchup page has been deleted rather than reworded.
 
 ## Automation
 
-Three workflows, all free — Actions minutes are unlimited on public repos, and
+Four workflows, all free — Actions minutes are unlimited on public repos, and
 this repo is public. If it ever goes private, thin the game-window crons: the
 current config is ~500 builds/month and would eat most of the 2,000-minute
-free tier.
+free tier — and turn the odds relay off (`ODDS_RELAY=off`), which alone is a
+runner most of the day through the season.
 
 | Workflow | Cadence | Does |
 | --- | --- | --- |
 | `deploy.yml` | push + every 15 min in NFL game windows, else 6-hourly | build & publish; bakes in-progress Sleeper data |
 | `archive.yml` | daily, 08:00 UTC | `sync` + the current ESPN season + `derive` + `import:player-teams`, commits only if something newly finalized |
 | `keepalive.yml` | 3rd of each month | commits a timestamp so cron workflows are never auto-disabled |
+| `odds.yml` | a relay: each run holds 5h40m, then starts the next; hourly cron restarts it | records the season odds to the `odds-history` branch |
+
+GITHUB'S CRON IS BEST-EFFORT, AND HERE IT BARELY RUNS. Measured, not assumed:
+the odds workflow's 15-minute cron fired 0 times in its first 21 hours (84
+due); deploy.yml's 15-minute game-window crons land about 2 runs a Sunday out
+of 28; the 6-hourly baseline and archive's 08:00 arrive late by up to half a
+day. GitHub documents that scheduled runs are delayed under load and may be
+dropped, and high-frequency schedules fare worst. Nothing in these files
+causes it, and a paid plan buys minutes and runners, not scheduler priority.
+So anything that MUST run on time does not rely on cron: the odds recorder
+relays itself through `workflow_dispatch`, the one event the workflow's own
+`GITHUB_TOKEN` is allowed to start. Deploys can afford to be late — live data
+loads in the browser — and the archive is idempotent.
 
 `archive.yml` is DAILY BECAUSE IT IS IDEMPOTENT — a run with nothing newly
 finalized produces no commit, so most days it only proves there was nothing to
