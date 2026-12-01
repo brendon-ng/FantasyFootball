@@ -164,6 +164,57 @@ const kickoffLabel = (t: number): string => {
   return `${day} ${h % 12 || 12}${h < 12 ? "a" : "p"}`;
 };
 
+
+/** A range up to this many weeks loads every stored point; wider ranges use the thinned season series. */
+const FULL_RES_WEEKS = 4;
+
+/**
+ * Every stored point of the given weeks, merged — null until ALL have loaded,
+ * so the chart never draws one week at full resolution beside another at the
+ * season's. Cached per file for the life of the page: a week file only grows
+ * at its end, and a reader brushing back and forth should not refetch.
+ */
+function useWeekPoints(base: string, weeks: readonly number[]): OddsPoint[] | null {
+  const [files, setFiles] = useState<Record<string, OddsPoint[] | "missing">>({});
+  const key = weeks.join(",");
+  useEffect(() => {
+    let cancelled = false;
+    for (const w of weeks) {
+      const url = `${base}/${weekFile(w)}`;
+      if (files[url]) continue;
+      fetch(url, { cache: "no-cache" })
+        .then((r) => (r.ok ? (r.json() as Promise<OddsWeekFile>) : null))
+        .then((f) => {
+          if (!cancelled) setFiles((prev) => ({ ...prev, [url]: f?.points ?? "missing" }));
+        })
+        .catch(() => {
+          if (!cancelled) setFiles((prev) => ({ ...prev, [url]: "missing" }));
+        });
+    }
+    return () => {
+      cancelled = true;
+    };
+    // `key` stands in for `weeks`; `files` is read only to skip what is cached.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [base, key]);
+  return useMemo(() => {
+    if (!weeks.length) return null;
+    const loaded = weeks.map((w) => files[`${base}/${weekFile(w)}`]);
+    if (loaded.some((f) => f == null || f === "missing")) return null;
+    return (loaded as OddsPoint[][]).flat().sort((a, b) => a[0] - b[0]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [files, base, key]);
+}
+
+function rangeLabel(span: { a: number; b: number } | null, custom: { from: number; to: number } | null, all: boolean): string {
+  if (custom) {
+    const d = (t: number) => new Date(t * 1000).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric" });
+    return `${d(custom.from)} – ${d(custom.to)}`;
+  }
+  if (span) return span.a === span.b ? `Week ${span.a}` : `Weeks ${span.a}–${span.b}`;
+  return all ? "Whole season" : "";
+}
+
 // ------------------------------------------------------------------ the page
 
 export function OddsHistory({
@@ -242,28 +293,84 @@ function SeasonOdds({
 }) {
   const T = index.teams.length;
   const weeks = index.weeks;
-  const [range, setRange] = useUrlState(
-    "week",
-    ["season", ...weeks.map((w) => String(w.week))],
-    "season",
-  );
-  const week = range === "season" ? null : Number(range);
-  const weekLoad = useJson<OddsWeekFile>(week != null ? `${base}/${weekFile(week)}` : null);
-
-  // ---- the domain: the whole season, or one week at full resolution
+  const [cursor, setCursor] = useState<number | null>(null);
+  const [hover, setHover] = useState<number | null>(null);
   const end = Math.max(index.checkedAt, index.points[index.points.length - 1]?.[0] ?? 0);
+  const seasonFrom = Math.min(index.points[0]?.[0] ?? end - 1, weeks[0]?.from ?? Infinity);
+  /** Where each week starts, then the end — `bounds[i]..bounds[i+1]` is week i. */
+  const bounds = useMemo(() => [...weeks.map((w) => w.from), end], [weeks, end]);
+
+  // ---- the range: the season, a run of weeks (in the URL), or a brushed span
+  //
+  // `?week=12` and `?week=10-12`. A brushed span that is not whole weeks lives
+  // in state only — it is a moment of exploring, not something to share — and
+  // a brushed span that IS whole weeks becomes the URL form, which is what the
+  // brush's snapping is for.
+  const allowed = useMemo(() => {
+    const out = ["season"];
+    for (const a of weeks) for (const b of weeks) if (b.week >= a.week) out.push(a.week === b.week ? `${a.week}` : `${a.week}-${b.week}`);
+    return out;
+  }, [weeks]);
+  const [range, setRange] = useUrlState("week", allowed, "season");
+  const [custom, setCustom] = useState<{ from: number; to: number } | null>(null);
+  const span = useMemo(() => {
+    if (custom || range === "season") return null;
+    const [a, b = a] = range.split("-").map(Number);
+    return { a, b };
+  }, [custom, range]);
+
   const domain = useMemo((): { from: number; to: number } => {
-    if (week == null) return { from: index.points[0]?.[0] ?? end - 1, to: end };
-    const i = weeks.findIndex((w) => w.week === week);
-    const next = weeks[i + 1];
-    return { from: weeks[i]?.from ?? end - 1, to: next ? next.from : end };
-  }, [week, weeks, index.points, end]);
-  // Full-resolution points once the week has loaded; the thinned season series until then.
-  const points =
-    week != null && weekLoad.status === "ok" ? weekLoad.data.points : index.points;
+    if (custom) return custom;
+    if (!span) return { from: seasonFrom, to: end };
+    const ia = weeks.findIndex((w) => w.week === span.a);
+    const ib = weeks.findIndex((w) => w.week === span.b);
+    return { from: bounds[ia] ?? seasonFrom, to: bounds[ib + 1] ?? end };
+  }, [custom, span, weeks, bounds, seasonFrom, end]);
+
+  const selectSeason = useCallback(() => {
+    setCustom(null);
+    setRange("season");
+    setCursor(null);
+  }, [setRange]);
+  const selectWeeks = useCallback(
+    (a: number, b: number) => {
+      setCustom(null);
+      setRange(a === b ? `${a}` : `${Math.min(a, b)}-${Math.max(a, b)}`);
+      setCursor(null);
+    },
+    [setRange],
+  );
+  /** From the brush. Whole weeks become the URL form; anything else stays a custom span. */
+  const selectSpan = useCallback(
+    (from: number, to: number) => {
+      const ia = bounds.indexOf(from);
+      const ib = bounds.indexOf(to);
+      if (from <= seasonFrom && to >= end) selectSeason();
+      else if (ia >= 0 && ib > ia) selectWeeks(weeks[ia].week, weeks[ib - 1].week);
+      else {
+        setRange("season");
+        setCustom({ from, to });
+        setCursor(null);
+      }
+    },
+    [bounds, seasonFrom, end, weeks, selectSeason, selectWeeks, setRange],
+  );
+
+  // The weeks the range touches. Up to four load at FULL resolution; past
+  // that the thinned season series is already finer than the pixels.
+  const covered = useMemo(
+    () => weeks.filter((w, i) => w.from < domain.to && bounds[i + 1] > domain.from).map((w) => w.week),
+    [weeks, bounds, domain],
+  );
+  const fullRes = useWeekPoints(base, covered.length <= FULL_RES_WEEKS ? covered : []);
+  const points = fullRes ?? index.points;
   const axis = useMemo(
     () => gameTimeAxis(index.windows, domain.from, domain.to, QUIET_RATE),
     [index.windows, domain],
+  );
+  const seasonAxis = useMemo(
+    () => gameTimeAxis(index.windows, seasonFrom, end, QUIET_RATE),
+    [index.windows, seasonFrom, end],
   );
 
   // ---- teams, pins and colours
@@ -306,9 +413,7 @@ function SeasonOdds({
   );
 
   // ---- the linked crosshair and hover
-  const [cursor, setCursor] = useState<number | null>(null);
-  const [hover, setHover] = useState<number | null>(null);
-  const at = cursor != null ? pointAt(points, cursor) : (points[points.length - 1] ?? null);
+  const at = pointAt(points, cursor ?? domain.to);
 
   // A bye chart only where the format has byes at all.
   const charts = useMemo(
@@ -345,19 +450,27 @@ function SeasonOdds({
               onChange={(v) => onSeason(Number(v))}
             />
           ) : null}
-          <Segmented
-            label="Range"
-            value={range}
-            options={[
-              { value: "season", label: "Season" },
-              ...weeks.map((w) => ({ value: String(w.week), label: `W${w.week}`, hint: `Week ${w.week} at full resolution` })),
-            ]}
-            onChange={(v) => {
-              setRange(v);
-              setCursor(null);
-            }}
+          <WeekStrip
+            weeks={weeks.map((w) => w.week)}
+            span={span}
+            custom={custom != null}
+            onSeason={selectSeason}
+            onWeeks={selectWeeks}
           />
         </div>
+        <Brush
+          axis={seasonAxis}
+          bounds={bounds}
+          weeks={weeks.map((w) => w.week)}
+          windows={index.windows}
+          points={index.points}
+          teams={T}
+          pins={pins}
+          colorOf={colorOf}
+          domain={domain}
+          onSpan={selectSpan}
+          onWeek={(w) => selectWeeks(w, w)}
+        />
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Teams to compare">
           {orderedTeams.map(({ team, i }) => {
             const color = colorOf.get(i);
@@ -388,12 +501,17 @@ function SeasonOdds({
 
       <div className="px-4 pb-3 pt-2 sm:px-5">
         <div className="flex h-5 items-center text-[11px] tabular text-chalk-500">
-          {cursor != null ? momentLabel(cursor) : `Now · ${momentLabel(index.checkedAt)}`}
-          {week == null && weeks.length ? (
+          {cursor != null
+            ? momentLabel(cursor)
+            : domain.to >= end
+              ? `Now · ${momentLabel(index.checkedAt)}`
+              : momentLabel(domain.to)}
+          {weeks.length ? (
             <span className="ml-2 text-chalk-600">
-              · Week {weeks.filter((w) => w.from <= (cursor ?? end)).pop()?.week ?? weeks[0].week}
+              · Week {weeks.filter((w) => w.from <= (cursor ?? domain.to)).pop()?.week ?? weeks[0].week}
             </span>
           ) : null}
+          <span className="ml-auto text-chalk-600">{rangeLabel(span, custom, covered.length === weeks.length)}</span>
         </div>
         <div ref={wrapRef} className="space-y-1">
           {width > 0
@@ -420,7 +538,7 @@ function SeasonOdds({
                 />
               ))
             : null}
-          {width > 0 ? <XAxis width={width} axis={axis} domain={domain} weeks={weeks} windows={index.windows} season={week == null} /> : null}
+          {width > 0 ? <XAxis width={width} axis={axis} domain={domain} weeks={weeks} windows={index.windows} season={covered.length > 2} /> : null}
         </div>
       </div>
       <p className="border-t border-ink-700 px-4 py-2.5 text-[11px] text-chalk-600 sm:px-5">
@@ -428,6 +546,245 @@ function SeasonOdds({
         kept whenever any team&apos;s figure moves half a point. Same simulation as the standings.
       </p>
     </Panel>
+  );
+}
+
+
+// ------------------------------------------------------------- range pickers
+
+/**
+ * Season, one week, or a run of weeks. TAP A WEEK, THEN ANOTHER, and the range
+ * between them is selected — the pattern of a date-range picker, because a
+ * second control for "to" doubles the chrome for something people do with two
+ * taps. Tapping a lone selected week again goes back to the season; from a
+ * range, a tap starts over. Shift-click extends from the last week tapped.
+ */
+function WeekStrip({
+  weeks,
+  span,
+  custom,
+  onSeason,
+  onWeeks,
+}: {
+  weeks: number[];
+  span: { a: number; b: number } | null;
+  custom: boolean;
+  onSeason: () => void;
+  onWeeks: (a: number, b: number) => void;
+}) {
+  const [anchor, setAnchor] = useState<number | null>(null);
+  const click = (w: number, shift: boolean) => {
+    if (shift && (anchor ?? span?.a) != null) return onWeeks(anchor ?? span!.a, w);
+    if (span && span.a === span.b) {
+      if (span.a === w) return onSeason();
+      return onWeeks(span.a, w);
+    }
+    setAnchor(w);
+    onWeeks(w, w);
+  };
+  const isSeason = !span && !custom;
+  return (
+    <div
+      role="group"
+      aria-label="Weeks to show — tap a week, then another for a range"
+      className="inline-flex h-9 max-w-full items-stretch gap-0.5 overflow-x-auto rounded-lg border border-ink-500 bg-ink-850 p-0.5"
+    >
+      <button
+        type="button"
+        aria-pressed={isSeason}
+        onClick={onSeason}
+        className={`shrink-0 rounded-md px-3 text-[13px] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-accent-dim ${
+          isSeason ? "bg-ink-600 text-chalk-100" : "text-chalk-500 hover:text-chalk-200"
+        }`}
+      >
+        Season
+      </button>
+      {weeks.map((w) => {
+        const on = !!span && w >= span.a && w <= span.b;
+        const edge = !!span && (w === span.a || w === span.b);
+        return (
+          <button
+            key={w}
+            type="button"
+            aria-pressed={on}
+            title={span && span.a === span.b && span.a !== w ? `Weeks ${Math.min(span.a, w)}–${Math.max(span.a, w)}` : `Week ${w}`}
+            onClick={(e) => click(w, e.shiftKey)}
+            className={`shrink-0 px-2 text-[13px] tabular transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-accent-dim ${
+              on
+                ? `${edge ? "bg-ink-600 text-chalk-100" : "bg-ink-700 text-chalk-200"} ${w === span!.a ? "rounded-l-md" : ""} ${w === span!.b ? "rounded-r-md" : ""}`
+                : "rounded-md text-chalk-500 hover:text-chalk-200"
+            }`}
+          >
+            W{w}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+const BRUSH_H = 40;
+/** A brushed edge this close to a week boundary lands on it, which is what makes "brush three weeks" land on exactly three weeks. */
+const SNAP_PX = 10;
+
+/**
+ * The whole season in miniature, with the shown range as a window over it.
+ *
+ * FOR ANY RANGE THE WEEK STRIP CANNOT SAY — a Sunday through the following
+ * Thursday, the last hour of a Monday night. Drag across empty space to draw a
+ * range, drag the window to move it, drag its edges to resize; a tap selects
+ * that week. Edges SNAP to week boundaries, so a range that is whole weeks
+ * becomes the shareable `?week=10-12` rather than an anonymous span.
+ *
+ * It draws the pinned teams' playoff odds, so the window can be put around a
+ * swing without first finding it in the big charts.
+ */
+function Brush({
+  axis,
+  bounds,
+  weeks,
+  windows,
+  points,
+  teams,
+  pins,
+  colorOf,
+  domain,
+  onSpan,
+  onWeek,
+}: {
+  axis: TimeAxis;
+  bounds: number[];
+  weeks: number[];
+  windows: ReadonlyArray<[number, number]>;
+  points: readonly OddsPoint[];
+  teams: number;
+  pins: number[];
+  colorOf: Map<number, string>;
+  domain: { from: number; to: number };
+  onSpan: (from: number, to: number) => void;
+  onWeek: (week: number) => void;
+}) {
+  const [ref, width] = useWidth<HTMLDivElement>();
+  const W = Math.max(1, width);
+  const px = useCallback((t: number) => axis.x(t) * W, [axis, W]);
+  const [drag, setDrag] = useState<{ mode: "new" | "l" | "r" | "pan"; origin: number; start: number; x0: number; x1: number } | null>(null);
+
+  const lines = useMemo(
+    () =>
+      pins.map((i) => {
+        let d = "";
+        for (const p of points) {
+          const v = valueAt(p, "playoffs", i, teams);
+          if (v == null) continue;
+          const x = px(p[0]).toFixed(1);
+          const y = (3 + (1 - v) * (BRUSH_H - 6)).toFixed(1);
+          d += d ? `H${x}V${y}` : `M${x} ${y}`;
+        }
+        return d ? `${d}H${W}` : "";
+      }),
+    [pins, points, teams, px, W],
+  );
+
+  const sel = drag ? { x0: Math.min(drag.x0, drag.x1), x1: Math.max(drag.x0, drag.x1) } : { x0: px(domain.from), x1: px(domain.to) };
+  const local = (e: React.PointerEvent) => Math.min(W, Math.max(0, e.clientX - e.currentTarget.getBoundingClientRect().left));
+  const snap = (x: number) => {
+    let best = x;
+    let dist = SNAP_PX;
+    for (const b of bounds) {
+      const d = Math.abs(px(b) - x);
+      if (d < dist) {
+        dist = d;
+        best = px(b);
+      }
+    }
+    return best;
+  };
+  const toTime = (x: number) => {
+    // An edge that snapped returns the boundary's EXACT time, so the parent
+    // can recognise whole weeks by equality.
+    const b = bounds.find((t) => Math.abs(px(t) - x) < 0.01);
+    return b ?? Math.round(axis.t(x / W));
+  };
+
+  return (
+    <div ref={ref} className="select-none">
+      {width > 0 ? (
+        <svg
+          width={W}
+          height={BRUSH_H}
+          className="block cursor-crosshair rounded-md"
+          style={{ touchAction: "none" }}
+          role="slider"
+          aria-label="Time range — drag to choose, drag the window to move it"
+          aria-valuetext={`${momentLabel(domain.from)} to ${momentLabel(domain.to)}`}
+          onPointerDown={(e) => {
+            const x = local(e);
+            e.currentTarget.setPointerCapture(e.pointerId);
+            const mode = Math.abs(x - sel.x0) < 8 ? "l" : Math.abs(x - sel.x1) < 8 ? "r" : x > sel.x0 && x < sel.x1 ? "pan" : "new";
+            setDrag({ mode, origin: x, start: x, x0: mode === "new" ? x : sel.x0, x1: mode === "new" ? x : sel.x1 });
+          }}
+          onPointerMove={(e) => {
+            if (!drag) return;
+            const x = local(e);
+            if (drag.mode === "new") setDrag({ ...drag, x1: x });
+            else if (drag.mode === "l") setDrag({ ...drag, x0: x });
+            else if (drag.mode === "r") setDrag({ ...drag, x1: x });
+            else {
+              const width = drag.x1 - drag.x0;
+              const shift = Math.min(W - drag.x1, Math.max(-drag.x0, x - drag.start));
+              setDrag({ ...drag, start: x, x0: drag.x0 + shift, x1: drag.x0 + shift + width });
+            }
+          }}
+          onPointerUp={(e) => {
+            if (!drag) return;
+            const x = local(e);
+            setDrag(null);
+            const lo = Math.min(drag.x0, drag.x1);
+            const hi = Math.max(drag.x0, drag.x1);
+            // A tap, not a drag: select the week under it.
+            if (Math.abs(x - drag.origin) < 4 && (drag.mode === "new" || drag.mode === "pan")) {
+              const t = axis.t(x / W);
+              const i = bounds.findIndex((b, k) => t >= b && t < (bounds[k + 1] ?? Infinity));
+              if (i >= 0 && i < weeks.length) onWeek(weeks[i]);
+              return;
+            }
+            const a = snap(lo);
+            const b = snap(hi);
+            if (b - a < 4) return;
+            onSpan(toTime(a), toTime(b));
+          }}
+          onPointerCancel={() => setDrag(null)}
+        >
+          <rect x={0} y={0} width={W} height={BRUSH_H} fill="#0b0b0e" />
+          {windows.map(([a, b]) => (
+            <rect key={a} x={px(a)} y={0} width={Math.max(1, px(b) - px(a))} height={BRUSH_H} fill="#16161b" />
+          ))}
+          {bounds.slice(1, -1).map((b) => (
+            <line key={b} x1={px(b)} x2={px(b)} y1={0} y2={BRUSH_H} stroke="#2a2a33" />
+          ))}
+          {lines.map((d, k) => (d ? <path key={pins[k]} d={d} fill="none" stroke={colorOf.get(pins[k])} strokeWidth={1.25} strokeOpacity={0.9} /> : null))}
+          {/* Everything outside the window is dimmed; the window itself is outlined with grab handles. */}
+          <rect x={0} y={0} width={Math.max(0, sel.x0)} height={BRUSH_H} fill="#08080a" fillOpacity={0.6} pointerEvents="none" />
+          <rect x={sel.x1} y={0} width={Math.max(0, W - sel.x1)} height={BRUSH_H} fill="#08080a" fillOpacity={0.6} pointerEvents="none" />
+          <rect
+            x={sel.x0 + 0.5}
+            y={0.5}
+            width={Math.max(1, sel.x1 - sel.x0 - 1)}
+            height={BRUSH_H - 1}
+            fill="none"
+            stroke="#b8b8c4"
+            strokeOpacity={0.7}
+            rx={3}
+            pointerEvents="none"
+          />
+          {[sel.x0, sel.x1].map((x, k) => (
+            <rect key={k} x={x - 2} y={BRUSH_H / 2 - 8} width={4} height={16} rx={2} fill="#f4f4f6" pointerEvents="none" />
+          ))}
+        </svg>
+      ) : (
+        <div style={{ height: BRUSH_H }} />
+      )}
+    </div>
   );
 }
 
@@ -658,10 +1015,13 @@ function XAxis({
   // Week labels across a season, kickoff labels inside a week — thinned so
   // they never collide.
   const raw = season
-    ? weeks.map((w, i) => {
-        const to = weeks[i + 1]?.from ?? domain.to;
-        return { x: (px(w.from) + px(to)) / 2, text: `W${w.week}`, tick: px(w.from) };
-      })
+    ? weeks
+        .map((w, i) => ({ w, from: w.from, to: weeks[i + 1]?.from ?? domain.to }))
+        .filter(({ from, to }) => to > domain.from && from < domain.to)
+        .map(({ w, from, to }) => {
+          const a = px(Math.max(from, domain.from));
+          return { x: (a + px(Math.min(to, domain.to))) / 2, text: `W${w.week}`, tick: a };
+        })
     : windows
         .filter(([a, b]) => b > domain.from && a < domain.to)
         .map(([a]) => ({ x: px(Math.max(a, domain.from)), text: kickoffLabel(a), tick: px(Math.max(a, domain.from)) }));

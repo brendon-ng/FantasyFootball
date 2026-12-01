@@ -1993,6 +1993,17 @@ shaded bands are the league's live windows, stored per league as
 `[kickoff, last seen live]`; two windows within 15 minutes are one, so a job
 boundary mid-game does not split a Sunday.
 
+THE RANGE IS PICKED TWO WAYS, one control each for the two things people do.
+The WEEK STRIP is a date-range picker: tap a week, tap another and the run
+between them is selected (`?week=10-12`; a lone `?week=12` still works), tap a
+lone week again for the season. The BRUSH under it is the whole season in
+miniature with the shown range as a window — drag to draw, drag the window to
+pan, drag an edge to resize, tap for that week. Its edges SNAP to week
+boundaries within 10px, and a brushed range that lands on whole weeks becomes
+the URL form; anything else is an unshareable span held in state, since it is
+exploration rather than a link. Up to four weeks load every stored point; past
+that the thinned season series is already finer than the pixels.
+
 EACH SAMPLE IS A CHILD PROCESS. The live providers cache fetches on the module
 for the life of a page — right in a browser, fatal in a process that watches
 all Sunday and would keep reading 1pm's game clock. A fresh process per sample
