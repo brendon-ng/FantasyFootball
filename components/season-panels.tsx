@@ -414,7 +414,7 @@ function StandingsLive({
           <Col className="w-5 shrink-0" hint="Standing, by wins then points for">
             #
           </Col>
-          <Col className="flex-1">Owner · Team name</Col>
+          <Col className="flex-1">Owner</Col>
           <Col className="w-16 shrink-0 text-right" hint="Regular-season wins-losses">
             W-L
           </Col>
@@ -458,11 +458,6 @@ function StandingsLive({
                 {(t.ownerSlugs?.length ? t.ownerSlugs : [t.ownerSlug])
                   .map((s) => ownerNames[s] ?? s)
                   .join(" & ")}
-                {t.teamName ? (
-                  <span className="ml-2 hidden text-[11px] text-chalk-600 sm:inline">
-                    {t.teamName}
-                  </span>
-                ) : null}
               </Link>
               <span className="tabular w-16 shrink-0 whitespace-nowrap text-right text-sm text-chalk-300">
                 {fmt.record(t.wins, t.losses, t.ties)}
