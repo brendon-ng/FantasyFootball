@@ -397,21 +397,14 @@ function StandingsLive({
   const rows = live.teams.slice().sort((a, b) => b.wins - a.wins || b.pointsFor - a.pointsFor);
 
   // One percentage per column, same math as the analyzer's Whole league panel.
-  // A team that never makes the playoffs has no title-if-in to show.
   const cell = (t: LiveTeam, key: "playoffs" | "champion" | "lastPlace") => {
     if (odds == null) return <Skeleton className="ml-auto h-4 w-12" />;
     const v = odds.get(t.rosterId)?.[key];
     if (v == null) return <span className="text-chalk-600">—</span>;
     return fmt.pct(v);
   };
-  const titleIfInCell = (t: LiveTeam) => {
-    if (odds == null) return <Skeleton className="ml-auto h-4 w-12" />;
-    const o = odds.get(t.rosterId);
-    if (!o || o.playoffs <= 0) return <span className="text-chalk-600">—</span>;
-    return fmt.pct(o.champion / o.playoffs);
-  };
 
-  // Four extra columns do not fit a phone, so the table keeps its width and
+  // Three extra columns do not fit a phone, so the table keeps its width and
   // scrolls sideways on mobile instead of squeezing — same wrapper as the
   // analyzer's Whole league panel.
   return (
@@ -426,7 +419,7 @@ function StandingsLive({
             W-L
           </Col>
           <Col
-            className="hidden w-20 shrink-0 text-right sm:block"
+            className="w-20 shrink-0 text-right"
             hint="Points For — total points scored so far this season"
           >
             PF
@@ -438,12 +431,6 @@ function StandingsLive({
               </Col>
               <Col className="w-[4.75rem] shrink-0 text-right" hint="Chance of winning the championship">
                 Title
-              </Col>
-              <Col
-                className="w-[4.75rem] shrink-0 text-right"
-                hint="Championship odds among the seasons they make the playoffs"
-              >
-                Title if in
               </Col>
               <Col
                 className="w-[4.75rem] shrink-0 text-right"
@@ -480,7 +467,7 @@ function StandingsLive({
               <span className="tabular w-16 shrink-0 whitespace-nowrap text-right text-sm text-chalk-300">
                 {fmt.record(t.wins, t.losses, t.ties)}
               </span>
-              <span className="tabular hidden w-20 shrink-0 text-right text-sm text-chalk-500 sm:block">
+              <span className="tabular w-20 shrink-0 text-right text-sm text-chalk-500">
                 {fmt.pts1(t.pointsFor)}
               </span>
               {showOdds ? (
@@ -490,9 +477,6 @@ function StandingsLive({
                   </span>
                   <span className="tabular w-[4.75rem] shrink-0 whitespace-nowrap text-right text-sm text-chalk-300">
                     {cell(t, "champion")}
-                  </span>
-                  <span className="tabular w-[4.75rem] shrink-0 whitespace-nowrap text-right text-sm text-chalk-300">
-                    {titleIfInCell(t)}
                   </span>
                   <span className="tabular w-[4.75rem] shrink-0 whitespace-nowrap text-right text-sm text-chalk-300">
                     {cell(t, "lastPlace")}

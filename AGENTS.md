@@ -1908,8 +1908,7 @@ percentages: Playoffs, Title, Title if in, Last place.
 THE SAME NUMBERS LIVE ON THE HOME PAGE, baked into the live standings rows —
 not a panel of their own. `useSeasonOdds` in `components/season-odds.tsx`
 runs the same simulation with no trade applied and returns the odds for
-`StandingsLive` to draw as four extra columns: Playoffs, Title, Title if in,
-Last place. Same simulation, same seed, same inputs, so the numbers agree
+`StandingsLive` to draw as three extra columns: Playoffs, Title, Last place. Same simulation, same seed, same inputs, so the numbers agree
 exactly with the analyzer's no-trade odds. Two differences, both deliberate:
 it reads the published projections, never the reader's overrides (odds baked
 into the standings with no way to see or change them should not silently vary
@@ -1920,7 +1919,7 @@ live distributions through `playoffFixed` on the simulation, the same override
 the regular `fixed` is for a regular week. The columns show only while the
 season is current and a week is left to play; once the final is scored there
 is nothing to simulate and they go away, leaving the standings as they were.
-Four extra columns do not fit a phone, so the standings table scrolls
+Three extra columns do not fit a phone, so the standings table scrolls
 sideways on mobile (`overflow-x-auto` + `max-sm:min-w-max`, the same wrapper
 as the analyzer's Whole league panel) instead of squeezing.
 
