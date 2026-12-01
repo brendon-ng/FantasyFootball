@@ -1709,8 +1709,8 @@ an invisible key reads as a bug however defensible the key is.
 `/trade-analyzer` weighs a hypothetical trade between two teams against the rest
 of the season: each team's best lineup every remaining week, its chance of
 winning each game, the points gained or lost over the regular season and the
-playoffs, and its odds of making the playoffs, of winning it all once in, and of
-winning it all from today. NOT IN THE NAV, for the reason `/lab` is not — do not
+playoffs, and its odds of making the playoffs, of winning it all once in, of
+winning it all from today, and of finishing last. NOT IN THE NAV, for the reason `/lab` is not — do not
 add it to `LINKS`.
 
 `lib/lineup.ts` and `lib/trade-sim.ts` are the model, pure and dependency-free so
@@ -1876,12 +1876,34 @@ standard deviation of projection / √11, which is `distribution(0, projected)` 
 z-score per team per week and "before" and "after" reuse it, so the difference is
 the trade rather than sampling noise of the same size. SEEDED, so a reload and a
 screenshot show the same numbers. Checked: across all simulations the field sums
-to exactly six playoff teams, two byes and one champion.
+to exactly six playoff teams, two byes, one champion and one last-place team.
 
 Seeding is wins (a tie half a win) then points for, a tied playoff game goes to
 the higher seed (bylaws 1.8.2), and the bracket is fixed rather than re-seeded:
 1 meets the winner of 4 v 5. Every other team's odds move too — a stronger rival
-is a harder schedule — which is what the Whole league panel shows.
+is a harder schedule — which is what the Whole league panel shows. Checked
+against the real brackets: all 13 seasons' round-1 pairings match this model,
+and every tied-wins group in the 2025 standings of all three leagues is ordered
+by points for. This holds because the current leagues have no divisions to
+privilege: Sleeper has none, and apartment-401's 2026 ESPN settings carry a
+single 10-team division ("610 Levering"). In the old multi-division ESPN years
+— den-ops 2020–21, apartment-401 2021 and 2024 — the platform seeded division
+winners first (a 7-7 division winner took seed 2 over a 9-5 team in 2024), so
+wins-then-points-for would NOT reproduce those seasons' seeds. Those years are
+history, not what the analyzer simulates, but the rule is not universal.
+
+LAST PLACE IS PLAYED OUT IN THE SAME 20,000 SEASONS, on the same draws — so a
+trade that saves a team from the toilet bowl shows up as a swing in that column,
+not as noise. Sleeper's anti-tournament is an inverted bracket: the loser of
+each game advances, the winner is safe, and the loser of the final finishes
+last, seeded worst-first so the worst regular-season teams take the byes. ESPN's
+consolation is a ladder instead: adjacent rungs play each round, the order is
+re-sorted by ladder wins, then by whether the team won its last game, then by
+seed, and the loser of the bottom pair in the final round finishes last. Both
+were checked against the real brackets — the 4- and 6-team Sleeper fields and
+the 4- and 6-team ESPN ladders — and each simulated season has exactly one last
+place, like exactly one champion. The Whole league panel carries all four
+percentages: Playoffs, Title, Title if in, Last place.
 
 A WEEK ALREADY UNDER WAY IS LOCKED TO THE TRADE. Once a matchup has points on the
 board, that week enters the simulation at each team's LIVE distribution — score

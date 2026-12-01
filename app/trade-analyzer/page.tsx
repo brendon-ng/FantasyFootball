@@ -46,7 +46,7 @@ export default async function TradeAnalyzerPage() {
       <p className="mt-1 max-w-2xl text-sm text-chalk-500">
         Put together a trade between two teams and see what it does to each of them: their best
         possible lineup every remaining week, their chance of winning each game, and their odds of
-        making the playoffs and winning it all. Nothing here is sent anywhere.
+        making the playoffs, winning it all, and finishing last. Nothing here is sent anywhere.
       </p>
     </div>
   );

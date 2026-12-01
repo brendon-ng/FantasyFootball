@@ -1,6 +1,7 @@
 /**
  * What a trade does to the rest of a season: every team's best lineup each week,
- * the chance of winning each game, and the odds of the playoffs and the title.
+ * the chance of winning each game, and the odds of the playoffs, the title —
+ * and of finishing last, in the toilet bowl.
  *
  * Pure and dependency-free — it ships to the browser and runs under plain
  * `node` against saved responses, which is how it was checked.
@@ -188,6 +189,30 @@ export interface SimInput {
   }>;
   /** Postseason weeks in order. */
   playoffWeeks: readonly number[];
+  /**
+   * How last place is decided among the teams that miss the playoffs.
+   *
+   * `"bracket"` (Sleeper): an inverted single-elimination bracket — the LOSER
+   * of each game advances, the winner is safe, and the loser of the final
+   * finishes last. It is seeded worst-first, so the worst regular-season team
+   * is its top seed and takes the byes, the mirror of the championship bracket
+   * where the best seeds do. A tied game goes to the higher toilet seed (the
+   * worse regular-season team), the championship tie rule applied to this
+   * seeding. Verified against the real brackets: a 4-team field pairs 7v10
+   * and 8v9; a 6-team field gives the two worst teams byes and pairs 7v10
+   * and 8v9 in round 1.
+   *
+   * `"ladder"` (ESPN): a consolation ladder — adjacent rungs play each round,
+   * and between rounds the order is re-sorted by ladder wins, then by whether
+   * the team won its last game, then by regular-season seed. The final round's
+   * pairs are placement games and the loser of the bottom pair finishes last.
+   * Verified against the real ladders: winners climb to the top of the order
+   * and losers fall, so a team that wins its losers' game climbs above a team
+   * that loses its winners' game.
+   *
+   * Defaults to `"bracket"`.
+   */
+  toilet?: "bracket" | "ladder";
   /** Per scenario: week -> roster id -> projected total. */
   means: ReadonlyArray<ReadonlyMap<number, ReadonlyMap<number, number>>>;
   playoffTeams: number;
@@ -201,6 +226,8 @@ export interface Odds {
   /** Top seeds that skip the first round. */
   bye: number;
   champion: number;
+  /** Finishes last: loses the toilet bowl (bracket) or the bottom rung (ladder). */
+  lastPlace: number;
 }
 
 /**
@@ -216,7 +243,10 @@ export interface Odds {
  *
  * Seeding is wins (a tie half a win) then points for, per the bylaws; a tied
  * playoff game goes to the higher seed. The bracket is fixed rather than
- * re-seeded, top seeds taking the byes: 1 meets the winner of 4 v 5.
+ * re-seeded, top seeds taking the byes: 1 meets the winner of 4 v 5. Last
+ * place is played out in the same simulated seasons, on the same draws — see
+ * `toilet` on the input — so its swing between scenarios is the trade, not
+ * sampling noise, and exactly one team finishes last per season.
  */
 export function simulate(input: SimInput): Array<Map<number, Odds>> {
   const { teams, regular, playoffWeeks, means, sims } = input;
@@ -265,6 +295,8 @@ export function simulate(input: SimInput): Array<Map<number, Odds>> {
   const made = Array.from({ length: S }, () => new Float64Array(T));
   const byes = Array.from({ length: S }, () => new Float64Array(T));
   const champ = Array.from({ length: S }, () => new Float64Array(T));
+  const last = Array.from({ length: S }, () => new Float64Array(T));
+  const toilet = input.toilet ?? "bracket";
 
   const rand = mulberry32(input.seed);
   const z = new Float64Array(K * T);
@@ -338,6 +370,97 @@ export function simulate(input: SimInput): Array<Map<number, Odds>> {
         alive = next;
       }
       if (alive[0] != null) champ[s][alive[0]]++;
+
+      // ---- last place, on the SAME draws as the championship above ----
+      // The teams that missed the playoffs, best first. Exactly one of them
+      // finishes last in every simulated season, so this column sums to 1
+      // across the field, like the champion column — checked, not assumed.
+      const missed = rank.slice(P);
+      if (missed.length === 1) {
+        last[s][missed[0]]++;
+      } else if (missed.length > 1 && toilet === "bracket") {
+        // Worst first: toilet seed 1 is the worst regular-season team, so the
+        // byes fall to the bottom of the standings — the mirror of the
+        // championship bracket, where the best seeds take them.
+        const toiletSeeds = [...missed].reverse();
+        const tSize = 2 ** Math.ceil(Math.log2(missed.length));
+        const tRounds = Math.log2(tSize);
+        const tRoundWeeks = Math.max(1, Math.floor(playoffWeeks.length / tRounds));
+        const tSeedOf = new Map<number, number>();
+        toiletSeeds.forEach((t, i) => tSeedOf.set(t, i + 1));
+        let tAlive: Array<number | null> = seedOrder(tSize).map((seed) =>
+          seed <= missed.length ? toiletSeeds[seed - 1] : null,
+        );
+        for (let r = 0; r < tRounds && tAlive.length > 1; r++) {
+          const next: Array<number | null> = [];
+          for (let i = 0; i < tAlive.length; i += 2) {
+            const a = tAlive[i];
+            const b = tAlive[i + 1];
+            if (a == null || b == null) {
+              next.push(a ?? b);
+              continue;
+            }
+            let sa = 0;
+            let sb = 0;
+            for (let w = 0; w < tRoundWeeks; w++) {
+              const k = regular.length + r * tRoundWeeks + w;
+              if (k >= K) break;
+              sa += score(k, a);
+              sb += score(k, b);
+            }
+            // LOSER ADVANCES: the lower score moves on and the higher score is
+            // safe. The team that advances out of the final is last — it lost
+            // every toilet game it played.
+            const advancer =
+              sa < sb || (sa === sb && tSeedOf.get(a)! < tSeedOf.get(b)!) ? a : b;
+            if (r === tRounds - 1) last[s][advancer]++;
+            next.push(advancer);
+          }
+          tAlive = next;
+        }
+      } else if (missed.length > 1) {
+        // Ladder: adjacent rungs play each round; between rounds the order is
+        // re-sorted by ladder wins, then by whether the team won its last
+        // game, then by regular-season seed. The final round's pairs are
+        // placement games and the loser of the bottom pair finishes last.
+        const lRounds = Math.max(1, input.playoffRounds);
+        const lRoundWeeks = Math.max(1, Math.floor(playoffWeeks.length / lRounds));
+        const ladderWins = new Float64Array(T);
+        // Regular-season seed (1-based) for every team — `seedOf` above only
+        // covers the playoff field, and these are the teams that missed it.
+        const rankPos = new Map<number, number>();
+        rank.forEach((t, i) => rankPos.set(t, i + 1));
+        const order = [...missed];
+        for (let r = 0; r < lRounds; r++) {
+          const wonThisRound = new Set<number>();
+          for (let i = 0; i + 1 < order.length; i += 2) {
+            const a = order[i];
+            const b = order[i + 1];
+            let sa = 0;
+            let sb = 0;
+            for (let w = 0; w < lRoundWeeks; w++) {
+              const k = regular.length + r * lRoundWeeks + w;
+              if (k >= K) break;
+              sa += score(k, a);
+              sb += score(k, b);
+            }
+            const winner = sa > sb || (sa === sb && rankPos.get(a)! < rankPos.get(b)!) ? a : b;
+            ladderWins[winner]++;
+            wonThisRound.add(winner);
+            // The bottom pair's loser, in the final round, is last. An odd
+            // field leaves the bottom team idle; no current league has one.
+            if (r === lRounds - 1 && i + 2 >= order.length) last[s][winner === a ? b : a]++;
+          }
+          if (r < lRounds - 1) {
+            order.sort(
+              (x, y) =>
+                ladderWins[y] - ladderWins[x] ||
+                (wonThisRound.has(x) ? 0 : 1) - (wonThisRound.has(y) ? 0 : 1) ||
+                rankPos.get(x)! - rankPos.get(y)!,
+            );
+          }
+        }
+      }
     }
   }
 
@@ -348,6 +471,7 @@ export function simulate(input: SimInput): Array<Map<number, Odds>> {
         playoffs: made[s][i] / sims,
         bye: byes[s][i] / sims,
         champion: champ[s][i] / sims,
+        lastPlace: last[s][i] / sims,
       }),
     );
     return out;

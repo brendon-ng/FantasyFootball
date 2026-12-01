@@ -546,10 +546,13 @@ function AnalyzerBody({
       means,
       playoffTeams: format.playoffTeams,
       playoffRounds: format.playoffRounds,
+      // Sleeper decides last place with an inverted bracket, ESPN with a
+      // consolation ladder — same model, different anti-tournament.
+      toilet: espn ? "ladder" : "bracket",
       sims: SIMS,
       seed: SEED,
     });
-  }, [before, after, gamesReady, fixtures, liveTotals, liveWeek, openWeeks, hasTrade, teamStates, season.matchups, teams, format, regularLeft]);
+  }, [before, after, gamesReady, fixtures, liveTotals, liveWeek, openWeeks, hasTrade, teamStates, season.matchups, teams, format, regularLeft, espn]);
 
   const byes = Math.max(0, 2 ** format.playoffRounds - format.playoffTeams);
 
@@ -1023,11 +1026,14 @@ function AnalyzerBody({
             : null}
           Win chances treat a
           week&rsquo;s score as a normal curve around its projection, spread the way Sleeper&rsquo;s own
-          win probability is; the playoff odds play out the rest of the season{" "}
+          win probability is; the playoff and last-place odds play out the rest of the season{" "}
           {SIMS.toLocaleString()} times on the same draws before and after the trade, so the
           difference is the trade and not luck. Seeding is record then points for,{" "}
           {byes > 0 ? `the top ${byes} take first-round byes, ` : ""}and a tied playoff game goes to the
-          higher seed.
+          higher seed. Last place is the toilet bowl, played out in the same seasons:{" "}
+          {espn
+            ? "the consolation ladder, where the loser of the bottom-rung final finishes last."
+            : "losing advances, and the loser of the final game finishes last."}
           {liveWeek
             ? ` Week ${liveWeek} is already under way, so it counts at its live odds and the trade starts from week ${firstOpen}.`
             : null}
@@ -1221,6 +1227,12 @@ function OddsTable({
       a: after && after.playoffs > 0 ? after.champion / after.playoffs : undefined,
     },
     { label: "Win the championship", hint: "Straight up, from today", b: before?.champion, a: after?.champion },
+    {
+      label: "Finish last",
+      hint: "Finish last in the league — the toilet bowl on Sleeper, the bottom of the consolation ladder on ESPN",
+      b: before?.lastPlace,
+      a: after?.lastPlace,
+    },
   ];
   return (
     <div className="divide-y divide-ink-600 rounded-lg border border-ink-600">
@@ -1352,6 +1364,9 @@ function WeekTable({
   );
 }
 
+/** Championship odds among the seasons a team makes the playoffs — undefined when it never gets in. */
+const titleIfIn = (o?: Odds) => (o && o.playoffs > 0 ? o.champion / o.playoffs : undefined);
+
 function LeagueOdds({
   teams,
   label,
@@ -1391,6 +1406,18 @@ function LeagueOdds({
             <Col className="w-12 shrink-0 text-right">Rec</Col>
             <Col className="w-[9.5rem] shrink-0 text-right">Playoffs</Col>
             <Col className="w-[9.5rem] shrink-0 text-right">Title</Col>
+            <Col
+              className="w-[9.5rem] shrink-0 text-right"
+              hint="Championship odds among the seasons they make the playoffs"
+            >
+              Title if in
+            </Col>
+            <Col
+              className="w-[9.5rem] shrink-0 text-right"
+              hint="Finish last in the league — the toilet bowl on Sleeper, the bottom of the consolation ladder on ESPN"
+            >
+              Last place
+            </Col>
           </ListHeader>
           <ul className="divide-y divide-ink-700">
             {ordered.map((t) => {
@@ -1412,6 +1439,16 @@ function LeagueOdds({
                   </span>
                   <span className="w-[9.5rem] shrink-0 text-right">
                     {odds ? <Swing before={b?.champion} after={a?.champion} compact /> : <Skeleton className="ml-auto h-4 w-20" />}
+                  </span>
+                  <span className="w-[9.5rem] shrink-0 text-right">
+                    {odds ? (
+                      <Swing before={titleIfIn(b)} after={titleIfIn(a)} compact />
+                    ) : (
+                      <Skeleton className="ml-auto h-4 w-20" />
+                    )}
+                  </span>
+                  <span className="w-[9.5rem] shrink-0 text-right">
+                    {odds ? <Swing before={b?.lastPlace} after={a?.lastPlace} compact /> : <Skeleton className="ml-auto h-4 w-20" />}
                   </span>
                 </li>
               );
