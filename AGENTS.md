@@ -1908,7 +1908,7 @@ percentages: Playoffs, Title, Title if in, Last place.
 THE SAME NUMBERS LIVE ON THE HOME PAGE, baked into the live standings rows —
 not a panel of their own. `useSeasonOdds` in `components/season-odds.tsx`
 runs the same simulation with no trade applied and returns the odds for
-`StandingsLive` to draw as three extra columns: Playoffs, Title, Last place. Same simulation, same seed, same inputs, so the numbers agree
+`StandingsLive` to draw as three extra columns: Playoffs, Title, Last. Same simulation, same seed, same inputs, so the numbers agree
 exactly with the analyzer's no-trade odds. Two differences, both deliberate:
 it reads the published projections, never the reader's overrides (odds baked
 into the standings with no way to see or change them should not silently vary

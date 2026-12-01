@@ -1,0 +1,520 @@
+{
+ "den-ops": {
+  "status": "ok",
+  "season": 2026,
+  "week": 13,
+  "t": 1796146294,
+  "teams": [
+   {
+    "rosterId": 1,
+    "owner": "brendon-ng",
+    "owners": [
+     "brendon-ng"
+    ]
+   },
+   {
+    "rosterId": 2,
+    "owner": "david-collier",
+    "owners": [
+     "david-collier"
+    ]
+   },
+   {
+    "rosterId": 3,
+    "owner": "tyler-jung",
+    "owners": [
+     "tyler-jung"
+    ]
+   },
+   {
+    "rosterId": 4,
+    "owner": "jake-gibbons",
+    "owners": [
+     "jake-gibbons",
+     "maddy-perdue"
+    ]
+   },
+   {
+    "rosterId": 5,
+    "owner": "jaymie-lew",
+    "owners": [
+     "jaymie-lew",
+     "katie-barnes"
+    ]
+   },
+   {
+    "rosterId": 6,
+    "owner": "safvet-besen",
+    "owners": [
+     "safvet-besen"
+    ]
+   },
+   {
+    "rosterId": 7,
+    "owner": "lauren-gross",
+    "owners": [
+     "lauren-gross"
+    ]
+   },
+   {
+    "rosterId": 8,
+    "owner": "spencer-kim",
+    "owners": [
+     "spencer-kim"
+    ]
+   },
+   {
+    "rosterId": 9,
+    "owner": "cassidy-pensa",
+    "owners": [
+     "cassidy-pensa"
+    ]
+   },
+   {
+    "rosterId": 10,
+    "owner": "reagan-schmidt",
+    "owners": [
+     "reagan-schmidt"
+    ]
+   }
+  ],
+  "odds": {
+   "1": {
+    "playoffs": 0.00145,
+    "bye": 0,
+    "champion": 0.00015,
+    "lastPlace": 0.26645
+   },
+   "2": {
+    "playoffs": 0.90335,
+    "bye": 0,
+    "champion": 0.16185,
+    "lastPlace": 0.01655
+   },
+   "3": {
+    "playoffs": 1,
+    "bye": 0.781,
+    "champion": 0.15695,
+    "lastPlace": 0
+   },
+   "4": {
+    "playoffs": 0.92485,
+    "bye": 0.00145,
+    "champion": 0.0637,
+    "lastPlace": 0.0215
+   },
+   "5": {
+    "playoffs": 0,
+    "bye": 0,
+    "champion": 0,
+    "lastPlace": 0.3046
+   },
+   "6": {
+    "playoffs": 0.9658,
+    "bye": 0.1188,
+    "champion": 0.09565,
+    "lastPlace": 0.0087
+   },
+   "7": {
+    "playoffs": 0.2058,
+    "bye": 0,
+    "champion": 0.022,
+    "lastPlace": 0.1842
+   },
+   "8": {
+    "playoffs": 0,
+    "bye": 0,
+    "champion": 0,
+    "lastPlace": 0.1979
+   },
+   "9": {
+    "playoffs": 1,
+    "bye": 0.82305,
+    "champion": 0.2604,
+    "lastPlace": 0
+   },
+   "10": {
+    "playoffs": 0.99875,
+    "bye": 0.2757,
+    "champion": 0.2393,
+    "lastPlace": 0.0001
+   }
+  },
+  "starterTeams": {
+   "KC": 7,
+   "PIT": 3,
+   "NYJ": 5,
+   "NYG": 3,
+   "MIN": 4,
+   "JAX": 6,
+   "DAL": 4,
+   "DET": 5,
+   "CAR": 2,
+   "BAL": 2,
+   "MIA": 3,
+   "CLE": 3,
+   "LAR": 3,
+   "NO": 3,
+   "SF": 4,
+   "PHI": 2,
+   "IND": 2,
+   "DEN": 3,
+   "BUF": 4,
+   "LV": 1,
+   "LAC": 2,
+   "ARI": 1,
+   "SEA": 3,
+   "CIN": 4,
+   "WAS": 3,
+   "HOU": 4,
+   "TB": 3,
+   "ATL": 2,
+   "GB": 2,
+   "NE": 1,
+   "TEN": 1,
+   "CHI": 4
+  }
+ },
+ "masterbatters": {
+  "status": "ok",
+  "season": 2026,
+  "week": 13,
+  "t": 1796146296,
+  "teams": [
+   {
+    "rosterId": 1,
+    "owner": "brendon-ng",
+    "owners": [
+     "brendon-ng"
+    ]
+   },
+   {
+    "rosterId": 2,
+    "owner": "jake-gibbons",
+    "owners": [
+     "jake-gibbons"
+    ]
+   },
+   {
+    "rosterId": 3,
+    "owner": "josh-greenebaum",
+    "owners": [
+     "josh-greenebaum"
+    ]
+   },
+   {
+    "rosterId": 4,
+    "owner": "aidan-kelleher",
+    "owners": [
+     "aidan-kelleher"
+    ]
+   },
+   {
+    "rosterId": 5,
+    "owner": "joe-gibbons",
+    "owners": [
+     "joe-gibbons"
+    ]
+   },
+   {
+    "rosterId": 6,
+    "owner": "kate-olson",
+    "owners": [
+     "kate-olson"
+    ]
+   },
+   {
+    "rosterId": 7,
+    "owner": "kaitlin-zarbis",
+    "owners": [
+     "kaitlin-zarbis"
+    ]
+   },
+   {
+    "rosterId": 8,
+    "owner": "ross-bechtel",
+    "owners": [
+     "ross-bechtel"
+    ]
+   },
+   {
+    "rosterId": 9,
+    "owner": "lindsey-freeze",
+    "owners": [
+     "lindsey-freeze"
+    ]
+   },
+   {
+    "rosterId": 10,
+    "owner": "robbie-goodman",
+    "owners": [
+     "robbie-goodman",
+     "thomas-moore"
+    ]
+   },
+   {
+    "rosterId": 11,
+    "owner": "srishti-dhawan",
+    "owners": [
+     "srishti-dhawan"
+    ]
+   },
+   {
+    "rosterId": 12,
+    "owner": "allison-fosbery",
+    "owners": [
+     "allison-fosbery"
+    ]
+   }
+  ],
+  "odds": {
+   "1": {
+    "playoffs": 0.74975,
+    "bye": 0.10775,
+    "champion": 0.09215,
+    "lastPlace": 0.04015
+   },
+   "2": {
+    "playoffs": 0.8461,
+    "bye": 0.11195,
+    "champion": 0.11835,
+    "lastPlace": 0.0235
+   },
+   "3": {
+    "playoffs": 0.02535,
+    "bye": 0,
+    "champion": 0.0023,
+    "lastPlace": 0.24175
+   },
+   "4": {
+    "playoffs": 0.80325,
+    "bye": 0.0657,
+    "champion": 0.14115,
+    "lastPlace": 0.0222
+   },
+   "5": {
+    "playoffs": 0.0026,
+    "bye": 0,
+    "champion": 0.00035,
+    "lastPlace": 0.14985
+   },
+   "6": {
+    "playoffs": 1,
+    "bye": 1,
+    "champion": 0.18215,
+    "lastPlace": 0
+   },
+   "7": {
+    "playoffs": 0.00145,
+    "bye": 0,
+    "champion": 0.00025,
+    "lastPlace": 0.1979
+   },
+   "8": {
+    "playoffs": 0.58055,
+    "bye": 0.0211,
+    "champion": 0.06515,
+    "lastPlace": 0.0672
+   },
+   "9": {
+    "playoffs": 0.91015,
+    "bye": 0.27595,
+    "champion": 0.20775,
+    "lastPlace": 0.00735
+   },
+   "10": {
+    "playoffs": 0.0893,
+    "bye": 0,
+    "champion": 0.0124,
+    "lastPlace": 0.1648
+   },
+   "11": {
+    "playoffs": 0.01005,
+    "bye": 0,
+    "champion": 0.0023,
+    "lastPlace": 0.0829
+   },
+   "12": {
+    "playoffs": 0.98145,
+    "bye": 0.41755,
+    "champion": 0.1757,
+    "lastPlace": 0.0024
+   }
+  },
+  "starterTeams": {
+   "NYJ": 5,
+   "ARI": 2,
+   "CIN": 5,
+   "BAL": 4,
+   "LAC": 1,
+   "NYG": 4,
+   "CAR": 3,
+   "IND": 3,
+   "MIN": 4,
+   "DET": 6,
+   "PIT": 1,
+   "DAL": 4,
+   "NO": 3,
+   "GB": 4,
+   "ATL": 2,
+   "LAR": 3,
+   "TB": 3,
+   "MIA": 3,
+   "NE": 2,
+   "JAX": 4,
+   "PHI": 3,
+   "CHI": 6,
+   "SEA": 1,
+   "WAS": 6,
+   "SF": 4,
+   "HOU": 4,
+   "DEN": 3,
+   "LV": 3,
+   "KC": 5,
+   "BUF": 5,
+   "TEN": 1,
+   "CLE": 1
+  }
+ },
+ "apartment-401": {
+  "status": "ok",
+  "season": 2026,
+  "week": 13,
+  "t": 1796146297,
+  "teams": [
+   {
+    "rosterId": 1,
+    "owner": "brendon-ng",
+    "owners": [
+     "brendon-ng"
+    ]
+   },
+   {
+    "rosterId": 2,
+    "owner": "diana-gonzalez",
+    "owners": [
+     "diana-gonzalez"
+    ]
+   },
+   {
+    "rosterId": 3,
+    "owner": "sam-ellison",
+    "owners": [
+     "sam-ellison"
+    ]
+   },
+   {
+    "rosterId": 4,
+    "owner": "jay-uppuluri",
+    "owners": [
+     "jay-uppuluri"
+    ]
+   },
+   {
+    "rosterId": 5,
+    "owner": "isaac-edejer",
+    "owners": [
+     "isaac-edejer"
+    ]
+   },
+   {
+    "rosterId": 6,
+    "owner": "haley-rao",
+    "owners": [
+     "haley-rao"
+    ]
+   },
+   {
+    "rosterId": 7,
+    "owner": "jivan-gubbi",
+    "owners": [
+     "jivan-gubbi"
+    ]
+   },
+   {
+    "rosterId": 8,
+    "owner": "charlie-stoksik",
+    "owners": [
+     "charlie-stoksik"
+    ]
+   },
+   {
+    "rosterId": 9,
+    "owner": "mark-mcgreal",
+    "owners": [
+     "mark-mcgreal"
+    ]
+   },
+   {
+    "rosterId": 10,
+    "owner": "eric-wong",
+    "owners": [
+     "eric-wong"
+    ]
+   }
+  ],
+  "odds": {
+   "1": {
+    "playoffs": 0.96335,
+    "bye": 0,
+    "champion": 0.11115,
+    "lastPlace": 0.00625
+   },
+   "2": {
+    "playoffs": 0.066,
+    "bye": 0,
+    "champion": 0.0062,
+    "lastPlace": 0.2543
+   },
+   "3": {
+    "playoffs": 1,
+    "bye": 0.3511,
+    "champion": 0.1651,
+    "lastPlace": 0
+   },
+   "4": {
+    "playoffs": 0.235,
+    "bye": 0,
+    "champion": 0.01465,
+    "lastPlace": 0.18895
+   },
+   "5": {
+    "playoffs": 1,
+    "bye": 0.4447,
+    "champion": 0.2016,
+    "lastPlace": 0
+   },
+   "6": {
+    "playoffs": 1,
+    "bye": 0.31735,
+    "champion": 0.12945,
+    "lastPlace": 0
+   },
+   "7": {
+    "playoffs": 0.6299,
+    "bye": 0,
+    "champion": 0.0748,
+    "lastPlace": 0.06755
+   },
+   "8": {
+    "playoffs": 1,
+    "bye": 0.88685,
+    "champion": 0.289,
+    "lastPlace": 0
+   },
+   "9": {
+    "playoffs": 0,
+    "bye": 0,
+    "champion": 0,
+    "lastPlace": 0.2761
+   },
+   "10": {
+    "playoffs": 0.10575,
+    "bye": 0,
+    "champion": 0.00805,
+    "lastPlace": 0.20685
+   }
+  },
+  "starterTeams": {}
+ }
+}

@@ -437,7 +437,7 @@ function StandingsLive({
                 className="w-[4.75rem] shrink-0 text-right"
                 hint="Chance of finishing last — losing the toilet bowl on Sleeper, the bottom of the consolation ladder on ESPN"
               >
-                Last place
+                Last
               </Col>
             </>
           ) : null}
