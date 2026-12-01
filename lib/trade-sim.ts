@@ -190,6 +190,16 @@ export interface SimInput {
   /** Postseason weeks in order. */
   playoffWeeks: readonly number[];
   /**
+   * A postseason week ALREADY UNDER WAY: each team's live distribution — score
+   * so far plus what is left — for one week of `playoffWeeks`.
+   *
+   * The regular `fixed` cannot reach it, because a playoff week is not a
+   * regular week, and without it a team up 40 in the semifinal would still
+   * read as a coin flip. Same override, same shape, applied at that week's
+   * index among `playoffWeeks` instead of among `regular`.
+   */
+  playoffFixed?: { week: number; fixed: ReadonlyMap<number, ScoreDist> };
+  /**
    * How last place is decided among the teams that miss the playoffs.
    *
    * `"bracket"` (Sleeper): an inverted single-elimination bracket — the LOSER
@@ -279,6 +289,23 @@ export function simulate(input: SimInput): Array<Map<number, Odds>> {
       }
     }
   });
+  // The same override for a postseason week already under way — see
+  // `playoffFixed` on the input. Its index is past the regular weeks.
+  const playoffFix = input.playoffFixed;
+  if (playoffFix) {
+    const k = regular.length + playoffWeeks.indexOf(playoffFix.week);
+    if (k >= regular.length && k < K) {
+      for (const t of teams) {
+        const d = playoffFix.fixed.get(t.rosterId);
+        if (!d) continue;
+        const i = k * T + idx.get(t.rosterId)!;
+        for (let s = 0; s < S; s++) {
+          mean[s][i] = d.mean;
+          sd[s][i] = d.sd;
+        }
+      }
+    }
+  }
 
   const games = regular.map((r) =>
     r.games

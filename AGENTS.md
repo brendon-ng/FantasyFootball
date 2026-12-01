@@ -1905,6 +1905,20 @@ the 4- and 6-team ESPN ladders — and each simulated season has exactly one las
 place, like exactly one champion. The Whole league panel carries all four
 percentages: Playoffs, Title, Title if in, Last place.
 
+THE SAME TABLE LIVES ON THE HOME PAGE, with no trade applied — `SeasonOdds`
+in `components/season-odds.tsx`, rendered inside `SeasonPanels` so it reads the
+live season that component already resolved. Same simulation, same seed, same
+inputs, so its numbers agree exactly with the analyzer's no-trade odds. Two
+differences, both deliberate: it reads the published projections, never the
+reader's overrides (a table with no way to see or change them should not
+silently vary by browser), and it plays out the playoffs too — the analyzer
+stops at the regular season, but the home table is the season's odds, and the
+title race is the whole point of weeks 15–17. A playoff week already under way
+counts at its live distributions through `playoffFixed` on the simulation,
+the same override the regular `fixed` is for a regular week. The table shows
+only while the season is current and a week is left to play; once the final
+is scored there is nothing to simulate and it goes away.
+
 A WEEK ALREADY UNDER WAY IS LOCKED TO THE TRADE. Once a matchup has points on the
 board, that week enters the simulation at each team's LIVE distribution — score
 so far plus `useLiveProjections` — identically in both scenarios, and the trade's
@@ -1915,9 +1929,9 @@ The trade lives in the query string (`a`, `b`, `give`), so a link reproduces it.
 `useUrlState` takes an allow-list and cannot hold player ids, so the page carries
 a free-form twin of it.
 
-Not modelled: a team pushed over the roster limit is not made to drop anyone (the
+Not modelled by the analyzer: a team pushed over the roster limit is not made to drop anyone (the
 player it would cut is the one who never starts), three-team trades, and a
-season already in its playoffs.
+season already in its playoffs — the home table plays those out instead, above.
 
 ### The trade finder
 

@@ -15,6 +15,9 @@ import {
   placeColor,
 } from "@/components/ui";
 import { MatchupCards, type H2HRecord } from "@/components/matchup-cards";
+import { SeasonOdds } from "@/components/season-odds";
+import type { BakedPlayer, OwnerLabel } from "@/components/trade-analyzer";
+import type { SeasonFormat } from "@/lib/data";
 import { isCurrentSeason, resolvePhase } from "@/lib/phase";
 import type { RecordThresholds } from "@/lib/record-marks";
 import {
@@ -67,6 +70,7 @@ export function SeasonPanels({
   archivedIds,
   weeklyLowPunishment,
   regularSeasonWeeks,
+  seasonOdds,
   children,
 }: {
   initial: LiveSeason | null;
@@ -108,6 +112,18 @@ export function SeasonPanels({
   weeklyLowPunishment?: boolean;
   /** Regular-season length; the marker is a regular-season thing. */
   regularSeasonWeeks?: number;
+  /**
+   * The Whole league odds table's settled inputs — the season's format, its
+   * lineup shape, rostered-player names, and owner names. The live season
+   * itself comes from this component's own `useLiveSeason`, so one still
+   * serves the whole page. Absent outside a live season, and the table with it.
+   */
+  seasonOdds?: {
+    format: SeasonFormat;
+    rosterPositions: string[];
+    baked: Record<string, BakedPlayer>;
+    owners: Record<string, OwnerLabel>;
+  };
   /**
    * Rendered between the header and the panels.
    *
@@ -349,6 +365,13 @@ export function SeasonPanels({
             </>
         </Panel>
       </div>
+
+      {/* The Whole league odds table — the analyzer's simulation with no trade
+          applied. Inside these panels so it reads the live season this
+          component already resolved, and only while the season is current. */}
+      {inSeason && live && seasonOdds ? (
+        <SeasonOdds live={live} refBySeason={refBySeason} {...seasonOdds} />
+      ) : null}
     </>
   );
 }

@@ -21,7 +21,9 @@ import {
   getPlayers,
   getRecords,
   getRecordThresholds,
+  getRosterPositions,
   getRules,
+  getSeasonFormat,
   getSeasons,
   getUserIdToSlug,
   keeperCycleSeason,
@@ -50,6 +52,31 @@ export default async function HomePage() {
   const players = getPlayers();
   const adp = getAdp();
   const { draftRounds } = getRules();
+
+  // The Whole league odds table's settled inputs — the season's format, its
+  // lineup shape, rostered-player names, and owner names. Only while a season
+  // is live; SeasonPanels drops the table with the season, and the table drops
+  // itself once the final week is scored.
+  const oddsFormat = live && !live.unavailable ? getSeasonFormat(live.season) : null;
+  const oddsRosterPositions = live && !live.unavailable ? getRosterPositions(live.season) : [];
+  const oddsBaked: Record<string, { name: string; position: string | null; team: string | null }> = {};
+  if (live && oddsFormat && oddsRosterPositions.length) {
+    for (const id of live.teams.flatMap((t) => t.players)) {
+      const p = players[id];
+      if (p) oddsBaked[id] = { name: p.full_name, position: p.position, team: p.team };
+    }
+  }
+  const seasonOdds =
+    live && oddsFormat && oddsRosterPositions.length && live.teams.length
+      ? {
+          format: oddsFormat,
+          rosterPositions: oddsRosterPositions,
+          baked: oddsBaked,
+          owners: Object.fromEntries(
+            [...owners.values()].map((o) => [o.slug, { name: o.name, first: o.firstName }]),
+          ),
+        }
+      : undefined;
 
   const finalized = seasons.filter((s) => s.finalized).sort((a, b) => b.season - a.season);
   const lastSeason = finalized[0];
@@ -121,6 +148,7 @@ export default async function HomePage() {
         // From the last FINISHED season, the same rule /punishments uses:
         // neither provider publishes it mid-season in a shape worth trusting.
         regularSeasonWeeks={lastSeason?.regularSeasonWeeks ?? 14}
+        seasonOdds={seasonOdds}
         h2h={Object.fromEntries(
           records
             .filter((r) => owners.get(r.ownerSlug)?.active)

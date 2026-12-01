@@ -1367,13 +1367,14 @@ function WeekTable({
 /** Championship odds among the seasons a team makes the playoffs — undefined when it never gets in. */
 const titleIfIn = (o?: Odds) => (o && o.playoffs > 0 ? o.champion / o.playoffs : undefined);
 
-function LeagueOdds({
+export function LeagueOdds({
   teams,
   label,
   odds,
   hasTrade,
   involved,
   available,
+  legend,
 }: {
   teams: LiveTeam[];
   label: (t: LiveTeam | null | undefined) => string;
@@ -1381,6 +1382,8 @@ function LeagueOdds({
   hasTrade: boolean;
   involved: Set<number>;
   available: boolean;
+  /** Overrides the hasTrade-based legend — the home page has no trade to refer to. */
+  legend?: string;
 }) {
   if (!available) return null;
   const ordered = [...teams].sort(
@@ -1394,9 +1397,10 @@ function LeagueOdds({
       <PanelHeader
         title="Whole league"
         legend={
-          hasTrade
+          legend ??
+          (hasTrade
             ? "Everyone's odds move a little — a stronger rival is a harder schedule. Before → after."
-            : "Where everyone stands today, before any trade."
+            : "Where everyone stands today, before any trade.")
         }
       />
       <div className="overflow-x-auto">
