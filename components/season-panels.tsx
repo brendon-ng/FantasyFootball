@@ -128,10 +128,10 @@ export function SeasonPanels({
     baked: Record<string, BakedPlayer>;
   };
   /**
-   * The seeding rules and realistic margins for the clinching scenarios, from
-   * the rules files and the league's history. Absent outside a live season.
+   * The seeding rules and record weekly scores for the clinching scenarios,
+   * from the rules files and the league's history. Absent outside a live season.
    */
-  clinch?: { tiebreaker: string; byes: number; margins: number[] };
+  clinch?: { tiebreaker: string; byes: number; records: { high: number; low: number } };
   /**
    * Rendered between the header and the panels.
    *
@@ -390,7 +390,7 @@ export function SeasonPanels({
           playoffTeams={seasonOdds.format.playoffTeams}
           byes={clinch.byes}
           tiebreaker={clinch.tiebreaker}
-          margins={clinch.margins}
+          records={clinch.records}
         />
       ) : null}
     </>

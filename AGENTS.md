@@ -2059,20 +2059,33 @@ ESPN settings both confirm — so any other tiebreaker gets no panel rather than
 a wrong one. Divisions and median games are not modelled either; no league here
 has them.
 
-"REALISTIC" IS THE LEAGUE'S OWN HISTORY. `getRealisticMargins()` is the 99th
-percentile of how far one team has outscored another over k consecutive
-regular-season weeks — about 85 for one week and 130 for two in Den Ops.
+"IMPOSSIBLE" IS 10% PAST THE LEAGUE'S RECORDS. `getScoreRecords(season)` is
+the highest and lowest single-week team score the league has posted UNDER
+THAT SEASON'S CONDITIONS: the same starting lineup (as a multiset of slots,
+D/ST = DEF), every slot filled, and no starter on a bye or marked as sitting
+out. Every kind of game, a multi-week matchup split into its weeks; a week
+with no lineup on record cannot be checked and is skipped. Nobody is assumed
+to score above 110% of the high or below 90% of the low, so the most one team
+can outscore another is that gap per week — Den Ops 222, Masterbatters 151,
+apartment-401 186 — and k times it over k weeks. It replaced the 99th
+percentile of historical gaps (about 80 a week), which the league found too
+low a bar for calling something impossible.
+
+THE FILTERS EARN THEIR KEEP. Den Ops' raw low of 8.50 (2022) is a nine-starter
+week from before the second FLEX, so its low is 70.82 instead — and the 70.48
+below that had A.J. Brown sitting out. apartment-401's raw 23.60 was the
+cancelled Bills–Bengals game of 2022 week 17 (three starters flagged), and the
+next two had an empty slot. Masterbatters' lows were all clean.
 
 POINTS FOR IS SETTLED BEFORE THE FINAL WEEK ONLY BY A GAP NOTHING LEFT CAN
-CLOSE — a lead bigger than that bound over every week still to play. Anything
-closer is UNDECIDED, and the rival is assumed to win the tiebreak, so a
-non-final week's scenarios are wins and losses only. It used to offer "Lindsey
-outscores Jake by 42.74" in week 13, which meant a lead going into week 14
-bigger than a realistic week — but a realistic week is not every week, and
-"clinched" has to mean clinched. Points conditions appear in the FINAL week,
-where nothing comes after; there the bound only filters out conditions that
-would need a team to outscore another by more than a 1-in-100 week. Both
-rules are printed under the panel.
+CLOSE — a lead bigger than that bound over every week still to play, which with
+this bar almost never happens. Anything closer is UNDECIDED, and the rival is
+assumed to win the tiebreak, so a non-final week's scenarios are wins and
+losses only. It used to offer "Lindsey outscores Jake by 42.74" in week 13,
+which meant a big lead going into week 14 — but no lead short of impossible
+survives a week, and "clinched" has to mean clinched. Points conditions appear
+in the FINAL week, where nothing comes after; there the bound only drops
+conditions that would need an impossible week. The panel prints the bar.
 
 THE WEEK IS THE FIRST NOT FULLY SCORED, and the scenarios are about its FINAL
 results — they stand all week, live games included, until the platform scores

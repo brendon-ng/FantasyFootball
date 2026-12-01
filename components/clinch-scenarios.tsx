@@ -31,7 +31,7 @@ export function ClinchScenarios({
   playoffTeams,
   byes,
   tiebreaker,
-  margins,
+  records,
 }: {
   live: LiveSeason;
   games: Record<number, LiveWeekGame[]>;
@@ -40,11 +40,23 @@ export function ClinchScenarios({
   playoffTeams: number;
   byes: number;
   tiebreaker: string;
-  margins: number[];
+  /** The league's record single-week team scores under this season's lineup; see `getScoreRecords`. */
+  records: { high: number; low: number };
 }) {
   // The first week not fully scored. Scenarios are about its FINAL results, so
   // they stand all week, live games included, until the platform scores it.
   const week = (live.lastScoredLeg ?? 0) + 1;
+
+  // THE IMPOSSIBLE BAR: no team scores more than 110% of the league's record
+  // week or less than 90% of its record low, so the most one team can outscore
+  // another is the gap between those, per week. Past that, a points condition
+  // cannot happen.
+  const ceiling = records.high * 1.1;
+  const floor = records.low * 0.9;
+  const margins = useMemo(() => {
+    const perWeek = ceiling - floor;
+    return Array.from({ length: regularSeasonWeeks + 2 }, (_, k) => k * perWeek);
+  }, [ceiling, floor, regularSeasonWeeks]);
 
   const result = useMemo(() => {
     if (tiebreaker !== "points-for" || live.unavailable || week > regularSeasonWeeks) return null;
@@ -188,18 +200,19 @@ export function ClinchScenarios({
         {futureWeeks > 0 ? (
           <>
             Before the final week, points for only breaks a tie where one team leads by more than{" "}
-            {marginFor(margins, futureWeeks + 1).toFixed(0)} — more than {futureWeeks + 1} weeks can realistically close, a
-            swing this league&rsquo;s history reaches one time in a hundred. Anything closer could still change, so no
-            margin this week clinches anything.
+            {marginFor(margins, futureWeeks + 1).toFixed(0)}, which {futureWeeks + 1} weeks cannot close even if the
+            leader scores {floor.toFixed(0)} every week and the other team {ceiling.toFixed(0)}. Anything closer could
+            still change, so no margin this week clinches anything.
           </>
         ) : (
           <>
             Points conditions are on this week&rsquo;s final scores, leaving out any that would need one team to outscore
-            another by more than {marginFor(margins, 1).toFixed(0)} — a week this league&rsquo;s history sees one time in a
-            hundred.
+            another by more than {marginFor(margins, 1).toFixed(0)}.
           </>
         )}{" "}
-        A tied game is not covered.
+        Impossible means a team scoring above {ceiling.toFixed(0)} or below {floor.toFixed(0)} in a week — 10% past
+        this league&rsquo;s records of {records.high.toFixed(2)} and {records.low.toFixed(2)}, counting only full
+        lineups of today&rsquo;s shape with nobody on a bye or sitting out. A tied game is not covered.
       </p>
     </Panel>
   );

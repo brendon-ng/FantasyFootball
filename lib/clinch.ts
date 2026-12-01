@@ -10,14 +10,15 @@
  * tiebreaker every league here plays, read from the rules files. The caller
  * refuses any other tiebreaker rather than pretending this one applies.
  *
- * "REALISTIC" IS THE LEAGUE'S OWN HISTORY. A points-for condition can always be
- * met in principle — nothing stops one team outscoring another by 200 — so a
- * strictly mathematical clinch would almost never exist and its scenarios would
- * be full of nonsense. `margins[k]` is the gap between two teams over k weeks
- * that the league's history exceeds only one time in a hundred; anything beyond
- * it is treated as not happening. A team that could only be caught by a
- * 150-point week counts as ahead on the tiebreak, and a final-week condition
- * needing one is never shown.
+ * "IMPOSSIBLE" IS 10% PAST THE LEAGUE'S RECORDS. A points-for condition can
+ * always be met in principle — nothing stops one team outscoring another by
+ * 300 — so a strictly mathematical clinch would almost never exist and its
+ * scenarios would be full of nonsense. `margins[k]` is the most one team can
+ * outscore another over k weeks if nobody scores above 110% of the league's
+ * record week or below 90% of its record low; the caller builds it from
+ * `getScoreRecords`. Anything beyond is treated as impossible: a team that
+ * could only be caught by a bigger swing counts as ahead on the tiebreak, and
+ * a final-week condition needing one is never shown.
  *
  * HOW A SCENARIO IS FOUND:
  *
@@ -28,7 +29,7 @@
  *    exact — a branch-and-bound over the remaining games, where a win given to
  *    a team that is already ahead, or can no longer get ahead, is never tried.
  * 3. Points for only matters against a team that can end level on wins. A
- *    lead no remaining weeks can realistically close is settled. Anything
+ *    lead the remaining weeks cannot possibly close is settled. Anything
  *    less is UNDECIDED BEFORE THE FINAL WEEK — a margin this week can be
  *    undone next week, so it never clinches anything and the rival is assumed
  *    to win the tiebreak. In the final week each such rival gets one
@@ -62,8 +63,8 @@ export interface ClinchInput {
   playoffTeams: number;
   byes: number;
   /**
-   * `margins[k]`: the realistic most one team outscores another by over k
-   * weeks. Index 0 is unused. Missing entries scale `margins[1]` by √k.
+   * `margins[k]`: the most one team can possibly outscore another by over k
+   * weeks. Index 0 is unused. Missing entries scale `margins[1]` by k.
    */
   margins: readonly number[];
 }
@@ -103,10 +104,10 @@ export interface TeamClinch {
 /** Wins with a tie as half, doubled so every comparison stays in integers. */
 const halfWins = (t: ClinchTeam) => 2 * t.wins + t.ties;
 
-/** `margins[k]`, falling back to √k scaling of the one-week figure. */
+/** `margins[k]`, falling back to k times the one-week figure. */
 export function marginFor(margins: readonly number[], k: number): number {
   if (k <= 0) return 0;
-  return margins[k] ?? (margins[1] ?? 85) * Math.sqrt(k);
+  return margins[k] ?? (margins[1] ?? 0) * k;
 }
 
 /**
@@ -257,7 +258,7 @@ export function clinchScenarios(input: ClinchInput, target: ClinchTarget): TeamC
     // ---- points for, against each rival y: does y finish above X when level on wins?
     //
     // SETTLED ONLY BY A GAP NOTHING LEFT CAN CLOSE. A lead of `Ball` or more —
-    // the realistic swing over every week still to play, this one included —
+    // the largest possible swing over every week still to play, this one included —
     // means y never passes. That is the one points-for fact allowed to decide
     // a clinch before the final week.
     //
@@ -265,7 +266,7 @@ export function clinchScenarios(input: ClinchInput, target: ClinchTarget): TeamC
     // can be undone next week, so "X outscores y by 40" is no clinch however
     // big the 40 — only wins and losses are. Points conditions appear only in
     // the FINAL week, where nothing comes after: not-pass(y) ⟺ s_y − s_x ≤ c[y],
-    // with X needing to outscore y by more than a realistic week (below −R1)
+    // with X needing to outscore y by more than any possible week (below −R1)
     // not counted on.
     const finalWeek = futureWeeks === 0;
     const c = new Float64Array(T);

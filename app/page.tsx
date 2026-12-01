@@ -20,12 +20,12 @@ import {
   getPlayerTeams,
   getPlayers,
   getRecords,
-  getRealisticMargins,
   getRecordThresholds,
   getRosterPositions,
   getRules,
   getSeasonFormat,
   getSeasons,
+  getScoreRecords,
   getSeedingRules,
   getUserIdToSlug,
   keeperCycleSeason,
@@ -77,10 +77,15 @@ export default async function HomePage() {
         }
       : undefined;
 
-  // The clinching scenarios' settled inputs: who seeds how, and how big a
-  // points swing this league's history calls realistic.
+  // The clinching scenarios' settled inputs: who seeds how, and the league's
+  // record weekly scores under this season's lineup, which set the
+  // "impossible" bar for points for.
   const seeding = seasonOdds && live ? getSeedingRules(live.season) : null;
-  const clinch = seeding ? { ...seeding, margins: getRealisticMargins() } : undefined;
+  const scoreRecords = seeding && live ? getScoreRecords(live.season) : null;
+  const clinch =
+    seeding && scoreRecords
+      ? { ...seeding, records: { high: scoreRecords.high.points, low: scoreRecords.low.points } }
+      : undefined;
 
   const finalized = seasons.filter((s) => s.finalized).sort((a, b) => b.season - a.season);
   const lastSeason = finalized[0];

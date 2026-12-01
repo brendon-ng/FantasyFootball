@@ -1156,51 +1156,65 @@ export const getSeedingRules = (
   return { tiebreaker: r.seedingTiebreaker ?? "points-for", byes: r.firstRoundByes ?? implied };
 };
 
+/** A lineup shape as a comparable key: slots sorted, ESPN's D/ST read as Sleeper's DEF. */
+const lineupKey = (positions: readonly string[]): string =>
+  positions
+    .map((p) => (p === "D/ST" ? "DEF" : p))
+    .sort()
+    .join(",");
+
+export interface ScoreRecord {
+  points: number;
+  ownerSlug: string;
+  season: number;
+  week: number;
+}
+
 /**
- * What counts as a REALISTIC points swing between two teams, by number of
- * weeks: `[unused, 1 week, 2 weeks, …]`.
+ * The league's record single-week team scores, highest and lowest, for the
+ * clinching scenarios' "impossible" bar — counting ONLY weeks that could
+ * happen under `season`'s rules.
  *
- * The 99th percentile of how far one team outscored another over k
- * consecutive regular-season weeks, across every pair of teams in every
- * season this league has played. So the clinching scenarios never lean on a
- * 200-point week, and the bound is this league's, not a guess — Den Ops'
- * one-week figure is about 85.
+ * THREE FILTERS, because a record set under different conditions says nothing
+ * about what is possible now:
  *
- * Co-owners appear under each of their slugs with identical scores; a pair
- * whose scores match in every week of a window is the same team and skipped.
- * Windows with too little history fall back to √k scaling in `lib/clinch`.
+ * - SAME STARTING LINEUP as `season`. Den Ops started nine until 2024 and ten
+ *   since (a second FLEX), so a nine-man week is a different game. Compared as
+ *   a multiset of slots, ESPN's D/ST being Sleeper's DEF.
+ * - A FULL LINEUP — every slot filled. An empty slot is a team not trying.
+ * - NOBODY WHO DID NOT PLAY: no starter on a bye, and none the stats feed marks
+ *   as having sat out (`didNotPlay`, which both providers record). Den Ops'
+ *   all-time low of 8.50 was a lineup like that, and it widened the bar by
+ *   twenty points a week.
+ *
+ * Every kind of game, a multi-week matchup split into its weeks. A week with
+ * no lineup on record cannot be checked, so it is left out. Null when nothing
+ * qualifies.
  */
-export const getRealisticMargins = once((): number[] => {
-  const byWeek = new Map<string, Map<string, number>>();
+export function getScoreRecords(season: number): { high: ScoreRecord; low: ScoreRecord } | null {
+  const shape = getRosterPositions(season);
+  if (!shape.length) return null;
+  const want = lineupKey(shape);
+  const shapeOk = new Map<number, boolean>();
+  let high: ScoreRecord | null = null;
+  let low: ScoreRecord | null = null;
   for (const m of getAllMeetings()) {
-    if (m.kind !== "regular" || m.weeks || m.week == null) continue;
-    const key = `${m.season}:${m.week}`;
-    const week = byWeek.get(key) ?? new Map<string, number>();
-    week.set(m.a.ownerSlug, m.a.points);
-    week.set(m.b.ownerSlug, m.b.points);
-    byWeek.set(key, week);
-  }
-  const out: number[] = [0];
-  for (let k = 1; k <= 6; k++) {
-    const gaps: number[] = [];
-    for (const [key, first] of byWeek) {
-      const [season, week] = key.split(":").map(Number);
-      const window = Array.from({ length: k }, (_, i) => byWeek.get(`${season}:${week + i}`));
-      if (window.some((w) => !w)) continue;
-      const slugs = [...first.keys()].filter((s) => window.every((w) => w!.has(s)));
-      for (const a of slugs) {
-        for (const b of slugs) {
-          if (a === b || window.every((w) => w!.get(a) === w!.get(b))) continue;
-          gaps.push(window.reduce((n, w) => n + w!.get(a)! - w!.get(b)!, 0));
-        }
+    if (!shapeOk.has(m.season)) shapeOk.set(m.season, lineupKey(getRosterPositions(m.season)) === want);
+    if (!shapeOk.get(m.season)) continue;
+    for (const w of m.weeks ?? [{ week: m.week ?? 0, a: m.a, b: m.b }]) {
+      for (const side of [w.a, w.b]) {
+        const starters = side.starters ?? [];
+        if (starters.length !== shape.length || starters.some((id) => !id || id === "0")) continue;
+        const sat = new Set(side.didNotPlay ?? []);
+        if (starters.some((id) => sat.has(id) || onBye(m.season, w.week, id, side.playerPoints?.[id] ?? 0))) continue;
+        const rec = { points: side.points, ownerSlug: side.ownerSlug, season: m.season, week: w.week };
+        if (!high || rec.points > high.points) high = rec;
+        if (!low || rec.points < low.points) low = rec;
       }
     }
-    if (gaps.length < 500) break;
-    gaps.sort((x, y) => x - y);
-    out.push(Math.round(gaps[Math.floor(0.99 * (gaps.length - 1))] * 10) / 10);
   }
-  return out;
-});
+  return high && low ? { high, low } : null;
+}
 
 /**
  * Feature flags for the league this build serves.
