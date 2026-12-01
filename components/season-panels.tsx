@@ -408,6 +408,7 @@ function StandingsLive({
   // scrolls sideways on mobile instead of squeezing — same wrapper as the
   // analyzer's Whole league panel.
   return (
+    <>
     <div className="overflow-x-auto">
       <div className="max-sm:min-w-max">
         <ListHeader>
@@ -483,6 +484,16 @@ function StandingsLive({
         </ol>
       </div>
     </div>
+    {/* OUTSIDE the sideways scroll, so it stays put on a phone. */}
+    {showOdds ? (
+      <Link
+        href="/odds/"
+        className="block border-t border-ink-700 px-4 py-2.5 text-right text-xs font-medium text-chalk-500 transition-colors hover:text-accent sm:px-5"
+      >
+        How the odds have moved <span aria-hidden>→</span>
+      </Link>
+    ) : null}
+    </>
   );
 }
 

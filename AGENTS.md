@@ -1932,6 +1932,84 @@ not one. Whole-percent displays do the same at their precision through
 `fmt.pctWhole` (">99%" / "<1%"). Every percentage on the site goes through
 one of the two, so there is nowhere left to print a false lock.
 
+THE MATHS IS `lib/season-odds-core.ts`, and `useSeasonOdds` is only the
+fetching. The live week's totals likewise live in `lib/live/live-totals.ts`
+with `useLiveTotals` as a thin hook over it. Both were lifted out so the odds
+recorder below runs the identical computation in Node — a point on the history
+chart has to be the number these columns showed at that moment.
+
+### Odds over time
+
+`/odds/` charts how those figures moved: one small chart each for playoffs,
+bye (only where the format has byes), title, title if in and last place, on a
+shared time axis. Linked from under the standings' odds columns; NOT IN THE
+NAV, for the same reason as `/lab`.
+
+THERE IS NO SERVER, SO A WORKFLOW RECORDS IT. `.github/workflows/odds.yml` runs
+`scripts/odds.ts record` every 15 minutes and writes to an ORPHAN BRANCH,
+`odds-history`, which the browser reads straight off `raw.githubusercontent.com`
+(gzipped, `access-control-allow-origin: *`, five-minute cache). Not `main`: a
+Sunday writes every few minutes, which would bury the real history and race
+the archive job's push. ONE COMMIT PER UTC DAY — later runs amend and
+force-push — so a season is a few hundred commits, not tens of thousands of
+copies of a week's file. The force is safe because the workflow's concurrency
+group makes it the only writer. Never point a second writer at the branch.
+
+```
+<slug>/index.json              { seasons: [2026] }
+<slug>/<season>/index.json     teams, weeks, live windows, a thinned season series
+<slug>/<season>/w<NN>.json     every stored point of one week
+```
+
+A point is `[unixSeconds, ...values]`, values metric-major in tenths of a
+percent. "Title if in" is derived in the browser, never stored, and blanked
+below a 2% playoff chance where two rounded tenths divide into noise.
+
+GRANULARITY FOLLOWS INFORMATION, NOT THE CALENDAR. Two rules, both in
+`lib/odds-history.ts`:
+
+| Rule | What it does |
+| --- | --- |
+| cadence | sample every `round(20 / activity)` minutes, clamped 1–10, where activity = the league's starters whose NFL game is in progress. Quiet: hourly |
+| deadband | store a sample only if some figure moved ≥ 0.5pp (live) / 1pp (quiet) since the last point, or 12h have passed |
+
+So a Sunday 1pm slate with forty starters on the field samples every minute,
+a Thursday game carrying three samples every seven, and a game nobody in the
+league started does not wake it. NOTHING KNOWS WHICH DAYS THE NFL PLAYS: the
+recorder reads `start_time` off Sleeper's scores feed — the season schedule the
+rest of the site uses has a date and no time — and stays up while a league's
+starters are playing or a kickoff is within 75 minutes. Thanksgiving 2026 had a
+Wednesday game and a Friday one; neither needed anything.
+
+THE CHART DRAWS STEPS, and that is the deadband's contract: between two points
+the truth is "unchanged, give or take the band". A sloped line would leak a
+trade in over a day and a half. Thinning the season series keeps the same
+guarantee — it widens the band (2pp, 3, 5…) until 800 points fit, rather than
+dropping points by time.
+
+GAME TIME ON THE X AXIS. Quiet stretches run at 1/16 speed, the way a stock
+chart skips nights, so a Sunday gets the width and a Tuesday a sliver. The
+shaded bands are the league's live windows, stored per league as
+`[kickoff, last seen live]`; two windows within 15 minutes are one, so a job
+boundary mid-game does not split a Sunday.
+
+EACH SAMPLE IS A CHILD PROCESS. The live providers cache fetches on the module
+for the life of a page — right in a browser, fatal in a process that watches
+all Sunday and would keep reading 1pm's game clock. A fresh process per sample
+starts clean; the inputs that genuinely do not move minute to minute
+(rest-of-season projections, fixtures, the player pool, ESPN's trade pool) are
+cached on DISK with a TTL instead. It also isolates leagues, the archive job's
+rule: one throwing cannot stop another.
+
+`LEAGUE=<slug> node scripts/odds.ts sample` prints one league's odds;
+`node scripts/odds.ts record --out=<dir> --once` runs one pass into a local
+directory without pushing. Behind a proxy both need `NODE_USE_ENV_PROXY=1`.
+To work on the chart without the branch, put files under `public/odds-dev/`
+(gitignored) and run dev with `NEXT_PUBLIC_ODDS_BASE=/odds-dev`.
+
+NO BACKFILL. Weeks before the recorder first ran have no points, and cannot:
+the projections as they stood on a past Sunday are not published anywhere.
+
 A WEEK ALREADY UNDER WAY IS LOCKED TO THE TRADE. Once a matchup has points on the
 board, that week enters the simulation at each team's LIVE distribution — score
 so far plus `useLiveProjections` — identically in both scenarios, and the trade's

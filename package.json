@@ -24,7 +24,8 @@
     "import:sleeper:projections": "node scripts/import-sleeper-projections.ts",
     "import:player-teams": "node scripts/import-player-teams.ts",
     "build:one": "next build",
-    "import:espn:seasons": "node scripts/import-espn-seasons.ts"
+    "import:espn:seasons": "node scripts/import-espn-seasons.ts",
+    "odds": "node scripts/odds.ts record --out=.odds-history --once"
   },
   "dependencies": {
     "next": "16.2.12",

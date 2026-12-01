@@ -32,7 +32,14 @@ const nextConfig: NextConfig = {
   // Surface the prefix to app code. `next/link` applies basePath on its own, but
   // raw URLs — `next/image` src, fetch(), <a href>, CSS url() — do not.
   // Use `withBasePath()` from `@/lib/base-path` for those.
-  env: { NEXT_PUBLIC_BASE_PATH: basePath, NEXT_PUBLIC_LEAGUE: league },
+  //
+  // NEXT_PUBLIC_REPO is "owner/repo", for the odds history the browser reads off
+  // the `odds-history` branch on raw.githubusercontent.com — see lib/odds-history.ts.
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+    NEXT_PUBLIC_LEAGUE: league,
+    NEXT_PUBLIC_REPO: process.env.GITHUB_REPOSITORY ?? "brendon-ng/FantasyFootball",
+  },
   // Per league so builds cannot poison each other, and split by phase because
   // `next build` empties its distDir — sharing one with a running dev server
   // makes the build fail on the dev cache it is trying to delete.

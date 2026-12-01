@@ -56,3 +56,7 @@ next-env.d.ts
 # Sleeper session JWT for writing to a league (lineups, etc.) — it can act as the
 # whole account, so it never leaves this machine.
 .sleeper-token
+
+# Odds recorder: the data-branch worktree in CI, and synthetic data for developing the chart locally.
+/.odds-history/
+/public/odds-dev/

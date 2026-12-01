@@ -1,0 +1,245 @@
+/**
+ * The season-odds simulation with no React in it — the half of `useSeasonOdds`
+ * that turns fetched inputs into odds, shared with the odds recorder
+ * (`scripts/odds.ts`) so a point on the history chart is the number the
+ * standings showed at that moment.
+ *
+ * Pure and dependency-free, like `trade-sim.ts`: it ships to the browser and
+ * runs under plain `node`. Every function is a step the hook memoises
+ * separately — the lineups are the expensive part and change only when the
+ * projections do, while the live week's distributions change every minute of a
+ * Sunday — so the split is along the hook's own memo lines, not an arbitrary
+ * one.
+ */
+
+import type { SeasonFormat } from "./data.ts";
+import type { LiveTotals } from "./live/live-totals.ts";
+import { lineupPositions, startingSlots, type Lineup } from "./lineup.ts";
+import {
+  claimOrder,
+  pregameSd,
+  simulate,
+  weekLineups,
+  type Odds,
+  type ScoreDist,
+  type TeamState,
+} from "./trade-sim.ts";
+import type { LiveSeason, LiveTeam } from "./types.ts";
+import { distribution } from "./win-probability.ts";
+
+/** Simulated seasons. Same as the analyzer, so the two pages agree exactly. */
+export const SEASON_ODDS_SIMS = 20000;
+/** Fixed, so a reload and a screenshot show the same numbers. Same as the analyzer. */
+export const SEASON_ODDS_SEED = 20261019;
+
+/** week -> roster id -> that team's best lineup. */
+export type Lineups = Map<number, Map<number, Lineup>>;
+
+const range = (from: number, to: number): number[] =>
+  from > to ? [] : Array.from({ length: to - from + 1 }, (_, i) => from + i);
+
+export interface OddsClock {
+  /** The week under way with points on the board, or null. */
+  liveWeek: number | null;
+  /** The first week nobody has started playing. */
+  firstOpen: number;
+  /** Every week from `firstOpen` to the final, playoffs included. */
+  openWeeks: number[];
+  /** The weeks that need projections: the live week, then the open ones. */
+  projWeeks: number[];
+  /** There is a week left to play out, and a season to play it in. */
+  available: boolean;
+}
+
+/**
+ * Where in the season the simulation starts. A week with points on the board
+ * is live and enters at its live distributions; everything after it is open.
+ */
+export function oddsClock(season: LiveSeason | null, format: SeasonFormat): OddsClock {
+  const scored = season?.lastScoredLeg ?? 0;
+  const underway =
+    !!season && season.week > scored && season.matchups.some((m) => m.a.points > 0 || m.b.points > 0);
+  const liveWeek = underway && season ? season.week : null;
+  const firstOpen = Math.max(scored + 1, liveWeek ? liveWeek + 1 : 1);
+  const openWeeks = range(firstOpen, format.finalWeek);
+  return {
+    liveWeek,
+    firstOpen,
+    openWeeks,
+    projWeeks: liveWeek ? [liveWeek, ...openWeeks] : openWeeks,
+    available: !!season && !season.unavailable && firstOpen <= format.finalWeek,
+  };
+}
+
+export const teamStatesOf = (teams: readonly LiveTeam[]): TeamState[] =>
+  teams.map((t) => ({
+    rosterId: t.rosterId,
+    players: t.players,
+    wins: t.wins,
+    losses: t.losses,
+    ties: t.ties,
+    pointsFor: t.pointsFor,
+  }));
+
+/** Free agents: everyone in the pool nobody rosters. */
+export function freeAgentsOf(
+  source: Record<string, unknown> | null | undefined,
+  teams: readonly LiveTeam[],
+): string[] {
+  if (!source) return [];
+  const rostered = new Set(teams.flatMap((t) => t.players));
+  return Object.keys(source).filter((id) => !rostered.has(id));
+}
+
+/** Position and lineup eligibility, in the order the hook resolves them. */
+export interface PlayerLookup {
+  positionOf: (id: string) => string | null;
+  positionsOf: (id: string) => string[];
+}
+
+export function playerLookup(
+  espnPlayers: Record<string, { position: string | null; fantasyPositions?: readonly string[] | null }> | undefined,
+  pool: Record<string, { position: string | null; fantasyPositions: readonly string[] }> | null | undefined,
+  baked: Record<string, { position: string | null }>,
+): PlayerLookup {
+  const positionOf = (id: string) =>
+    espnPlayers?.[id]?.position ?? pool?.[id]?.position ?? baked[id]?.position ?? null;
+  return {
+    positionOf,
+    positionsOf: (id: string) =>
+      lineupPositions(positionOf(id), espnPlayers?.[id]?.fantasyPositions ?? pool?.[id]?.fantasyPositions),
+  };
+}
+
+/** Every team's best lineup every remaining week. Everyone may stream, the analyzer's default. */
+export function oddsLineups(input: {
+  projWeeks: readonly number[];
+  projected: Record<number, Record<string, number>>;
+  teamStates: readonly TeamState[];
+  rosterPositions: readonly string[];
+  positionsOf: (id: string) => string[];
+  freeAgents: readonly string[];
+}): Lineups {
+  const slots = startingSlots(input.rosterPositions);
+  const order = claimOrder(input.teamStates);
+  const rosters = new Map<number, readonly string[]>(input.teamStates.map((t) => [t.rosterId, t.players]));
+  const out: Lineups = new Map();
+  for (const w of input.projWeeks) {
+    const points = input.projected[w];
+    if (!points) continue;
+    out.set(w, weekLineups({ week: w, points }, rosters, order, slots, input.positionsOf, input.freeAgents, null));
+  }
+  return out;
+}
+
+/** Regular-season fixtures, roster id pairs by week, from the provider's season board. */
+export function oddsFixtures(
+  games: Record<number, ReadonlyArray<{ sides: ReadonlyArray<{ rosterId: number }> }>>,
+): Map<number, Array<readonly [number, number]>> {
+  const out = new Map<number, Array<readonly [number, number]>>();
+  for (const [w, list] of Object.entries(games)) {
+    out.set(
+      Number(w),
+      list
+        .filter((g) => g.sides.length === 2)
+        .map((g) => [g.sides[0].rosterId, g.sides[1].rosterId] as const),
+    );
+  }
+  return out;
+}
+
+/**
+ * A week already under way, at each team's live distribution — score so far
+ * plus what is left — shared by every scenario, because nothing a manager does
+ * now can reach a week whose lineups are locked and half played.
+ */
+export function liveWeekFixed(input: {
+  season: LiveSeason;
+  teams: readonly LiveTeam[];
+  liveTotals: LiveTotals["byTeam"] | null;
+  before: Lineups | null;
+  week: number;
+}): { pairs: Array<readonly [number, number]>; fixed: Map<number, ScoreDist> } {
+  const slugToRoster = new Map(input.teams.map((t) => [t.ownerSlug, t.rosterId]));
+  const fixed = new Map<number, ScoreDist>();
+  const pairs: Array<readonly [number, number]> = [];
+  for (const m of input.season.matchups) {
+    const ra = slugToRoster.get(m.a.ownerSlug);
+    const rb = slugToRoster.get(m.b.ownerSlug);
+    if (ra == null || rb == null) continue;
+    pairs.push([ra, rb]);
+    for (const [side, r] of [
+      [m.a, ra],
+      [m.b, rb],
+    ] as const) {
+      const projectedTotal = input.liveTotals?.get(side.ownerSlug)?.projected;
+      if (projectedTotal != null) {
+        const d = distribution(side.points, projectedTotal);
+        fixed.set(r, { mean: d.mean, sd: Math.sqrt(d.variance) });
+      } else {
+        // No live projection: fall back to the pregame optimum.
+        const mean = input.before?.get(input.week)?.get(r)?.total ?? 0;
+        fixed.set(r, { mean, sd: pregameSd(mean) });
+      }
+    }
+  }
+  return { pairs, fixed };
+}
+
+/**
+ * The odds, keyed by roster id. Plays out the playoffs too: the title and
+ * last-place races are the whole point of weeks 15–17, and a playoff week
+ * already under way counts at its live distributions through `playoffFixed`.
+ */
+export function seasonOdds(input: {
+  season: LiveSeason;
+  teams: readonly LiveTeam[];
+  teamStates: readonly TeamState[];
+  clock: OddsClock;
+  format: SeasonFormat;
+  before: Lineups;
+  fixtures: Map<number, Array<readonly [number, number]>>;
+  liveTotals: LiveTotals["byTeam"] | null;
+  espn: boolean;
+}): Map<number, Odds> | null {
+  const { season, teams, clock, format, before, fixtures } = input;
+  if (!clock.available || teams.length === 0) return null;
+  const totals = (L: Lineups) =>
+    new Map([...L].map(([w, m]) => [w, new Map([...m].map(([r, l]) => [r, l.total]))]));
+  const fixedFor = (week: number) =>
+    liveWeekFixed({ season, teams, liveTotals: input.liveTotals, before, week });
+
+  const regular: Array<{
+    week: number;
+    games: Array<readonly [number, number]>;
+    fixed?: Map<number, ScoreDist>;
+  }> = [];
+  // A live REGULAR-season week counts at its live odds, like the analyzer.
+  const { liveWeek } = clock;
+  if (liveWeek && liveWeek <= format.regularSeasonWeeks) {
+    const { pairs, fixed } = fixedFor(liveWeek);
+    regular.push({ week: liveWeek, games: pairs, fixed });
+  }
+  for (const w of clock.openWeeks) {
+    if (w > format.regularSeasonWeeks) break;
+    regular.push({ week: w, games: fixtures.get(w) ?? [] });
+  }
+  // A live PLAYOFF week counts at its live odds too, through `playoffFixed`
+  // — the regular `fixed` cannot reach a week that is not a regular week.
+  const playoffFixed =
+    liveWeek && liveWeek >= format.playoffWeekStart ? { week: liveWeek, fixed: fixedFor(liveWeek).fixed } : undefined;
+  return (
+    simulate({
+      teams: input.teamStates,
+      regular,
+      playoffWeeks: range(format.playoffWeekStart, format.finalWeek),
+      playoffFixed,
+      means: [totals(before)],
+      playoffTeams: format.playoffTeams,
+      playoffRounds: format.playoffRounds,
+      toilet: input.espn ? "ladder" : "bracket",
+      sims: SEASON_ODDS_SIMS,
+      seed: SEASON_ODDS_SEED,
+    })[0] ?? null
+  );
+}

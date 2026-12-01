@@ -1,0 +1,69 @@
+name: Record season odds
+
+# Records how the playoff, bye, title and last-place odds move over a season,
+# onto the orphan `odds-history` branch. See lib/odds-history.ts for the format
+# and the sampling rules, and scripts/odds.ts for the recorder.
+#
+# EVERY 15 MINUTES, BUT MOST RUNS DO ALMOST NOTHING. The recorder samples each
+# league hourly when no football is on, and exits as soon as it has; a run in
+# quiet time is a checkout and a few seconds of Node. When a league's starters
+# are on the field — or a kickoff is within 75 minutes — it STAYS UP and samples
+# as often as once a minute, for up to 5h40m, and the next queued run carries on
+# from there. The NFL's own clock decides, read from Sleeper's scores feed, so a
+# Wednesday, Friday or Saturday game needs nothing here.
+#
+# Off the quarter-hour (:07, :22, …) because GitHub delays cron runs that land
+# on :00 the most, and a run that starts late at kickoff costs the first
+# minutes of a game.
+#
+# THE ONE WRITER. `cancel-in-progress: false` with a concurrency group means a
+# long watch is never interrupted and at most one run waits behind it — so the
+# recorder's force-push of the day's amended commit can never race another.
+# Runs that pile up behind a long Sunday watch are CANCELLED by GitHub, which is
+# expected; only the newest waits.
+#
+# NO npm ci: the recorder and everything it imports are dependency-free
+# TypeScript that Node runs directly.
+#
+# Pushes to `odds-history` do not trigger deploy.yml, which only builds `main`,
+# and the site does not need them to: the browser reads the branch straight off
+# raw.githubusercontent.com.
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: odds
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      # A worktree on the data branch, created as an orphan the first time.
+      # Shallow: the recorder only ever amends or appends to the tip.
+      - name: Check out the odds-history branch
+        run: |
+          git config --global user.name  "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin odds-history >/dev/null; then
+            git fetch --depth=1 origin odds-history:refs/remotes/origin/odds-history
+            git worktree add -B odds-history .odds-history origin/odds-history
+          else
+            git worktree add --orphan -b odds-history .odds-history
+          fi
+
+      - name: Record
+        run: node --no-warnings scripts/odds.ts record --out=.odds-history --push --max-minutes=340
