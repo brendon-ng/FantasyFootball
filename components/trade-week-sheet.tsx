@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { usePlayerCard } from "@/components/player-card";
 import { Sheet } from "@/components/sheet";
+import { fmt } from "@/components/ui";
 import type { Lineup, LineupSlot } from "@/lib/lineup";
 import { winChance } from "@/lib/trade-sim";
 import type { LiveTeam } from "@/lib/types";
@@ -149,7 +150,7 @@ export function TradeWeekSheet({
             <Figure label="Win chance">
               {winBefore != null && winAfter != null ? (
                 <>
-                  {pct(winBefore)} → {pct(winAfter)}
+                  {fmt.pct(winBefore)} → {fmt.pct(winAfter)}
                   <div className="mt-0.5 text-[12px]">
                     <Delta n={(winAfter - winBefore) * 100} />
                     <span className="text-chalk-600"> pts</span>
@@ -509,7 +510,6 @@ const SLOT_LABELS: Record<string, string> = {
 };
 const slotLabel = (s: string) => SLOT_LABELS[s] ?? s;
 
-const pct = (p: number) => `${(p * 100).toFixed(1)}%`;
 const signed = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : "±"}${Math.abs(n).toFixed(1)}`;
 
 /**

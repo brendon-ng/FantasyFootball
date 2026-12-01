@@ -310,7 +310,7 @@ export function MatchupCards({
               const oddsRow =
                 odds != null && punishmentBars && !punishmentSettled ? (
                   <span
-                    title={`${(odds * 100).toFixed(1)}% chance of the league's lowest score this week`}
+                    title={`${fmt.pct(odds)} chance of the league's lowest score this week`}
                     className="flex min-w-0 flex-1 items-center gap-1"
                   >
                     {/* Labelled, because a bare red bar under a name in a
@@ -335,13 +335,7 @@ export function MatchupCards({
                           teams somebody has already finished below; everything
                           else that rounds down is "<1%", because a team with a
                           lineup still out there has not escaped anything. */}
-                      {odds === 0
-                        ? "0%"
-                        : odds < 0.005
-                          ? "<1%"
-                          : odds >= 0.995
-                            ? ">99%"
-                            : `${Math.round(odds * 100)}%`}
+                      {fmt.pctWhole(odds)}
                     </span>
                   </span>
                 ) : null;

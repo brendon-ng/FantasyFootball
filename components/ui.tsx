@@ -168,7 +168,24 @@ export const fmt = {
   pts: (n: number) => n.toFixed(2),
   pts1: (n: number) => n.toFixed(1),
   record: (w: number, l: number, t: number) => (t ? `${w}-${l}-${t}` : `${w}-${l}`),
-  pct: (n: number) => (n * 100).toFixed(1) + "%",
+  pct: (n: number) => {
+    const s = (n * 100).toFixed(1);
+    // Never print certainty the number does not have. A simulated 99.995%
+    // rounds to 100.0% but is not a lock, and 0.005% is not a zero — only an
+    // exact 1 or 0 earns the exact label. The punishment bar already lived by
+    // this at whole-percent precision; this is the same rule at one decimal.
+    if (s === "100.0" && n !== 1) return ">99.9%";
+    if (s === "0.0" && n !== 0) return "<0.1%";
+    return `${s}%`;
+  },
+  /** Whole-percent version of `pct`: same rule, coarser precision. */
+  pctWhole: (n: number) => {
+    if (n === 1) return "100%";
+    if (n === 0) return "0%";
+    if (n < 0.005) return "<1%";
+    if (n >= 0.995) return ">99%";
+    return `${Math.round(n * 100)}%`;
+  },
   ordinal: (n: number) => {
     const s = ["th", "st", "nd", "rd"];
     const v = n % 100;

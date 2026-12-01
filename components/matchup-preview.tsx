@@ -507,11 +507,11 @@ export function MatchupPreview({
         <div>
           <div className="mb-1 flex items-baseline justify-between text-[11px] text-chalk-500">
             <span className="tabular font-semibold text-chalk-300">
-              {Math.round(odds.a * 100)}%
+              {fmt.pctWhole(odds.a)}
             </span>
             <span className="uppercase tracking-wide text-chalk-600">win probability</span>
             <span className="tabular font-semibold text-chalk-300">
-              {Math.round(odds.b * 100)}%
+              {fmt.pctWhole(odds.b)}
             </span>
           </div>
           {/* A SPLIT BAR, not two. The two numbers always sum to 100, so one bar

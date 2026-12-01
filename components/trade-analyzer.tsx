@@ -1186,11 +1186,11 @@ function Swing({ before, after, compact = false }: { before?: number; after?: nu
   const pp = after != null ? (after - before) * 100 : 0;
   return (
     <span className="tabular whitespace-nowrap">
-      <span className="text-chalk-500">{pct(before)}</span>
+      <span className="text-chalk-500">{fmt.pct(before)}</span>
       {after != null ? (
         <>
           <span className="px-1 text-chalk-600">→</span>
-          <span className="text-chalk-100">{pct(after)}</span>
+          <span className="text-chalk-100">{fmt.pct(after)}</span>
           {compact ? null : (
             <span className="ml-1.5 text-[11px]">
               (<Delta n={pp} />)
@@ -1201,8 +1201,6 @@ function Swing({ before, after, compact = false }: { before?: number; after?: nu
     </span>
   );
 }
-
-const pct = (p: number) => `${(p * 100).toFixed(1)}%`;
 
 function OddsTable({
   before,

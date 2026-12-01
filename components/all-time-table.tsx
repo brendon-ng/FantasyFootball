@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
+import { fmt } from "@/components/ui";
 import { byAllTimeRank } from "@/lib/ranking";
 import type { Owner, OwnerRecord } from "@/lib/types";
 
@@ -32,7 +33,6 @@ interface Column {
 }
 
 const fmtPts = (n: number) => n.toFixed(1);
-const fmtPct = (n: number) => `${(n * 100).toFixed(1)}%`;
 
 export function AllTimeTable({
   records,
@@ -90,7 +90,7 @@ export function AllTimeTable({
         hint: "Win percentage across every game, counting a tie as half a win",
         value: (r) => r.winPct,
         firstClick: "desc",
-        render: (r) => <span className="font-semibold">{fmtPct(r.winPct)}</span>,
+        render: (r) => <span className="font-semibold">{fmt.pct(r.winPct)}</span>,
       },
       {
         key: "pf",

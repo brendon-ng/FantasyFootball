@@ -1923,6 +1923,15 @@ Three extra columns do not fit a phone, so the standings table scrolls
 sideways on mobile (`overflow-x-auto` + `max-sm:min-w-max`, the same wrapper
 as the analyzer's Whole league panel) instead of squeezing.
 
+PERCENTAGES NEVER ROUND TO A CERTAINTY. `fmt.pct` prints ">99.9%" for
+anything that would round to 100.0% without being exactly 1, and "<0.1%" for
+anything that would round to 0.0% without being exactly 0 — only an exact 1
+or 0 earns "100.0%" or "0.0%". The simulation counts seasons out of 20,000,
+so 19,999 of them is 99.995% and looks like a lock at one decimal, but it is
+not one. Whole-percent displays do the same at their precision through
+`fmt.pctWhole` (">99%" / "<1%"). Every percentage on the site goes through
+one of the two, so there is nowhere left to print a false lock.
+
 A WEEK ALREADY UNDER WAY IS LOCKED TO THE TRADE. Once a matchup has points on the
 board, that week enters the simulation at each team's LIVE distribution — score
 so far plus `useLiveProjections` — identically in both scenarios, and the trade's
