@@ -11,22 +11,24 @@ import {
   LiveBadge,
   Panel,
   PanelHeader,
+  Skeleton,
   fmt,
   placeColor,
 } from "@/components/ui";
 import { MatchupCards, type H2HRecord } from "@/components/matchup-cards";
-import { SeasonOdds } from "@/components/season-odds";
-import type { BakedPlayer, OwnerLabel } from "@/components/trade-analyzer";
+import { useSeasonOdds } from "@/components/season-odds";
+import type { BakedPlayer } from "@/components/trade-analyzer";
 import type { SeasonFormat } from "@/lib/data";
 import { isCurrentSeason, resolvePhase } from "@/lib/phase";
 import type { RecordThresholds } from "@/lib/record-marks";
+import type { Odds } from "@/lib/trade-sim";
 import {
   useLastPlaceOdds,
   useLiveDraft,
   useLiveProjections,
   useLiveSeason,
 } from "@/lib/live";
-import type { LiveSeason, OwnerRecord, SeasonSummary } from "@/lib/types";
+import type { LiveSeason, LiveTeam, OwnerRecord, SeasonSummary } from "@/lib/types";
 
 /**
  * Everything on the home page that depends on the CURRENT season.
@@ -113,16 +115,15 @@ export function SeasonPanels({
   /** Regular-season length; the marker is a regular-season thing. */
   regularSeasonWeeks?: number;
   /**
-   * The Whole league odds table's settled inputs — the season's format, its
-   * lineup shape, rostered-player names, and owner names. The live season
-   * itself comes from this component's own `useLiveSeason`, so one still
-   * serves the whole page. Absent outside a live season, and the table with it.
+   * The season-odds simulation's settled inputs — the season's format, its
+   * lineup shape, and rostered-player names. The live season itself comes
+   * from this component's own `useLiveSeason`, so one still serves the whole
+   * page. Absent outside a live season, and the standings' odds columns with it.
    */
   seasonOdds?: {
     format: SeasonFormat;
     rosterPositions: string[];
     baked: Record<string, BakedPlayer>;
-    owners: Record<string, OwnerLabel>;
   };
   /**
    * Rendered between the header and the panels.
@@ -134,6 +135,12 @@ export function SeasonPanels({
   children?: React.ReactNode;
 }) {
   const live = useLiveSeason(refBySeason, initial, userIdToSlug, teamByPlayer);
+  // The odds for the live standings rows — the analyzer's simulation with no
+  // trade applied. Null input outside a live season; the hook idles and the
+  // columns stay off.
+  const { odds: seasonOddsMap, available: seasonOddsAvailable } = useSeasonOdds(
+    live && seasonOdds ? { live, refBySeason, ...seasonOdds } : null,
+  );
   const draft = useLiveDraft(refBySeason[String(live?.season ?? fallbackSeason)] ?? null);
   const phase = resolvePhase({ live, draft: draft.data });
   const lastPlace = useLastPlaceOdds(
@@ -248,7 +255,7 @@ export function SeasonPanels({
             hrefLabel="Season detail"
           />
           {inSeason && live ? (
-            <StandingsLive live={live} ownerNames={ownerNames} />
+            <StandingsLive live={live} ownerNames={ownerNames} odds={seasonOddsMap} showOdds={seasonOddsAvailable} />
           ) : lastSeason ? (
             <>
               <ListHeader>
@@ -366,12 +373,6 @@ export function SeasonPanels({
         </Panel>
       </div>
 
-      {/* The Whole league odds table — the analyzer's simulation with no trade
-          applied. Inside these panels so it reads the live season this
-          component already resolved, and only while the season is current. */}
-      {inSeason && live && seasonOdds ? (
-        <SeasonOdds live={live} refBySeason={refBySeason} {...seasonOdds} />
-      ) : null}
     </>
   );
 }
@@ -380,65 +381,129 @@ export function SeasonPanels({
 function StandingsLive({
   live,
   ownerNames,
+  odds,
+  showOdds,
 }: {
   live: NonNullable<LiveSeason>;
   ownerNames: Record<string, string>;
+  /** The season-odds simulation's first (only) scenario — null while it loads. */
+  odds: Map<number, Odds> | null;
+  /** False once the final week is scored: nothing left to play out, so the columns go away rather than sitting empty. */
+  showOdds: boolean;
 }) {
-  // Structurally the same table as the final standings below it — same columns,
-  // same widths, same playoff cut line. Only the contents differ, and two tables
-  // that mean the same thing should not look different.
+  // The live table carries the odds columns the final table below does not —
+  // the season is still being played, so where everyone stands includes where
+  // they might finish. Same rows, same widths, same playoff cut line otherwise.
   const rows = live.teams.slice().sort((a, b) => b.wins - a.wins || b.pointsFor - a.pointsFor);
 
+  // One percentage per column, same math as the analyzer's Whole league panel.
+  // A team that never makes the playoffs has no title-if-in to show.
+  const cell = (t: LiveTeam, key: "playoffs" | "champion" | "lastPlace") => {
+    if (odds == null) return <Skeleton className="ml-auto h-4 w-12" />;
+    const v = odds.get(t.rosterId)?.[key];
+    if (v == null) return <span className="text-chalk-600">—</span>;
+    return fmt.pct(v);
+  };
+  const titleIfInCell = (t: LiveTeam) => {
+    if (odds == null) return <Skeleton className="ml-auto h-4 w-12" />;
+    const o = odds.get(t.rosterId);
+    if (!o || o.playoffs <= 0) return <span className="text-chalk-600">—</span>;
+    return fmt.pct(o.champion / o.playoffs);
+  };
+
+  // Four extra columns do not fit a phone, so the table keeps its width and
+  // scrolls sideways on mobile instead of squeezing — same wrapper as the
+  // analyzer's Whole league panel.
   return (
-    <>
-      <ListHeader>
-        <Col className="w-5 shrink-0" hint="Standing, by wins then points for">
-          #
-        </Col>
-        <Col className="flex-1">Owner · Team name</Col>
-        <Col className="w-16 shrink-0 text-right" hint="Regular-season wins-losses">
-          W-L
-        </Col>
-        <Col
-          className="hidden w-20 shrink-0 text-right sm:block"
-          hint="Points For — total points scored so far this season"
-        >
-          PF
-        </Col>
-      </ListHeader>
-      <ol>
-        {rows.map((t, i) => (
-          <li
-            key={t.rosterId}
-            className={`flex items-center gap-3 border-b border-ink-700 px-4 py-2.5 last:border-0 sm:px-5 ${
-              // Playoff cut line after the 6th seed (bylaws 1.8.2.1).
-              i === 5 ? "border-b-accent-dim" : ""
-            }`}
+    <div className="overflow-x-auto">
+      <div className="max-sm:min-w-max">
+        <ListHeader>
+          <Col className="w-5 shrink-0" hint="Standing, by wins then points for">
+            #
+          </Col>
+          <Col className="flex-1">Owner · Team name</Col>
+          <Col className="w-16 shrink-0 text-right" hint="Regular-season wins-losses">
+            W-L
+          </Col>
+          <Col
+            className="hidden w-20 shrink-0 text-right sm:block"
+            hint="Points For — total points scored so far this season"
           >
-            <span className="tabular w-5 shrink-0 text-sm font-bold text-chalk-500">{i + 1}</span>
-            <Link
-              href={`/owners/${t.ownerSlug}/`}
-              className="min-w-0 flex-1 truncate text-sm font-medium transition-colors hover:text-accent"
+            PF
+          </Col>
+          {showOdds ? (
+            <>
+              <Col className="w-[4.75rem] shrink-0 text-right" hint="Chance of making the playoffs">
+                Playoffs
+              </Col>
+              <Col className="w-[4.75rem] shrink-0 text-right" hint="Chance of winning the championship">
+                Title
+              </Col>
+              <Col
+                className="w-[4.75rem] shrink-0 text-right"
+                hint="Championship odds among the seasons they make the playoffs"
+              >
+                Title if in
+              </Col>
+              <Col
+                className="w-[4.75rem] shrink-0 text-right"
+                hint="Chance of finishing last — losing the toilet bowl on Sleeper, the bottom of the consolation ladder on ESPN"
+              >
+                Last place
+              </Col>
+            </>
+          ) : null}
+        </ListHeader>
+        <ol>
+          {rows.map((t, i) => (
+            <li
+              key={t.rosterId}
+              className={`flex items-center gap-3 border-b border-ink-700 px-4 py-2.5 last:border-0 sm:px-5 ${
+                // Playoff cut line after the 6th seed (bylaws 1.8.2.1).
+                i === 5 ? "border-b-accent-dim" : ""
+              }`}
             >
-              {(t.ownerSlugs?.length ? t.ownerSlugs : [t.ownerSlug])
-                .map((s) => ownerNames[s] ?? s)
-                .join(" & ")}
-              {t.teamName ? (
-                <span className="ml-2 hidden text-[11px] text-chalk-600 sm:inline">
-                  {t.teamName}
-                </span>
+              <span className="tabular w-5 shrink-0 text-sm font-bold text-chalk-500">{i + 1}</span>
+              <Link
+                href={`/owners/${t.ownerSlug}/`}
+                className="min-w-0 flex-1 truncate text-sm font-medium transition-colors hover:text-accent"
+              >
+                {(t.ownerSlugs?.length ? t.ownerSlugs : [t.ownerSlug])
+                  .map((s) => ownerNames[s] ?? s)
+                  .join(" & ")}
+                {t.teamName ? (
+                  <span className="ml-2 hidden text-[11px] text-chalk-600 sm:inline">
+                    {t.teamName}
+                  </span>
+                ) : null}
+              </Link>
+              <span className="tabular w-16 shrink-0 whitespace-nowrap text-right text-sm text-chalk-300">
+                {fmt.record(t.wins, t.losses, t.ties)}
+              </span>
+              <span className="tabular hidden w-20 shrink-0 text-right text-sm text-chalk-500 sm:block">
+                {fmt.pts1(t.pointsFor)}
+              </span>
+              {showOdds ? (
+                <>
+                  <span className="tabular w-[4.75rem] shrink-0 whitespace-nowrap text-right text-sm text-chalk-300">
+                    {cell(t, "playoffs")}
+                  </span>
+                  <span className="tabular w-[4.75rem] shrink-0 whitespace-nowrap text-right text-sm text-chalk-300">
+                    {cell(t, "champion")}
+                  </span>
+                  <span className="tabular w-[4.75rem] shrink-0 whitespace-nowrap text-right text-sm text-chalk-300">
+                    {titleIfInCell(t)}
+                  </span>
+                  <span className="tabular w-[4.75rem] shrink-0 whitespace-nowrap text-right text-sm text-chalk-300">
+                    {cell(t, "lastPlace")}
+                  </span>
+                </>
               ) : null}
-            </Link>
-            <span className="tabular w-16 shrink-0 whitespace-nowrap text-right text-sm text-chalk-300">
-              {fmt.record(t.wins, t.losses, t.ties)}
-            </span>
-            <span className="tabular hidden w-20 shrink-0 text-right text-sm text-chalk-500 sm:block">
-              {fmt.pts1(t.pointsFor)}
-            </span>
-          </li>
-        ))}
-      </ol>
-    </>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
   );
 }
 

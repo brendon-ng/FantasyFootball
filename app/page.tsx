@@ -72,9 +72,6 @@ export default async function HomePage() {
           format: oddsFormat,
           rosterPositions: oddsRosterPositions,
           baked: oddsBaked,
-          owners: Object.fromEntries(
-            [...owners.values()].map((o) => [o.slug, { name: o.name, first: o.firstName }]),
-          ),
         }
       : undefined;
 

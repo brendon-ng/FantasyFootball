@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo } from "react";
 
-import { LeagueOdds, teamLabel, type BakedPlayer, type OwnerLabel } from "@/components/trade-analyzer";
+import type { BakedPlayer } from "@/components/trade-analyzer";
 import type { SeasonFormat } from "@/lib/data";
 import type { LeagueRef } from "@/lib/league-ref";
 import { lineupPositions, startingSlots, type Lineup } from "@/lib/lineup";
@@ -27,26 +27,29 @@ import type { LiveSeason, LiveTeam } from "@/lib/types";
 import { distribution } from "@/lib/win-probability";
 
 /**
- * The Whole league odds table, on the home page, for the season being played —
- * not in the context of a trade, just where everyone stands today.
+ * The season-odds simulation for the home page — the analyzer's numbers with
+ * no trade applied, baked into the live standings rows instead of a panel of
+ * their own.
  *
- * THE SAME TABLE AS THE ANALYZER'S, and the same numbers: the same simulation,
- * the same seed, the same inputs, with no trade applied. The analyzer's "before"
- * scenario is this table; its "after" is what a trade would do to it.
+ * THE SAME NUMBERS AS THE ANALYZER'S: the same simulation, the same seed, the
+ * same inputs, with no trade applied. The analyzer's "before" scenario is
+ * these odds; its "after" is what a trade would do to them.
  *
  * THE SAME PIPELINE TOO, minus the trade: the clock, the live rosters and
  * projections, the best lineup every remaining week, the fixtures, the
  * simulation. What it does NOT carry over is the trade machinery — no lock
  * screen, no finder, no free-agent setting (everyone may stream, the
  * analyzer's default), and no projection overrides. Overrides are a reader's
- * belief about a player, and a table with no way to see or change them should
- * not silently vary by browser: this one reads the published projections.
+ * belief about a player, and odds baked into the standings with no way to see
+ * or change them should not silently vary by browser: these read the published
+ * projections.
  *
  * ONE `useLiveSeason` SERVES THE WHOLE PAGE, so this takes the live season
- * SeasonPanels already resolved rather than fetching its own.
+ * SeasonPanels already resolved rather than fetching its own. Null input
+ * outside a live season — the inner hooks idle and it returns no odds.
  *
- * GATED TWICE. The server only renders it while a season is live, and it
- * renders nothing itself once the final week is scored — `firstOpen` past the
+ * GATED TWICE. The server only builds the inputs while a season is live, and
+ * the columns go away once the final week is scored — `firstOpen` past the
  * final week means there is nothing left to play out. Unlike the analyzer,
  * which stops modelling once the regular season ends, this plays out the
  * playoffs too: the standings are final by then, and the title and last-place
@@ -59,26 +62,42 @@ const SIMS = 20000;
 /** Fixed, so a reload and a screenshot show the same numbers. Same as the analyzer. */
 const SEED = 20261019;
 
+/** The shape every league here plays — 14 regular weeks, 6 playoff teams, weeks 15–17. For the null input. */
+const DEFAULT_FORMAT: SeasonFormat = {
+  regularSeasonWeeks: 14,
+  playoffWeekStart: 15,
+  finalWeek: 17,
+  playoffTeams: 6,
+  playoffRounds: 3,
+};
+/** Stable identities for the null input, so the defaults below do not change on every render and invalidate the memos. */
+const NO_REFS: Record<string, LeagueRef> = {};
+const NO_ROSTER_POSITIONS: string[] = [];
+const NO_BAKED: Record<string, BakedPlayer> = {};
+
 const range = (from: number, to: number): number[] =>
   from > to ? [] : Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
 type Lineups = Map<number, Map<number, Lineup>>;
 
-export function SeasonOdds({
-  live,
-  refBySeason,
-  owners,
-  format,
-  rosterPositions,
-  baked,
-}: {
+/**
+ * The odds for the live standings rows: the first (only) simulated scenario,
+ * keyed by roster id — null while it loads — and whether there is anything
+ * left to play out. The columns go away with `available`, not with the odds:
+ * a finished season has no odds, not loading ones.
+ */
+export function useSeasonOdds(input: {
   live: LiveSeason | null;
   refBySeason: Record<string, LeagueRef>;
-  owners: Record<string, OwnerLabel>;
   format: SeasonFormat;
   rosterPositions: string[];
   baked: Record<string, BakedPlayer>;
-}) {
+} | null): { odds: Map<number, Odds> | null; available: boolean } {
+  const live = input?.live ?? null;
+  const refBySeason = input?.refBySeason ?? NO_REFS;
+  const format = input?.format ?? DEFAULT_FORMAT;
+  const rosterPositions = input?.rosterPositions ?? NO_ROSTER_POSITIONS;
+  const baked = input?.baked ?? NO_BAKED;
   const season = live;
   const ref = season ? (refBySeason[String(season.season)] ?? null) : null;
 
@@ -217,9 +236,10 @@ export function SeasonOdds({
   );
 
   // ------------------------------------------------------------- the seasons
-  // There is a week left to play out — regular season or playoffs. Once the
-  // final is scored there is nothing to simulate and the table goes away.
-  const available = firstOpen <= format.finalWeek;
+  // There is a week left to play out — regular season or playoffs — and a
+  // season to play it in. Once the final is scored there is nothing to
+  // simulate and the columns go away.
+  const available = !!season && !season.unavailable && firstOpen <= format.finalWeek;
   const odds = useMemo((): Array<Map<number, Odds>> | null => {
     if (!before || !gamesReady || !available || teams.length === 0) return null;
     const totals = (L: Lineups) =>
@@ -259,18 +279,5 @@ export function SeasonOdds({
     });
   }, [before, gamesReady, available, teams, liveWeek, openWeeks, fixtures, fixedForWeek, teamStates, format, espn]);
 
-  const label = useCallback((t: LiveTeam | null | undefined) => (t ? teamLabel(t, owners) : "—"), [owners]);
-
-  if (!live || live.unavailable || teams.length === 0) return null;
-  return (
-    <LeagueOdds
-      teams={teams}
-      label={label}
-      odds={odds}
-      hasTrade={false}
-      involved={new Set()}
-      available={available}
-      legend="Simulated 20,000 times from where the league stands today."
-    />
-  );
+  return { odds: odds?.[0] ?? null, available };
 }
