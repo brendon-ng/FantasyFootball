@@ -15,6 +15,7 @@ import {
   fmt,
   placeColor,
 } from "@/components/ui";
+import { ClinchScenarios } from "@/components/clinch-scenarios";
 import { MatchupCards, type H2HRecord } from "@/components/matchup-cards";
 import { useSeasonOdds } from "@/components/season-odds";
 import type { BakedPlayer } from "@/components/trade-analyzer";
@@ -73,6 +74,7 @@ export function SeasonPanels({
   weeklyLowPunishment,
   regularSeasonWeeks,
   seasonOdds,
+  clinch,
   children,
 }: {
   initial: LiveSeason | null;
@@ -126,6 +128,11 @@ export function SeasonPanels({
     baked: Record<string, BakedPlayer>;
   };
   /**
+   * The seeding rules and realistic margins for the clinching scenarios, from
+   * the rules files and the league's history. Absent outside a live season.
+   */
+  clinch?: { tiebreaker: string; byes: number; margins: number[] };
+  /**
    * Rendered between the header and the panels.
    *
    * The draft panel and last season's tiles sit there and are SERVER content, so
@@ -138,7 +145,7 @@ export function SeasonPanels({
   // The odds for the live standings rows — the analyzer's simulation with no
   // trade applied. Null input outside a live season; the hook idles and the
   // columns stay off.
-  const { odds: seasonOddsMap, available: seasonOddsAvailable } = useSeasonOdds(
+  const { odds: seasonOddsMap, available: seasonOddsAvailable, games: seasonGames } = useSeasonOdds(
     live && seasonOdds ? { live, refBySeason, ...seasonOdds } : null,
   );
   const draft = useLiveDraft(refBySeason[String(live?.season ?? fallbackSeason)] ?? null);
@@ -373,6 +380,19 @@ export function SeasonPanels({
         </Panel>
       </div>
 
+      {/* Renders nothing unless some team can clinch this week. */}
+      {inSeason && live && seasonOdds && clinch ? (
+        <ClinchScenarios
+          live={live}
+          games={seasonGames}
+          ownerNames={ownerNames}
+          regularSeasonWeeks={seasonOdds.format.regularSeasonWeeks}
+          playoffTeams={seasonOdds.format.playoffTeams}
+          byes={clinch.byes}
+          tiebreaker={clinch.tiebreaker}
+          margins={clinch.margins}
+        />
+      ) : null}
     </>
   );
 }

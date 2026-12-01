@@ -23,6 +23,7 @@ import {
   teamStatesOf,
 } from "@/lib/season-odds-core";
 import type { Odds } from "@/lib/trade-sim";
+import type { LiveWeekGame } from "@/lib/live/types";
 import type { LiveSeason, LiveTeam } from "@/lib/types";
 
 /**
@@ -76,7 +77,8 @@ const NO_BAKED: Record<string, BakedPlayer> = {};
 /**
  * The odds for the live standings rows: the first (only) simulated scenario,
  * keyed by roster id — null while it loads — and whether there is anything
- * left to play out. The columns go away with `available`, not with the odds:
+ * left to play out. Also hands back the fixtures it fetched: Sleeper has no
+ * bulk scoreboard, so a second caller would cost another request per week. The columns go away with `available`, not with the odds:
  * a finished season has no odds, not loading ones.
  */
 export function useSeasonOdds(input: {
@@ -85,7 +87,12 @@ export function useSeasonOdds(input: {
   format: SeasonFormat;
   rosterPositions: string[];
   baked: Record<string, BakedPlayer>;
-} | null): { odds: Map<number, Odds> | null; available: boolean } {
+} | null): {
+  odds: Map<number, Odds> | null;
+  available: boolean;
+  /** The season's fixtures, week -> games, shared so the clinching scenarios need not fetch them again. */
+  games: Record<number, LiveWeekGame[]>;
+} {
   const live = input?.live ?? null;
   const refBySeason = input?.refBySeason ?? NO_REFS;
   const format = input?.format ?? DEFAULT_FORMAT;
@@ -154,5 +161,5 @@ export function useSeasonOdds(input: {
     [before, gamesReady, season, teams, teamStates, clock, format, fixtures, liveTotals, espn],
   );
 
-  return { odds, available: clock.available };
+  return { odds, available: clock.available, games };
 }

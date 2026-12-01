@@ -20,11 +20,13 @@ import {
   getPlayerTeams,
   getPlayers,
   getRecords,
+  getRealisticMargins,
   getRecordThresholds,
   getRosterPositions,
   getRules,
   getSeasonFormat,
   getSeasons,
+  getSeedingRules,
   getUserIdToSlug,
   keeperCycleSeason,
   meetingId,
@@ -74,6 +76,11 @@ export default async function HomePage() {
           baked: oddsBaked,
         }
       : undefined;
+
+  // The clinching scenarios' settled inputs: who seeds how, and how big a
+  // points swing this league's history calls realistic.
+  const seeding = seasonOdds && live ? getSeedingRules(live.season) : null;
+  const clinch = seeding ? { ...seeding, margins: getRealisticMargins() } : undefined;
 
   const finalized = seasons.filter((s) => s.finalized).sort((a, b) => b.season - a.season);
   const lastSeason = finalized[0];
@@ -146,6 +153,7 @@ export default async function HomePage() {
         // neither provider publishes it mid-season in a shape worth trusting.
         regularSeasonWeeks={lastSeason?.regularSeasonWeeks ?? 14}
         seasonOdds={seasonOdds}
+        clinch={clinch}
         h2h={Object.fromEntries(
           records
             .filter((r) => owners.get(r.ownerSlug)?.active)

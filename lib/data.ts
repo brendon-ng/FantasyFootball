@@ -1130,6 +1130,79 @@ export const getSeasonFormat = (season: number): SeasonFormat | null => {
 };
 
 /**
+ * How a season seeds, for the clinching scenarios: the tiebreaker after wins,
+ * and how many top seeds skip the first round.
+ *
+ * From the same inherited rules file as `getSeasonFormat`. `firstRoundByes`
+ * falls back to what the bracket implies — 2^rounds − playoff teams — and the
+ * tiebreaker to points for, which is what every league here has always used.
+ */
+export const getSeedingRules = (
+  season: number,
+): { tiebreaker: string; byes: number } | null => {
+  const dir = join(CONFIG, "rules");
+  const year = (existsSync(dir) ? readdirSync(dir) : [])
+    .map((f) => Number(f.replace(".json", "")))
+    .filter((y) => Number.isFinite(y) && y <= season)
+    .sort((a, b) => b - a)[0];
+  if (year == null) return null;
+  const r = JSON.parse(readFileSync(join(dir, `${year}.json`), "utf8")) as {
+    seedingTiebreaker?: string;
+    firstRoundByes?: number;
+    playoffTeams?: number;
+    playoffRounds?: number;
+  };
+  const implied = Math.max(0, 2 ** (r.playoffRounds ?? 3) - (r.playoffTeams ?? 6));
+  return { tiebreaker: r.seedingTiebreaker ?? "points-for", byes: r.firstRoundByes ?? implied };
+};
+
+/**
+ * What counts as a REALISTIC points swing between two teams, by number of
+ * weeks: `[unused, 1 week, 2 weeks, …]`.
+ *
+ * The 99th percentile of how far one team outscored another over k
+ * consecutive regular-season weeks, across every pair of teams in every
+ * season this league has played. So the clinching scenarios never lean on a
+ * 200-point week, and the bound is this league's, not a guess — Den Ops'
+ * one-week figure is about 85.
+ *
+ * Co-owners appear under each of their slugs with identical scores; a pair
+ * whose scores match in every week of a window is the same team and skipped.
+ * Windows with too little history fall back to √k scaling in `lib/clinch`.
+ */
+export const getRealisticMargins = once((): number[] => {
+  const byWeek = new Map<string, Map<string, number>>();
+  for (const m of getAllMeetings()) {
+    if (m.kind !== "regular" || m.weeks || m.week == null) continue;
+    const key = `${m.season}:${m.week}`;
+    const week = byWeek.get(key) ?? new Map<string, number>();
+    week.set(m.a.ownerSlug, m.a.points);
+    week.set(m.b.ownerSlug, m.b.points);
+    byWeek.set(key, week);
+  }
+  const out: number[] = [0];
+  for (let k = 1; k <= 6; k++) {
+    const gaps: number[] = [];
+    for (const [key, first] of byWeek) {
+      const [season, week] = key.split(":").map(Number);
+      const window = Array.from({ length: k }, (_, i) => byWeek.get(`${season}:${week + i}`));
+      if (window.some((w) => !w)) continue;
+      const slugs = [...first.keys()].filter((s) => window.every((w) => w!.has(s)));
+      for (const a of slugs) {
+        for (const b of slugs) {
+          if (a === b || window.every((w) => w!.get(a) === w!.get(b))) continue;
+          gaps.push(window.reduce((n, w) => n + w!.get(a)! - w!.get(b)!, 0));
+        }
+      }
+    }
+    if (gaps.length < 500) break;
+    gaps.sort((x, y) => x - y);
+    out.push(Math.round(gaps[Math.floor(0.99 * (gaps.length - 1))] * 10) / 10);
+  }
+  return out;
+});
+
+/**
  * Feature flags for the league this build serves.
  *
  * Gates whole subsystems rather than scattering `if (slug === ...)` — a redraft

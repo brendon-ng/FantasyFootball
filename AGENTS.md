@@ -2038,6 +2038,71 @@ Not modelled by the analyzer: a team pushed over the roster limit is not made to
 player it would cut is the one who never starts), three-team trades, and a
 season already in its playoffs — the home table plays those out instead, above.
 
+### Clinching scenarios
+
+Under the home page's live standings: what each team needs THIS WEEK to clinch
+a playoff spot, or a first-round bye where the format has byes — "a win, OR a
+loss and a Lauren loss, OR …", and in the final week only, "… and Jake outscores
+Ross by at least 25.72".
+`lib/clinch.ts` is the maths, pure like `lib/trade-sim.ts`;
+`components/clinch-scenarios.tsx` is the phrasing.
+
+RENDERS NOTHING UNLESS SOMEBODY HAS A SCENARIO. Teams already clinched are a
+footnote inside it, never a reason for it.
+
+THE SEEDING IS THE RULES FILE'S: `playoffTeams`, `firstRoundByes` and
+`seedingTiebreaker`, through `getSeedingRules()`. Only `points-for` is modelled
+— wins, a tie half a win, then points for, which Sleeper and apartment-401's
+ESPN settings both confirm — so any other tiebreaker gets no panel rather than
+a wrong one. Divisions and median games are not modelled either; no league here
+has them.
+
+"REALISTIC" IS THE LEAGUE'S OWN HISTORY. `getRealisticMargins()` is the 99th
+percentile of how far one team has outscored another over k consecutive
+regular-season weeks — about 85 for one week and 130 for two in Den Ops.
+
+POINTS FOR IS SETTLED BEFORE THE FINAL WEEK ONLY BY A GAP NOTHING LEFT CAN
+CLOSE — a lead bigger than that bound over every week still to play. Anything
+closer is UNDECIDED, and the rival is assumed to win the tiebreak, so a
+non-final week's scenarios are wins and losses only. It used to offer "Lindsey
+outscores Jake by 42.74" in week 13, which meant a lead going into week 14
+bigger than a realistic week — but a realistic week is not every week, and
+"clinched" has to mean clinched. Points conditions appear in the FINAL week,
+where nothing comes after; there the bound only filters out conditions that
+would need a team to outscore another by more than a 1-in-100 week. Both
+rules are printed under the panel.
+
+THE WEEK IS THE FIRST NOT FULLY SCORED, and the scenarios are about its FINAL
+results — they stand all week, live games included, until the platform scores
+it.
+
+EXACT, AND CHECKED BY BRUTE FORCE. Per team, every combination of this week's
+results; for each, the worst case over every remaining week (the team loses
+all of them, the rest arranged to put the most teams ahead — a pruned search,
+not a heuristic); then the minimal sets of points conditions that keep it
+safe; then a set cover folding 2^games outcomes into the fewest clauses that
+reproduce them exactly. `bruteForceSafe()` enumerates every remaining game
+outright: on week 13 of 2026 all three leagues agree on every one of 3,000+
+random score lines per target. About 15ms in a browser.
+
+A CONDITION BETWEEN TWO TEAMS PLAYING EACH OTHER IS A MARGIN OF VICTORY —
+"beats Haley by at least 65.98", with the redundant "wins" dropped — and a
+condition the result itself contradicts is removed before folding, or the
+panel prints scenarios that cannot happen.
+
+THE TEAM IN QUESTION LEADS EVERY LINE: its own result, then its points
+conditions — worded from its side ("Lindsey doesn't trail Jake by more than
+35.66", "doesn't lose to" against its own opponent) so it can lead even when
+its game is not in the scenario — then everyone else's games.
+
+A game between two OTHER teams is phrased from the CONTENDER's side — closer
+to the team in question, then the better record — so it reads "Brendon loses"
+rather than "Josh wins". A tied game is not covered.
+
+The fixtures come from `useSeasonOdds`, which hands back what it already
+fetched: Sleeper has no bulk scoreboard, so a second caller would be another
+request per week.
+
 ### The trade finder
 
 A second tab on the same page (`?view=finder`): the best trades one team could
