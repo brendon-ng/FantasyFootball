@@ -123,8 +123,11 @@ function pointAt(points: readonly OddsPoint[], t: number): OddsPoint | null {
 
 const niceMax = (v: number): number => [0.1, 0.25, 0.5, 1].find((m) => v <= m + 1e-9) ?? 1;
 
-/** Through `fmt.pctWhole`, like every percentage on the site — never a false lock. */
-const pct = (v: number | null): string => (v == null ? "—" : fmt.pctWhole(v));
+/**
+ * Through `fmt.pct`, to the tenth — the precision the history is stored at and
+ * the one the standings print, so a figure reads the same on both pages.
+ */
+const pct = (v: number | null): string => (v == null ? "—" : fmt.pct(v));
 
 function useWidth<T extends HTMLElement>(): [React.RefObject<T | null>, number] {
   const ref = useRef<T>(null);
@@ -956,7 +959,7 @@ function OddsChart({
           <g key={v}>
             <line x1={GUTTER} x2={width} y1={py(v)} y2={py(v)} stroke="#1e1e25" strokeWidth={1} />
             <text x={GUTTER - 6} y={py(v) + 3.5} textAnchor="end" fontSize={10} fill="#55555f" className="tabular">
-              {Math.round(v * 100)}%
+              {+(v * 100).toFixed(1)}%
             </text>
           </g>
         ))}

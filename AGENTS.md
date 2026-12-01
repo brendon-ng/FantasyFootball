@@ -1962,7 +1962,10 @@ group makes it the only writer. Never point a second writer at the branch.
 ```
 
 A point is `[unixSeconds, ...values]`, values metric-major in tenths of a
-percent. "Title if in" is derived in the browser, never stored, and blanked
+percent, and the chart prints them to that tenth through `fmt.pct`, matching the
+standings. NEVER ROUNDED ONTO AN ENDPOINT: `toStored()` keeps 0 and 1000 for an
+exact 0 or 1 and clamps everything else to 1..999, or a simulated 99.97% would
+come back off the branch as a lock. "Title if in" is derived in the browser, never stored, and blanked
 below a 2% playoff chance where two rounded tenths divide into noise.
 
 GRANULARITY FOLLOWS INFORMATION, NOT THE CALENDAR. Two rules, both in

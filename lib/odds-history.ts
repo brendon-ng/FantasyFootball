@@ -193,10 +193,23 @@ export function encodePoint(
   for (const m of ODDS_METRICS) {
     for (const team of teams) {
       const v = get(team.rosterId)?.[m];
-      out.push(v == null ? -1 : Math.round(v * ODDS_SCALE));
+      out.push(v == null ? -1 : toStored(v));
     }
   }
   return out;
+}
+
+/**
+ * A fraction to tenths of a percent, NEVER ROUNDED ONTO AN ENDPOINT. Only an
+ * exact 0 or 1 is stored as 0 or 1000: a simulated 99.97% rounds to 1000 and
+ * would read back as a lock, and 0.01% would read back as impossible — the
+ * false certainty `fmt.pct` refuses to print. Those clamp to 999 and 1, so the
+ * chart shows 99.9% and 0.1% instead.
+ */
+export function toStored(v: number): number {
+  if (v <= 0) return 0;
+  if (v >= 1) return ODDS_SCALE;
+  return Math.min(ODDS_SCALE - 1, Math.max(1, Math.round(v * ODDS_SCALE)));
 }
 
 /** One team's figure at a point, as a fraction — null where it was not recorded. */
