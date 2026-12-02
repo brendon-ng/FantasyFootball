@@ -1130,6 +1130,20 @@ export const getSeasonFormat = (season: number): SeasonFormat | null => {
 };
 
 /**
+ * When `season`'s draft finished (epoch ms), or null if it has not run.
+ *
+ * The moment `resolveKeepers` takes its roster snapshot for a season still
+ * being played: the draft is in the committed contracts, nothing after it is.
+ * So the live keeper layer applies only moves made AFTER this — replaying a
+ * preseason pickup on top of a contract that already includes the draft would
+ * wipe out a keep the draft recorded.
+ */
+export const getDraftCompletedAt = (season: number): number | null => {
+  const d = load<{ status?: string; last_picked?: number | null } | null>(`raw/${season}/draft.json`, null);
+  return d?.status === "complete" && d.last_picked ? d.last_picked : null;
+};
+
+/**
  * How a season seeds, for the clinching scenarios: the tiebreaker after wins,
  * and how many top seeds skip the first round.
  *

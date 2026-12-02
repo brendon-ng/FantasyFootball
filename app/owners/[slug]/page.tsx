@@ -12,6 +12,7 @@ import { Col, ListHeader, Panel, PanelHeader, Stat, fmt, placeColor } from "@/co
 import {
   features,
   getAdp,
+  getDraftCompletedAt,
   getKeepers,
   getLeagueRefs,
   getOwnerMap,
@@ -75,7 +76,10 @@ export default async function OwnerPage({ params }: { params: Promise<{ slug: st
    * many players the owner had received. `/keepers` was right all along because
    * it hands the live layer the whole league.
    */
-  const leagueContracts = getKeepers().final.filter((c) => c.ownerSlug);
+  // Unowned contracts too: a free-agent pickup of a player someone once
+  // drafted is priced off his old contract, and only the live layer can see
+  // that he has been picked up. See `useLiveContracts`.
+  const leagueContracts = getKeepers().final;
   // Counted from every season on record, so it is a career tally.
   const myLows = getWeeklyLows().filter((w) => w.ownerSlug === slug);
   const weeklyLows = myLows.length;
@@ -372,6 +376,7 @@ export default async function OwnerPage({ params }: { params: Promise<{ slug: st
             draftRounds={draftRounds}
             ownerSlug={slug}
             contracts={leagueContracts}
+            movesSince={getDraftCompletedAt(upcoming)}
             players={players}
             adp={Object.fromEntries(adp.byPlayer)}
             userIdToSlug={getUserIdToSlug()}

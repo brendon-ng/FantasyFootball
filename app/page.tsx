@@ -11,6 +11,7 @@ import {
   features,
   getAdp,
   getAllMeetings,
+  getDraftCompletedAt,
   getKeepers,
   getLeagueRefs,
   getLiveSchedule,
@@ -235,6 +236,8 @@ export default async function HomePage() {
           ) : (
             <HomeKeeperBoard
               draftRounds={draftRounds}
+              allContracts={keepers.final}
+              movesSince={getDraftCompletedAt(currentSeason)}
               contractsByOwner={[...byOwner.entries()].sort(([a], [b]) =>
                 (owners.get(a)?.name ?? a).localeCompare(owners.get(b)?.name ?? b),
               )}

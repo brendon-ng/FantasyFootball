@@ -16,10 +16,15 @@ export function OwnerContracts({
   leagueRef,
   maxKeepers,
   draftRounds,
+  movesSince = null,
 }: {
   ownerSlug: string;
+  /** End of a draft the baked contracts already include; see `getDraftCompletedAt`. */
+  movesSince?: number | null;
   /**
-   * EVERY owned contract in the league, not just this owner's.
+   * EVERY contract in the league, owned or not, not just this owner's.
+   * Unowned ones because a pickup of a player someone once drafted is priced
+   * off his old contract.
    *
    * The live layer reassigns ownership, so it has to see a player before it can
    * move him here — a trade received since the last archive is filed under the
@@ -38,6 +43,8 @@ export function OwnerContracts({
     leagueRef,
     userIdToSlug,
     contracts,
+    1,
+    movesSince,
   );
   const selected = byOwner.get(ownerSlug) ?? new Set<string>();
   const mine = live.filter((c) => c.ownerSlug === ownerSlug);

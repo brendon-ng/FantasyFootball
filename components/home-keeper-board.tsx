@@ -28,8 +28,17 @@ export function HomeKeeperBoard({
   leagueRef,
   maxKeepers,
   draftRounds,
+  allContracts,
+  movesSince = null,
 }: {
   contractsByOwner: Array<[string, KeeperContract[]]>;
+  /**
+   * EVERY contract, owned or not, for the live layer (see `useLiveContracts`).
+   * `contractsByOwner` only decides who gets a panel.
+   */
+  allContracts?: KeeperContract[];
+  /** End of a draft the baked contracts already include; see `getDraftCompletedAt`. */
+  movesSince?: number | null;
   ownerNames: Record<string, string>;
   userIdToSlug: Record<string, string>;
   players: Record<string, PlayerMeta>;
@@ -39,11 +48,13 @@ export function HomeKeeperBoard({
   leagueRef: LeagueRef | null;
   maxKeepers: number;
 }) {
-  const allBaked = contractsByOwner.flatMap(([, cs]) => cs);
+  const allBaked = allContracts ?? contractsByOwner.flatMap(([, cs]) => cs);
   const { byOwner, contracts: live, adjustments, ready } = useSelectedKeepers(
     leagueRef,
     userIdToSlug,
     allBaked,
+    1,
+    movesSince,
   );
   // Regroup from the adjusted set so a dropped player disappears and a pending
   // pickup appears, rather than the board showing last week's roster.

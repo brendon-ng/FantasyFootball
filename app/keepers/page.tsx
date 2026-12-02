@@ -11,6 +11,7 @@ import {
 import {
   features,
   getAdp,
+  getDraftCompletedAt,
   getDrafts,
   getKeepers,
   getLeagueRefs,
@@ -135,6 +136,8 @@ export default function KeepersPage() {
         <KeeperBoard
           draftRounds={draftRounds}
           contractsByOwner={contractsByOwner}
+          allContracts={keepers.final}
+          movesSince={getDraftCompletedAt(nextSeason)}
           ownerNames={ownerNames}
           userIdToSlug={getUserIdToSlug()}
           players={players}

@@ -25,6 +25,8 @@ export function useSelectedKeepers(
   contracts: KeeperContract[] = [],
   /** First week not yet baked into the derived data. */
   fromWeek = 1,
+  /** End of a draft the baked contracts already include; see `getDraftCompletedAt`. */
+  since: number | null = null,
 ): {
   byOwner: Map<string, Set<string>>;
   /** Contracts with pending preseason and in-week moves applied. */
@@ -52,6 +54,7 @@ export function useSelectedKeepers(
     rosterToOwner,
     liveRosterPlayers,
     rostersReady: live.status === "ready",
+    since,
   });
 
   return {

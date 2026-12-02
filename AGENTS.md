@@ -2761,6 +2761,34 @@ Real case that motivated it: Brendon dropped the SF and NE defences in the 2026
 preseason. The board showed 19 contracts for a 17-man roster and still listed
 both as his.
 
+IT COVERS THE WHOLE SEASON AFTER THE DRAFT, NOT JUST THE PRESEASON.
+`resolveKeepers` rolls the cycle at the draft and replays nothing after it until
+the season finalizes, so every in-season pickup, drop and trade reaches a
+contract only through `lib/keeper-live.ts`. It used to fetch four weeks; in
+December 2026 that left 15 rostered Den Ops players (the Jets defence among
+them) missing from every keeper board and every pickup after week 4 unpriced.
+It now fetches every week (18 small requests), and the rules live in
+`lib/keeper-live-core.ts`, pure, so they can be checked under node against
+real rosters: 0 missing, 0 on the wrong team.
+
+IT NEEDS EVERY CONTRACT, OWNED OR NOT. Every board used to pass only contracts
+with an owner, so a player whose last committed owner had dropped him could
+never be reassigned — and a pickup of somebody once drafted is priced off that
+old contract (min of R11 and his original round: the Jets are R11 off Reagan's
+R14, Tank Dell R7). Pass `getKeepers().final` whole; `contractsByOwner` only
+decides who gets a panel. Unowned contracts are 4KB gzipped.
+
+ONLY MOVES AFTER AN ARCHIVED DRAFT. `getDraftCompletedAt(season)` is the
+cutoff: the committed contracts already include that draft, so replaying a
+preseason pickup on top of it would wipe out a keep the draft recorded. Before
+the draft runs it is null and every move counts.
+
+THE DOT IS BUSY ALL SEASON — 63 of 182 Den Ops contracts in December — because
+those contracts genuinely differ from the committed ones. The real fix is for
+derive to replay the in-progress season's archived transactions after the
+draft, which would also correct `keepers.json` for every other reader (the lab,
+player pages); not done yet.
+
 ## Records set at the time
 
 `recordsAtTheTime()` in `derive.ts` flags games that set a league record the

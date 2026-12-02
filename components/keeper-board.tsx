@@ -36,8 +36,17 @@ export function KeeperBoard({
   leagueRef,
   maxKeepers,
   draftRounds,
+  allContracts,
+  movesSince = null,
 }: {
   contractsByOwner: Array<[string, KeeperContract[]]>;
+  /**
+   * EVERY contract, owned or not, for the live layer (see `useLiveContracts`).
+   * `contractsByOwner` only decides who gets a panel.
+   */
+  allContracts?: KeeperContract[];
+  /** End of a draft the baked contracts already include; see `getDraftCompletedAt`. */
+  movesSince?: number | null;
   ownerNames: Record<string, string>;
   /** Resolves a live roster's owner_id back to our stable slug. */
   userIdToSlug: Record<string, string>;
@@ -48,13 +57,13 @@ export function KeeperBoard({
   leagueRef: LeagueRef | null;
   maxKeepers: number;
 }) {
-  const allBaked = contractsByOwner.flatMap(([, cs]) => cs);
+  const allBaked = allContracts ?? contractsByOwner.flatMap(([, cs]) => cs);
   const {
     byOwner: selectedByOwner,
     contracts: liveContracts,
     adjustments,
     ready,
-  } = useSelectedKeepers(leagueRef, userIdToSlug, allBaked);
+  } = useSelectedKeepers(leagueRef, userIdToSlug, allBaked, 1, movesSince);
 
   // Regroup from the adjusted set: a player dropped in the preseason should
   // leave the board, and a pickup should appear, before week 1 finalises.
