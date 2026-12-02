@@ -25682,6 +25682,19 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 11
+    },
+    {
+      "action": "trade",
+      "faabSpent": null,
+      "fromSlug": "jaymie-lew",
+      "ownerSlug": "tyler-jung",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796172380295,
+      "toSlug": "tyler-jung",
+      "tradeId": "1433310292506320896",
+      "type": "trade",
+      "week": 12
     }
   ],
   "5846": [
@@ -35396,6 +35409,19 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "trade",
+      "faabSpent": null,
+      "fromSlug": "tyler-jung",
+      "ownerSlug": "jaymie-lew",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796172380295,
+      "toSlug": "jaymie-lew",
+      "tradeId": "1433310292506320896",
+      "type": "trade",
+      "week": 12
     }
   ],
   "7528": [

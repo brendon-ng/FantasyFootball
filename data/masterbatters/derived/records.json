@@ -228,6 +228,15 @@
   ],
   "highestCombined": [
     {
+      "opponentPoints": 140.82,
+      "opponentSlug": "joe-gibbons",
+      "ownerSlug": "ross-bechtel",
+      "points": 168.52,
+      "season": 2026,
+      "total": 309.34,
+      "week": 12
+    },
+    {
       "opponentPoints": 143.88,
       "opponentSlug": "robbie-goodman",
       "ownerSlug": "kaitlin-zarbis",
@@ -408,6 +417,15 @@
       "week": 12
     },
     {
+      "opponentPoints": 136.26,
+      "opponentSlug": "srishti-dhawan",
+      "ownerSlug": "allison-fosbery",
+      "points": 138.34,
+      "season": 2026,
+      "total": 274.6,
+      "week": 12
+    },
+    {
       "opponentPoints": 113.8,
       "opponentSlug": "josh-greenebaum",
       "ownerSlug": "kate-olson",
@@ -433,24 +451,6 @@
       "season": 2026,
       "total": 271.62,
       "week": 9
-    },
-    {
-      "opponentPoints": 112.74,
-      "opponentSlug": "robbie-goodman",
-      "ownerSlug": "lindsey-freeze",
-      "points": 158.86,
-      "season": 2025,
-      "total": 271.6,
-      "week": 6
-    },
-    {
-      "opponentPoints": 129.5,
-      "opponentSlug": "lindsey-freeze",
-      "ownerSlug": "srishti-dhawan",
-      "points": 140.82,
-      "season": 2025,
-      "total": 270.32,
-      "week": 2
     }
   ],
   "lowestCombined": [
@@ -543,6 +543,15 @@
       "season": 2025,
       "total": 187.12,
       "week": 8
+    },
+    {
+      "opponentPoints": 82.34,
+      "opponentSlug": "kaitlin-zarbis",
+      "ownerSlug": "kate-olson",
+      "points": 105.24,
+      "season": 2026,
+      "total": 187.58,
+      "week": 12
     },
     {
       "opponentPoints": 72.06,
@@ -669,15 +678,6 @@
       "season": 2025,
       "total": 200.1,
       "week": 15
-    },
-    {
-      "opponentPoints": 89.22,
-      "opponentSlug": "robbie-goodman",
-      "ownerSlug": "kate-olson",
-      "points": 112.14,
-      "season": 2025,
-      "total": 201.36,
-      "week": 10
     }
   ],
   "narrowestWin": [
@@ -725,6 +725,15 @@
       "points": 98.12,
       "season": 2025,
       "week": 1
+    },
+    {
+      "margin": 2.08,
+      "opponentPoints": 136.26,
+      "opponentSlug": "srishti-dhawan",
+      "ownerSlug": "allison-fosbery",
+      "points": 138.34,
+      "season": 2026,
+      "week": 12
     },
     {
       "margin": 2.14,
@@ -844,6 +853,15 @@
       "week": 13
     },
     {
+      "margin": 4.6,
+      "opponentPoints": 110.32,
+      "opponentSlug": "jake-gibbons",
+      "ownerSlug": "brendon-ng",
+      "points": 114.92,
+      "season": 2026,
+      "week": 12
+    },
+    {
       "margin": 4.64,
       "opponentPoints": 98.94,
       "opponentSlug": "brendon-ng",
@@ -887,24 +905,6 @@
       "points": 116.22,
       "season": 2025,
       "week": 1
-    },
-    {
-      "margin": 6.04,
-      "opponentPoints": 118.1,
-      "opponentSlug": "josh-greenebaum",
-      "ownerSlug": "lindsey-freeze",
-      "points": 124.14,
-      "season": 2025,
-      "week": 14
-    },
-    {
-      "margin": 6.42,
-      "opponentPoints": 123.74,
-      "opponentSlug": "srishti-dhawan",
-      "ownerSlug": "jake-gibbons",
-      "points": 130.16,
-      "season": 2026,
-      "week": 3
     }
   ],
   "playerHigh": [
@@ -923,6 +923,14 @@
       "season": 2025,
       "started": true,
       "week": 10
+    },
+    {
+      "ownerSlug": "srishti-dhawan",
+      "playerId": "9221",
+      "points": 48.2,
+      "season": 2026,
+      "started": true,
+      "week": 12
     },
     {
       "ownerSlug": "kaitlin-zarbis",
@@ -973,6 +981,14 @@
       "week": 10
     },
     {
+      "ownerSlug": "allison-fosbery",
+      "playerId": "7594",
+      "points": 44,
+      "season": 2026,
+      "started": true,
+      "week": 12
+    },
+    {
       "ownerSlug": "kate-olson",
       "playerId": "8137",
       "points": 43.5,
@@ -987,6 +1003,14 @@
       "season": 2025,
       "started": true,
       "week": 9
+    },
+    {
+      "ownerSlug": "ross-bechtel",
+      "playerId": "7525",
+      "points": 43,
+      "season": 2026,
+      "started": true,
+      "week": 12
     },
     {
       "ownerSlug": "kate-olson",
@@ -1083,30 +1107,6 @@
       "season": 2025,
       "started": true,
       "week": 2
-    },
-    {
-      "ownerSlug": "srishti-dhawan",
-      "playerId": "4034",
-      "points": 39.1,
-      "season": 2025,
-      "started": true,
-      "week": 7
-    },
-    {
-      "ownerSlug": "aidan-kelleher",
-      "playerId": "8112",
-      "points": 38.8,
-      "season": 2025,
-      "started": true,
-      "week": 9
-    },
-    {
-      "ownerSlug": "kate-olson",
-      "playerId": "4984",
-      "points": 38.76,
-      "season": 2025,
-      "started": true,
-      "week": 1
     }
   ],
   "weeklyHigh": [
@@ -1173,6 +1173,14 @@
       "points": 168.92,
       "season": 2025,
       "week": 3
+    },
+    {
+      "opponentPoints": 140.82,
+      "opponentSlug": "joe-gibbons",
+      "ownerSlug": "ross-bechtel",
+      "points": 168.52,
+      "season": 2026,
+      "week": 12
     },
     {
       "opponentPoints": 109.92,
@@ -1301,14 +1309,6 @@
       "points": 151.2,
       "season": 2025,
       "week": 16
-    },
-    {
-      "opponentPoints": 128.54,
-      "opponentSlug": "vance-armstrong",
-      "ownerSlug": "srishti-dhawan",
-      "points": 151.12,
-      "season": 2025,
-      "week": 5
     }
   ],
   "weeklyLow": [
@@ -1425,6 +1425,14 @@
       "week": 8
     },
     {
+      "opponentPoints": 105.24,
+      "opponentSlug": "kate-olson",
+      "ownerSlug": "kaitlin-zarbis",
+      "points": 82.34,
+      "season": 2026,
+      "week": 12
+    },
+    {
       "opponentPoints": 95.78,
       "opponentSlug": "aidan-kelleher",
       "ownerSlug": "srishti-dhawan",
@@ -1502,14 +1510,6 @@
       "ownerSlug": "kaitlin-zarbis",
       "points": 86.84,
       "season": 2025,
-      "week": 1
-    },
-    {
-      "opponentPoints": 100.96,
-      "opponentSlug": "kate-olson",
-      "ownerSlug": "kaitlin-zarbis",
-      "points": 87.56,
-      "season": 2026,
       "week": 1
     }
   ]

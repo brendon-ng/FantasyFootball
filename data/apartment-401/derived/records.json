@@ -345,6 +345,15 @@
       "week": 9
     },
     {
+      "opponentPoints": 151.24,
+      "opponentSlug": "mark-mcgreal",
+      "ownerSlug": "isaac-edejer",
+      "points": 153.5,
+      "season": 2026,
+      "total": 304.74,
+      "week": 12
+    },
+    {
       "opponentPoints": 127.24,
       "opponentSlug": "haley-rao",
       "ownerSlug": "charlie-stoksik",
@@ -442,15 +451,6 @@
       "season": 2021,
       "total": 286.46,
       "week": 3
-    },
-    {
-      "opponentPoints": 120.26,
-      "opponentSlug": "eric-wong",
-      "ownerSlug": "jivan-gubbi",
-      "points": 163.78,
-      "season": 2026,
-      "total": 284.04,
-      "week": 8
     }
   ],
   "lowestCombined": [
@@ -507,6 +507,15 @@
       "season": 2023,
       "total": 155.02,
       "week": 9
+    },
+    {
+      "opponentPoints": 59.2,
+      "opponentSlug": "diana-gonzalez",
+      "ownerSlug": "haley-rao",
+      "points": 96.84,
+      "season": 2026,
+      "total": 156.04,
+      "week": 12
     },
     {
       "opponentPoints": 78.14,
@@ -669,15 +678,6 @@
       "season": 2025,
       "total": 171.2,
       "week": 17
-    },
-    {
-      "opponentPoints": 77,
-      "opponentSlug": "brendon-ng",
-      "ownerSlug": "jivan-gubbi",
-      "points": 94.86,
-      "season": 2022,
-      "total": 171.86,
-      "week": 6
     }
   ],
   "narrowestWin": [
@@ -965,6 +965,14 @@
       "week": 11
     },
     {
+      "ownerSlug": "isaac-edejer",
+      "playerId": "9221",
+      "points": 50.7,
+      "season": 2026,
+      "started": true,
+      "week": 12
+    },
+    {
       "ownerSlug": "jivan-gubbi",
       "playerId": "7564",
       "points": 50.1,
@@ -995,6 +1003,14 @@
       "season": 2024,
       "started": true,
       "week": 2
+    },
+    {
+      "ownerSlug": "charlie-stoksik",
+      "playerId": "7594",
+      "points": 47.5,
+      "season": 2026,
+      "started": true,
+      "week": 12
     },
     {
       "ownerSlug": "isaac-edejer",
@@ -1091,22 +1107,6 @@
       "season": 2026,
       "started": true,
       "week": 3
-    },
-    {
-      "ownerSlug": "eric-wong",
-      "playerId": "7564",
-      "points": 43.1,
-      "season": 2024,
-      "started": true,
-      "week": 14
-    },
-    {
-      "ownerSlug": "sam-ellison",
-      "playerId": "6797",
-      "points": 42.82,
-      "season": 2021,
-      "started": true,
-      "week": 5
     }
   ],
   "weeklyHigh": [
@@ -1385,6 +1385,14 @@
       "week": 7
     },
     {
+      "opponentPoints": 96.84,
+      "opponentSlug": "haley-rao",
+      "ownerSlug": "diana-gonzalez",
+      "points": 59.2,
+      "season": 2026,
+      "week": 12
+    },
+    {
       "opponentPoints": 99.82,
       "opponentSlug": "brendon-ng",
       "ownerSlug": "sam-ellison",
@@ -1503,14 +1511,6 @@
       "points": 67.7,
       "season": 2025,
       "week": 17
-    },
-    {
-      "opponentPoints": 164.1,
-      "opponentSlug": "brendon-ng",
-      "ownerSlug": "diana-gonzalez",
-      "points": 68.6,
-      "season": 2022,
-      "week": 13
     }
   ]
 }

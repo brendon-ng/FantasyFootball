@@ -1,6 +1,57 @@
 [
   {
     "adds": {
+      "5844": 3,
+      "7526": 5
+    },
+    "consenter_ids": [
+      3,
+      5
+    ],
+    "created": 1796090312653,
+    "creator": "999142984568557568",
+    "draft_picks": [
+      {
+        "league_id": null,
+        "owner_id": 5,
+        "previous_owner_id": 3,
+        "roster_id": 3,
+        "round": 16,
+        "season": "2027"
+      },
+      {
+        "league_id": null,
+        "owner_id": 3,
+        "previous_owner_id": 5,
+        "roster_id": 5,
+        "round": 17,
+        "season": "2027"
+      }
+    ],
+    "drops": {
+      "5844": 5,
+      "7526": 3
+    },
+    "leg": 12,
+    "metadata": {
+      "poll_id": "1433328532414529536",
+      "veto_msg_id": "1433328532733300736"
+    },
+    "roster_ids": [
+      3,
+      5
+    ],
+    "settings": {
+      "expires_at": 1796111999
+    },
+    "status": "complete",
+    "status_updated": 1796172380295,
+    "transaction_id": "1433310292506320896",
+    "type": "trade",
+    "waiver_budget": []
+  },
+  {
+    "adds": {
       "13394": 9
     },
     "consenter_ids": [

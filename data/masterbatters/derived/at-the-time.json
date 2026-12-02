@@ -344,6 +344,16 @@
       "value": 43.3
     }
   ],
+  "2026-12-joe-gibbons-vs-ross-bechtel": [
+    {
+      "kind": "combined-high",
+      "label": "Highest scoring matchup in league history",
+      "opponentSlug": "joe-gibbons",
+      "ownerSlug": "ross-bechtel",
+      "stillStands": true,
+      "value": 309.34
+    }
+  ],
   "2026-7-ross-bechtel-vs-srishti-dhawan": [
     {
       "kind": "weekly-low",
@@ -359,7 +369,7 @@
       "label": "Highest scoring matchup in league history",
       "opponentSlug": "robbie-goodman",
       "ownerSlug": "kaitlin-zarbis",
-      "stillStands": true,
+      "stillStands": false,
       "value": 307.46
     }
   ]

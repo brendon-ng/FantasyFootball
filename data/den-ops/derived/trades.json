@@ -1230,5 +1230,52 @@
     "timestamp": 1792269471323,
     "vetoed": false,
     "week": 6
+  },
+  {
+    "id": "1433310292506320896",
+    "legs": [
+      {
+        "fromSlug": "jaymie-lew",
+        "kind": "player",
+        "playerId": "5844",
+        "toSlug": "tyler-jung"
+      },
+      {
+        "fromSlug": "tyler-jung",
+        "kind": "player",
+        "playerId": "7526",
+        "toSlug": "jaymie-lew"
+      },
+      {
+        "fromSlug": "tyler-jung",
+        "kind": "pick",
+        "pick": {
+          "originalSlug": "tyler-jung",
+          "round": 16,
+          "season": 2027
+        },
+        "toSlug": "jaymie-lew"
+      },
+      {
+        "fromSlug": "jaymie-lew",
+        "kind": "pick",
+        "pick": {
+          "originalSlug": "jaymie-lew",
+          "round": 17,
+          "season": 2027
+        },
+        "toSlug": "tyler-jung"
+      }
+    ],
+    "ownerSlugs": [
+      "jaymie-lew",
+      "tyler-jung"
+    ],
+    "preseason": false,
+    "season": 2026,
+    "source": "sleeper",
+    "timestamp": 1796172380295,
+    "vetoed": false,
+    "week": 12
   }
 ]

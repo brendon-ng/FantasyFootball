@@ -11,13 +11,13 @@
       }
     ],
     "lastPlaces": 0,
-    "losses": 8,
+    "losses": 9,
     "ownerSlug": "jake-gibbons",
     "playoffAppearances": 1,
-    "pointsAgainst": 3027.26,
-    "pointsAgainstPerGame": 112.12,
-    "pointsFor": 3412.36,
-    "pointsForPerGame": 126.38,
+    "pointsAgainst": 3142.18,
+    "pointsAgainstPerGame": 112.22,
+    "pointsFor": 3522.68,
+    "pointsForPerGame": 125.81,
     "runnerUps": 0,
     "seasonsPlayed": 1,
     "thirdPlaces": 0,
@@ -48,14 +48,14 @@
         "wins": 2
       },
       "brendon-ng": {
-        "losses": 1,
+        "losses": 2,
         "playoff": {
           "losses": 0,
           "ties": 0,
           "wins": 1
         },
-        "pointsAgainst": 322.82,
-        "pointsFor": 348.18,
+        "pointsAgainst": 437.74,
+        "pointsFor": 458.5,
         "ties": 0,
         "wins": 2
       },
@@ -180,7 +180,7 @@
         "wins": 2
       }
     },
-    "winPct": 0.7037,
+    "winPct": 0.6786,
     "wins": 19,
     "worstFinish": 1
   },
@@ -199,10 +199,10 @@
     "losses": 9,
     "ownerSlug": "kate-olson",
     "playoffAppearances": 1,
-    "pointsAgainst": 3004.14,
-    "pointsAgainstPerGame": 111.26,
-    "pointsFor": 3101.22,
-    "pointsForPerGame": 114.86,
+    "pointsAgainst": 3086.48,
+    "pointsAgainstPerGame": 110.23,
+    "pointsFor": 3206.46,
+    "pointsForPerGame": 114.52,
     "runnerUps": 0,
     "seasonsPlayed": 1,
     "thirdPlaces": 0,
@@ -287,10 +287,10 @@
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 221.1,
-        "pointsFor": 247.98,
+        "pointsAgainst": 303.44,
+        "pointsFor": 353.22,
         "ties": 0,
-        "wins": 2
+        "wins": 3
       },
       "lindsey-freeze": {
         "losses": 0,
@@ -365,8 +365,8 @@
         "wins": 1
       }
     },
-    "winPct": 0.6667,
-    "wins": 18,
+    "winPct": 0.6786,
+    "wins": 19,
     "worstFinish": 6
   },
   {
@@ -384,10 +384,10 @@
     "losses": 12,
     "ownerSlug": "brendon-ng",
     "playoffAppearances": 1,
-    "pointsAgainst": 3023.06,
-    "pointsAgainstPerGame": 107.97,
-    "pointsFor": 2993.34,
-    "pointsForPerGame": 106.91,
+    "pointsAgainst": 3133.38,
+    "pointsAgainstPerGame": 108.05,
+    "pointsFor": 3108.26,
+    "pointsForPerGame": 107.18,
     "runnerUps": 1,
     "seasonsPlayed": 1,
     "thirdPlaces": 0,
@@ -424,10 +424,10 @@
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 348.18,
-        "pointsFor": 322.82,
+        "pointsAgainst": 458.5,
+        "pointsFor": 437.74,
         "ties": 0,
-        "wins": 1
+        "wins": 2
       },
       "joe-gibbons": {
         "losses": 0,
@@ -550,8 +550,8 @@
         "wins": 1
       }
     },
-    "winPct": 0.5714,
-    "wins": 16,
+    "winPct": 0.5862,
+    "wins": 17,
     "worstFinish": 2
   },
   {
@@ -566,13 +566,13 @@
       }
     ],
     "lastPlaces": 0,
-    "losses": 12,
+    "losses": 13,
     "ownerSlug": "aidan-kelleher",
     "playoffAppearances": 1,
-    "pointsAgainst": 3245.98,
-    "pointsAgainstPerGame": 115.93,
-    "pointsFor": 3414.76,
-    "pointsForPerGame": 121.96,
+    "pointsAgainst": 3374.3,
+    "pointsAgainstPerGame": 116.36,
+    "pointsFor": 3526.36,
+    "pointsForPerGame": 121.6,
     "runnerUps": 0,
     "seasonsPlayed": 1,
     "thirdPlaces": 0,
@@ -627,14 +627,14 @@
         "wins": 1
       },
       "josh-greenebaum": {
-        "losses": 0,
+        "losses": 1,
         "playoff": {
           "losses": 0,
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 181.26,
-        "pointsFor": 285.84,
+        "pointsAgainst": 309.58,
+        "pointsFor": 397.44,
         "ties": 0,
         "wins": 2
       },
@@ -735,7 +735,7 @@
         "wins": 0
       }
     },
-    "winPct": 0.5714,
+    "winPct": 0.5517,
     "wins": 16,
     "worstFinish": 4
   },
@@ -754,10 +754,10 @@
     "losses": 12,
     "ownerSlug": "allison-fosbery",
     "playoffAppearances": 1,
-    "pointsAgainst": 3213.86,
-    "pointsAgainstPerGame": 119.03,
-    "pointsFor": 3330.52,
-    "pointsForPerGame": 123.35,
+    "pointsAgainst": 3350.12,
+    "pointsAgainstPerGame": 119.65,
+    "pointsFor": 3468.86,
+    "pointsForPerGame": 123.89,
     "runnerUps": 0,
     "seasonsPlayed": 1,
     "thirdPlaces": 0,
@@ -890,10 +890,10 @@
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 276.72,
-        "pointsFor": 209.16,
+        "pointsAgainst": 412.98,
+        "pointsFor": 347.5,
         "ties": 0,
-        "wins": 0
+        "wins": 1
       },
       "thomas-moore": {
         "losses": 2,
@@ -920,8 +920,8 @@
         "wins": 2
       }
     },
-    "winPct": 0.5556,
-    "wins": 15,
+    "winPct": 0.5714,
+    "wins": 16,
     "worstFinish": 5
   },
   {
@@ -936,13 +936,13 @@
       }
     ],
     "lastPlaces": 0,
-    "losses": 13,
+    "losses": 14,
     "ownerSlug": "kaitlin-zarbis",
     "playoffAppearances": 1,
-    "pointsAgainst": 3161.12,
-    "pointsAgainstPerGame": 117.08,
-    "pointsFor": 3390.74,
-    "pointsForPerGame": 125.58,
+    "pointsAgainst": 3266.36,
+    "pointsAgainstPerGame": 116.66,
+    "pointsFor": 3473.08,
+    "pointsForPerGame": 124.04,
     "runnerUps": 0,
     "seasonsPlayed": 1,
     "thirdPlaces": 1,
@@ -1021,14 +1021,14 @@
         "wins": 2
       },
       "kate-olson": {
-        "losses": 2,
+        "losses": 3,
         "playoff": {
           "losses": 0,
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 247.98,
-        "pointsFor": 221.1,
+        "pointsAgainst": 353.22,
+        "pointsFor": 303.44,
         "ties": 0,
         "wins": 0
       },
@@ -1105,7 +1105,7 @@
         "wins": 0
       }
     },
-    "winPct": 0.5185,
+    "winPct": 0.5,
     "wins": 14,
     "worstFinish": 3
   },
@@ -1124,10 +1124,10 @@
     "losses": 14,
     "ownerSlug": "lindsey-freeze",
     "playoffAppearances": 0,
-    "pointsAgainst": 3182.36,
-    "pointsAgainstPerGame": 117.87,
-    "pointsFor": 3246.52,
-    "pointsForPerGame": 120.24,
+    "pointsAgainst": 3274.46,
+    "pointsAgainstPerGame": 116.95,
+    "pointsFor": 3367.26,
+    "pointsForPerGame": 120.26,
     "runnerUps": 0,
     "seasonsPlayed": 1,
     "thirdPlaces": 0,
@@ -1236,10 +1236,10 @@
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 234.7,
-        "pointsFor": 340.42,
+        "pointsAgainst": 326.8,
+        "pointsFor": 461.16,
         "ties": 0,
-        "wins": 2
+        "wins": 3
       },
       "ross-bechtel": {
         "losses": 0,
@@ -1272,10 +1272,10 @@
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 234.7,
-        "pointsFor": 340.42,
+        "pointsAgainst": 326.8,
+        "pointsFor": 461.16,
         "ties": 0,
-        "wins": 2
+        "wins": 3
       },
       "vance-armstrong": {
         "losses": 1,
@@ -1290,8 +1290,8 @@
         "wins": 1
       }
     },
-    "winPct": 0.4815,
-    "wins": 13,
+    "winPct": 0.5,
+    "wins": 14,
     "worstFinish": 8
   },
   {
@@ -1306,13 +1306,13 @@
       }
     ],
     "lastPlaces": 0,
-    "losses": 15,
+    "losses": 16,
     "ownerSlug": "srishti-dhawan",
     "playoffAppearances": 0,
-    "pointsAgainst": 3358.32,
-    "pointsAgainstPerGame": 119.94,
-    "pointsFor": 3269.84,
-    "pointsForPerGame": 116.78,
+    "pointsAgainst": 3496.66,
+    "pointsAgainstPerGame": 120.57,
+    "pointsFor": 3406.1,
+    "pointsForPerGame": 117.45,
     "runnerUps": 0,
     "seasonsPlayed": 1,
     "thirdPlaces": 0,
@@ -1331,14 +1331,14 @@
         "wins": 1
       },
       "allison-fosbery": {
-        "losses": 0,
+        "losses": 1,
         "playoff": {
           "losses": 0,
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 209.16,
-        "pointsFor": 276.72,
+        "pointsAgainst": 347.5,
+        "pointsFor": 412.98,
         "ties": 0,
         "wins": 2
       },
@@ -1475,7 +1475,7 @@
         "wins": 1
       }
     },
-    "winPct": 0.4643,
+    "winPct": 0.4483,
     "wins": 13,
     "worstFinish": 9
   },
@@ -1494,10 +1494,10 @@
     "losses": 16,
     "ownerSlug": "josh-greenebaum",
     "playoffAppearances": 0,
-    "pointsAgainst": 3193.6,
-    "pointsAgainstPerGame": 118.28,
-    "pointsFor": 3042.82,
-    "pointsForPerGame": 112.7,
+    "pointsAgainst": 3305.2,
+    "pointsAgainstPerGame": 118.04,
+    "pointsFor": 3171.14,
+    "pointsForPerGame": 113.25,
     "runnerUps": 0,
     "seasonsPlayed": 1,
     "thirdPlaces": 0,
@@ -1510,10 +1510,10 @@
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 285.84,
-        "pointsFor": 181.26,
+        "pointsAgainst": 397.44,
+        "pointsFor": 309.58,
         "ties": 0,
-        "wins": 0
+        "wins": 1
       },
       "allison-fosbery": {
         "losses": 1,
@@ -1660,355 +1660,9 @@
         "wins": 0
       }
     },
-    "winPct": 0.4074,
-    "wins": 11,
+    "winPct": 0.4286,
+    "wins": 12,
     "worstFinish": 7
-  },
-  {
-    "averageFinish": 12,
-    "bestFinish": 12,
-    "championships": 0,
-    "finishes": [
-      {
-        "place": 12,
-        "season": 2025,
-        "seed": 11
-      }
-    ],
-    "lastPlaces": 1,
-    "losses": 18,
-    "ownerSlug": "robbie-goodman",
-    "playoffAppearances": 0,
-    "pointsAgainst": 3193.62,
-    "pointsAgainstPerGame": 118.28,
-    "pointsFor": 3005.26,
-    "pointsForPerGame": 111.31,
-    "runnerUps": 0,
-    "seasonsPlayed": 1,
-    "thirdPlaces": 0,
-    "ties": 0,
-    "vs": {
-      "aidan-kelleher": {
-        "losses": 2,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 238.98,
-        "pointsFor": 218.16,
-        "ties": 0,
-        "wins": 0
-      },
-      "allison-fosbery": {
-        "losses": 1,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 337.82,
-        "pointsFor": 364.6,
-        "ties": 0,
-        "wins": 2
-      },
-      "brendon-ng": {
-        "losses": 2,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 229.3,
-        "pointsFor": 216.88,
-        "ties": 0,
-        "wins": 0
-      },
-      "jake-gibbons": {
-        "losses": 2,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 319.72,
-        "pointsFor": 334.62,
-        "ties": 0,
-        "wins": 1
-      },
-      "joe-gibbons": {
-        "losses": 0,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 99.2,
-        "pointsFor": 108.48,
-        "ties": 0,
-        "wins": 1
-      },
-      "josh-greenebaum": {
-        "losses": 0,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 153.24,
-        "pointsFor": 232.34,
-        "ties": 0,
-        "wins": 2
-      },
-      "kaitlin-zarbis": {
-        "losses": 2,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 325.74,
-        "pointsFor": 261.42,
-        "ties": 0,
-        "wins": 0
-      },
-      "kate-olson": {
-        "losses": 2,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 232.1,
-        "pointsFor": 197.3,
-        "ties": 0,
-        "wins": 0
-      },
-      "lindsey-freeze": {
-        "losses": 2,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 340.42,
-        "pointsFor": 234.7,
-        "ties": 0,
-        "wins": 0
-      },
-      "ross-bechtel": {
-        "losses": 0,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 232,
-        "pointsFor": 241.7,
-        "ties": 0,
-        "wins": 2
-      },
-      "srishti-dhawan": {
-        "losses": 2,
-        "playoff": {
-          "losses": 1,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 361.02,
-        "pointsFor": 298.1,
-        "ties": 0,
-        "wins": 1
-      },
-      "vance-armstrong": {
-        "losses": 3,
-        "playoff": {
-          "losses": 1,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 324.08,
-        "pointsFor": 296.96,
-        "ties": 0,
-        "wins": 0
-      }
-    },
-    "winPct": 0.3333,
-    "wins": 9,
-    "worstFinish": 12
-  },
-  {
-    "averageFinish": 12,
-    "bestFinish": 12,
-    "championships": 0,
-    "finishes": [
-      {
-        "place": 12,
-        "season": 2025,
-        "seed": 11
-      }
-    ],
-    "lastPlaces": 1,
-    "losses": 18,
-    "ownerSlug": "thomas-moore",
-    "playoffAppearances": 0,
-    "pointsAgainst": 3193.62,
-    "pointsAgainstPerGame": 118.28,
-    "pointsFor": 3005.26,
-    "pointsForPerGame": 111.31,
-    "runnerUps": 0,
-    "seasonsPlayed": 1,
-    "thirdPlaces": 0,
-    "ties": 0,
-    "vs": {
-      "aidan-kelleher": {
-        "losses": 2,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 238.98,
-        "pointsFor": 218.16,
-        "ties": 0,
-        "wins": 0
-      },
-      "allison-fosbery": {
-        "losses": 1,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 337.82,
-        "pointsFor": 364.6,
-        "ties": 0,
-        "wins": 2
-      },
-      "brendon-ng": {
-        "losses": 2,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 229.3,
-        "pointsFor": 216.88,
-        "ties": 0,
-        "wins": 0
-      },
-      "jake-gibbons": {
-        "losses": 2,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 319.72,
-        "pointsFor": 334.62,
-        "ties": 0,
-        "wins": 1
-      },
-      "joe-gibbons": {
-        "losses": 0,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 99.2,
-        "pointsFor": 108.48,
-        "ties": 0,
-        "wins": 1
-      },
-      "josh-greenebaum": {
-        "losses": 0,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 153.24,
-        "pointsFor": 232.34,
-        "ties": 0,
-        "wins": 2
-      },
-      "kaitlin-zarbis": {
-        "losses": 2,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 325.74,
-        "pointsFor": 261.42,
-        "ties": 0,
-        "wins": 0
-      },
-      "kate-olson": {
-        "losses": 2,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 232.1,
-        "pointsFor": 197.3,
-        "ties": 0,
-        "wins": 0
-      },
-      "lindsey-freeze": {
-        "losses": 2,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 340.42,
-        "pointsFor": 234.7,
-        "ties": 0,
-        "wins": 0
-      },
-      "ross-bechtel": {
-        "losses": 0,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 232,
-        "pointsFor": 241.7,
-        "ties": 0,
-        "wins": 2
-      },
-      "srishti-dhawan": {
-        "losses": 2,
-        "playoff": {
-          "losses": 1,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 361.02,
-        "pointsFor": 298.1,
-        "ties": 0,
-        "wins": 1
-      },
-      "vance-armstrong": {
-        "losses": 3,
-        "playoff": {
-          "losses": 1,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 324.08,
-        "pointsFor": 296.96,
-        "ties": 0,
-        "wins": 0
-      }
-    },
-    "winPct": 0.3333,
-    "wins": 9,
-    "worstFinish": 12
   },
   {
     "averageFinish": 10,
@@ -2025,10 +1679,10 @@
     "losses": 19,
     "ownerSlug": "ross-bechtel",
     "playoffAppearances": 0,
-    "pointsAgainst": 3301.4,
-    "pointsAgainstPerGame": 122.27,
-    "pointsFor": 2910.12,
-    "pointsForPerGame": 107.78,
+    "pointsAgainst": 3442.22,
+    "pointsAgainstPerGame": 122.94,
+    "pointsFor": 3078.64,
+    "pointsForPerGame": 109.95,
     "runnerUps": 0,
     "seasonsPlayed": 1,
     "thirdPlaces": 0,
@@ -2089,10 +1743,10 @@
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 182.5,
-        "pointsFor": 121.1,
+        "pointsAgainst": 323.32,
+        "pointsFor": 289.62,
         "ties": 0,
-        "wins": 0
+        "wins": 1
       },
       "josh-greenebaum": {
         "losses": 1,
@@ -2191,9 +1845,355 @@
         "wins": 1
       }
     },
-    "winPct": 0.2963,
-    "wins": 8,
+    "winPct": 0.3214,
+    "wins": 9,
     "worstFinish": 10
+  },
+  {
+    "averageFinish": 12,
+    "bestFinish": 12,
+    "championships": 0,
+    "finishes": [
+      {
+        "place": 12,
+        "season": 2025,
+        "seed": 11
+      }
+    ],
+    "lastPlaces": 1,
+    "losses": 19,
+    "ownerSlug": "robbie-goodman",
+    "playoffAppearances": 0,
+    "pointsAgainst": 3314.36,
+    "pointsAgainstPerGame": 118.37,
+    "pointsFor": 3097.36,
+    "pointsForPerGame": 110.62,
+    "runnerUps": 0,
+    "seasonsPlayed": 1,
+    "thirdPlaces": 0,
+    "ties": 0,
+    "vs": {
+      "aidan-kelleher": {
+        "losses": 2,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 238.98,
+        "pointsFor": 218.16,
+        "ties": 0,
+        "wins": 0
+      },
+      "allison-fosbery": {
+        "losses": 1,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 337.82,
+        "pointsFor": 364.6,
+        "ties": 0,
+        "wins": 2
+      },
+      "brendon-ng": {
+        "losses": 2,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 229.3,
+        "pointsFor": 216.88,
+        "ties": 0,
+        "wins": 0
+      },
+      "jake-gibbons": {
+        "losses": 2,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 319.72,
+        "pointsFor": 334.62,
+        "ties": 0,
+        "wins": 1
+      },
+      "joe-gibbons": {
+        "losses": 0,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 99.2,
+        "pointsFor": 108.48,
+        "ties": 0,
+        "wins": 1
+      },
+      "josh-greenebaum": {
+        "losses": 0,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 153.24,
+        "pointsFor": 232.34,
+        "ties": 0,
+        "wins": 2
+      },
+      "kaitlin-zarbis": {
+        "losses": 2,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 325.74,
+        "pointsFor": 261.42,
+        "ties": 0,
+        "wins": 0
+      },
+      "kate-olson": {
+        "losses": 2,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 232.1,
+        "pointsFor": 197.3,
+        "ties": 0,
+        "wins": 0
+      },
+      "lindsey-freeze": {
+        "losses": 3,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 461.16,
+        "pointsFor": 326.8,
+        "ties": 0,
+        "wins": 0
+      },
+      "ross-bechtel": {
+        "losses": 0,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 232,
+        "pointsFor": 241.7,
+        "ties": 0,
+        "wins": 2
+      },
+      "srishti-dhawan": {
+        "losses": 2,
+        "playoff": {
+          "losses": 1,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 361.02,
+        "pointsFor": 298.1,
+        "ties": 0,
+        "wins": 1
+      },
+      "vance-armstrong": {
+        "losses": 3,
+        "playoff": {
+          "losses": 1,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 324.08,
+        "pointsFor": 296.96,
+        "ties": 0,
+        "wins": 0
+      }
+    },
+    "winPct": 0.3214,
+    "wins": 9,
+    "worstFinish": 12
+  },
+  {
+    "averageFinish": 12,
+    "bestFinish": 12,
+    "championships": 0,
+    "finishes": [
+      {
+        "place": 12,
+        "season": 2025,
+        "seed": 11
+      }
+    ],
+    "lastPlaces": 1,
+    "losses": 19,
+    "ownerSlug": "thomas-moore",
+    "playoffAppearances": 0,
+    "pointsAgainst": 3314.36,
+    "pointsAgainstPerGame": 118.37,
+    "pointsFor": 3097.36,
+    "pointsForPerGame": 110.62,
+    "runnerUps": 0,
+    "seasonsPlayed": 1,
+    "thirdPlaces": 0,
+    "ties": 0,
+    "vs": {
+      "aidan-kelleher": {
+        "losses": 2,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 238.98,
+        "pointsFor": 218.16,
+        "ties": 0,
+        "wins": 0
+      },
+      "allison-fosbery": {
+        "losses": 1,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 337.82,
+        "pointsFor": 364.6,
+        "ties": 0,
+        "wins": 2
+      },
+      "brendon-ng": {
+        "losses": 2,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 229.3,
+        "pointsFor": 216.88,
+        "ties": 0,
+        "wins": 0
+      },
+      "jake-gibbons": {
+        "losses": 2,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 319.72,
+        "pointsFor": 334.62,
+        "ties": 0,
+        "wins": 1
+      },
+      "joe-gibbons": {
+        "losses": 0,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 99.2,
+        "pointsFor": 108.48,
+        "ties": 0,
+        "wins": 1
+      },
+      "josh-greenebaum": {
+        "losses": 0,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 153.24,
+        "pointsFor": 232.34,
+        "ties": 0,
+        "wins": 2
+      },
+      "kaitlin-zarbis": {
+        "losses": 2,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 325.74,
+        "pointsFor": 261.42,
+        "ties": 0,
+        "wins": 0
+      },
+      "kate-olson": {
+        "losses": 2,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 232.1,
+        "pointsFor": 197.3,
+        "ties": 0,
+        "wins": 0
+      },
+      "lindsey-freeze": {
+        "losses": 3,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 461.16,
+        "pointsFor": 326.8,
+        "ties": 0,
+        "wins": 0
+      },
+      "ross-bechtel": {
+        "losses": 0,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 232,
+        "pointsFor": 241.7,
+        "ties": 0,
+        "wins": 2
+      },
+      "srishti-dhawan": {
+        "losses": 2,
+        "playoff": {
+          "losses": 1,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 361.02,
+        "pointsFor": 298.1,
+        "ties": 0,
+        "wins": 1
+      },
+      "vance-armstrong": {
+        "losses": 3,
+        "playoff": {
+          "losses": 1,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 324.08,
+        "pointsFor": 296.96,
+        "ties": 0,
+        "wins": 0
+      }
+    },
+    "winPct": 0.3214,
+    "wins": 9,
+    "worstFinish": 12
   },
   {
     "averageFinish": 11,
@@ -2374,13 +2374,13 @@
     "championships": 0,
     "finishes": [],
     "lastPlaces": 0,
-    "losses": 7,
+    "losses": 8,
     "ownerSlug": "joe-gibbons",
     "playoffAppearances": 0,
-    "pointsAgainst": 1337,
-    "pointsAgainstPerGame": 121.55,
-    "pointsFor": 1301.2,
-    "pointsForPerGame": 118.29,
+    "pointsAgainst": 1505.52,
+    "pointsAgainstPerGame": 125.46,
+    "pointsFor": 1442.02,
+    "pointsForPerGame": 120.17,
     "runnerUps": 0,
     "seasonsPlayed": 0,
     "thirdPlaces": 0,
@@ -2495,14 +2495,14 @@
         "wins": 0
       },
       "ross-bechtel": {
-        "losses": 0,
+        "losses": 1,
         "playoff": {
           "losses": 0,
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 121.1,
-        "pointsFor": 182.5,
+        "pointsAgainst": 289.62,
+        "pointsFor": 323.32,
         "ties": 0,
         "wins": 1
       },
@@ -2531,7 +2531,7 @@
         "wins": 0
       }
     },
-    "winPct": 0.3636,
+    "winPct": 0.3333,
     "wins": 4,
     "worstFinish": null
   }

@@ -273,6 +273,15 @@
       "week": 15
     },
     {
+      "opponentPoints": 147.44,
+      "opponentSlug": "lauren-gross",
+      "ownerSlug": "cassidy-pensa",
+      "points": 193.64,
+      "season": 2026,
+      "total": 341.08,
+      "week": 12
+    },
+    {
       "opponentPoints": 166.2,
       "opponentSlug": "spencer-kim",
       "ownerSlug": "safvet-besen",
@@ -442,15 +451,6 @@
       "season": 2022,
       "total": 315.6,
       "week": 13
-    },
-    {
-      "opponentPoints": 136.8,
-      "opponentSlug": "jake-gibbons",
-      "ownerSlug": "reagan-schmidt",
-      "points": 178.1,
-      "season": 2024,
-      "total": 314.9,
-      "week": 15
     }
   ],
   "lowestCombined": [
@@ -1053,6 +1053,14 @@
       "week": 12
     },
     {
+      "ownerSlug": "reagan-schmidt",
+      "playerId": "9221",
+      "points": 48.2,
+      "season": 2026,
+      "started": true,
+      "week": 12
+    },
+    {
       "ownerSlug": "olivia-nelli",
       "playerId": "4034",
       "points": 47.7,
@@ -1099,14 +1107,6 @@
       "season": 2024,
       "started": true,
       "week": 12
-    },
-    {
-      "ownerSlug": "olivia-nelli",
-      "playerId": "4199",
-      "points": 45.6,
-      "season": 2020,
-      "started": true,
-      "week": 2
     }
   ],
   "weeklyHigh": [
@@ -1157,6 +1157,14 @@
       "points": 195.28,
       "season": 2021,
       "week": 5
+    },
+    {
+      "opponentPoints": 147.44,
+      "opponentSlug": "lauren-gross",
+      "ownerSlug": "cassidy-pensa",
+      "points": 193.64,
+      "season": 2026,
+      "week": 12
     },
     {
       "opponentPoints": 122.5,
@@ -1301,14 +1309,6 @@
       "points": 179.42,
       "season": 2024,
       "week": 14
-    },
-    {
-      "opponentPoints": 147.98,
-      "opponentSlug": "reagan-schmidt",
-      "ownerSlug": "jaymie-lew",
-      "points": 179.32,
-      "season": 2024,
-      "week": 13
     }
   ],
   "weeklyLow": [

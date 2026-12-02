@@ -12951,6 +12951,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 12
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "aidan-kelleher",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796105987489,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 12
     }
   ],
   "11632": [
