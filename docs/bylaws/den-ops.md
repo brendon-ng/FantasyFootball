@@ -337,6 +337,13 @@ Bylaws 1.7.2.4.2 is confirmed by the data: of 38 keepers in 2025, 36 match their
 2024 draft round exactly, and both exceptions are drop-and-re-add — Chase Brown
 R12 to R11 and Jakobi Meyers R16 to R11.
 
+1.7.2.4.2's "round originally drafted" applies only to a player dropped DURING
+THE SEASON he was drafted or kept for. One who goes through a later draft
+neither drafted nor kept is an Undrafted Free Agent (1.7.2.4.1) at R11 —
+confirmed by the league in December 2026 on Tank Dell (drafted R7 in 2025,
+undrafted in 2026, picked up by Safvet: R11, not R7). `endUndraftedClaims()` in
+`scripts/derive.ts` ends the draft claim at each draft.
+
 ### The contract cycle
 
 `revalueExhausted()` in `scripts/derive.ts` implements 1.7.2.2.1. THREE SEASONS AT

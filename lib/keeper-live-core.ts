@@ -80,7 +80,9 @@ export function applyLiveMoves({
         continue;
       }
 
-      if (!prior) {
+      // No draft claim in force — never drafted, or went undrafted at a draft
+      // since: an Undrafted Free Agent (1.7.2.4.1). Mirrors `resolveKeepers`.
+      if (!prior || prior.originalDraftRound === null) {
         byId.set(playerId, {
           playerId,
           ownerSlug: owner,
@@ -89,11 +91,15 @@ export function applyLiveMoves({
           keepsRemaining: maxKeeps,
           expired: false,
           origin: "undrafted-fa",
-          startSeason: 0,
+          startSeason: prior?.startSeason ?? 0,
           originalDraftRound: null,
-          provenance: [`picked up ${when(t)} — R${undraftedFreeAgentRound} value`],
+          provenance: [
+            ...(prior?.provenance ?? []),
+            `undrafted FA pickup by ${owner ?? "?"} ${when(t)} — R${undraftedFreeAgentRound} value`,
+          ],
         });
-        note(playerId, `picked up ${when(t)} — R${undraftedFreeAgentRound}`);
+        const changed = !prior || prior.ownerSlug !== owner || prior.round !== undraftedFreeAgentRound || prior.origin !== "undrafted-fa";
+        if (changed) note(playerId, `picked up ${when(t)} — R${undraftedFreeAgentRound}`);
       } else {
         // "11th round OR the round originally drafted, whichever is EARLIER."
         const base = prior.originalDraftRound ?? undraftedFreeAgentRound;

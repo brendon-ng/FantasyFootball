@@ -2773,10 +2773,12 @@ real rosters: 0 missing, 0 on the wrong team.
 
 IT NEEDS EVERY CONTRACT, OWNED OR NOT. Every board used to pass only contracts
 with an owner, so a player whose last committed owner had dropped him could
-never be reassigned — and a pickup of somebody once drafted is priced off that
-old contract (min of R11 and his original round: the Jets are R11 off Reagan's
-R14, Tank Dell R7). Pass `getKeepers().final` whole; `contractsByOwner` only
-decides who gets a panel. Unowned contracts are 4KB gzipped.
+never be reassigned — and a pickup is priced off that old contract: min of R11
+and his original round if he was dropped during the season he was drafted for
+(Kamara, Spencer's 2026 R16, picked up by Jaymie: R11), R11 if a draft has
+passed him by since (see "A draft nobody claims a player in"). Pass
+`getKeepers().final` whole; `contractsByOwner` only decides who gets a panel.
+Unowned contracts are 4KB gzipped.
 
 ONLY MOVES AFTER AN ARCHIVED DRAFT. `getDraftCompletedAt(season)` is the
 cutoff: the committed contracts already include that draft, so replaying a
@@ -3180,6 +3182,25 @@ is not a transaction, so there is nothing for it to double-apply.
 Verified with a fixture 2026 draft: the 2024 and 2025 cycles came out
 byte-identical, a 2026 cycle appeared, 36 contracts expired on their second keep,
 and the 184 rostered players fell to the 168 actually drafted.
+
+### A draft nobody claims a player in ends his draft claim
+
+Bylaw 1.7.2.4.2 prices a pickup at min(R11, round originally drafted), but only
+for drafted players and keepers DROPPED DURING THE SEASON. A player who goes
+through a draft neither drafted nor kept is, for that season, an Undrafted Free
+Agent under 1.7.2.4.1: R11, however early somebody once took him.
+`endUndraftedClaims()` in `scripts/derive.ts` applies it at every draft — the
+contract loses its owner and its `originalDraftRound`, keeps its provenance, and
+a later pickup prices as an undrafted FA. `lib/keeper-live-core.ts` mirrors it.
+
+The league caught it, not the code: Tank Dell was drafted R7 by Brendon in
+2025, not kept, undrafted in 2026, and picked up by Safvet — the board said R7,
+the bylaws say R11. Before the fix the old round survived any number of drafts.
+
+Re-deriving changed no current owned contract's cost (one label, Parker
+Washington, reacquired → undrafted-fa at the same R11) and two historical ones,
+both 2025 and both exactly this case: Keenan Allen R9 → R11 and Evan McPherson
+R10 → R11. Neither was kept in 2026, so no keeper cost moved.
 
 ### The contract cycle is THREE seasons, not two
 

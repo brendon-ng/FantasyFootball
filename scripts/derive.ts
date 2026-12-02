@@ -815,6 +815,31 @@ export function revalueExhausted(
   return done;
 }
 
+/**
+ * A draft nobody claimed a player in ENDS his draft claim (bylaws 1.7.2.4).
+ *
+ * 1.7.2.4.2's "round they were originally drafted in" covers drafted players
+ * and keepers DROPPED DURING THE SEASON. A player who goes through a draft
+ * neither drafted nor kept is, for that season, an Undrafted Free Agent under
+ * 1.7.2.4.1 — R11 — however early somebody once took him. Tank Dell is the
+ * case that surfaced it: drafted R7 in 2025, not kept, undrafted in 2026, and
+ * picked up by Safvet as an R11, not an R7.
+ *
+ * So at every draft, each contract for a player not drafted or kept loses its
+ * owner and its `originalDraftRound`, and a later pickup prices as an
+ * undrafted free agent. The contract itself stays, provenance and all, so the
+ * player page still shows the whole history.
+ */
+function endUndraftedClaims(contracts: Map<string, KeeperContract>, drafted: Set<string>, season: number): void {
+  for (const c of contracts.values()) {
+    if (drafted.has(c.playerId)) continue;
+    if (c.ownerSlug === null && c.originalDraftRound === null) continue;
+    c.ownerSlug = null;
+    c.originalDraftRound = null;
+    c.provenance.push(`${season} draft: went undrafted — free agent; a pickup is now an undrafted FA (bylaws 1.7.2.4.1)`);
+  }
+}
+
 function resolveKeepers(seasons: SeasonData[], draftOnly: DraftOnlySeason[] = []): {
   perSeason: SeasonKeepers[];
   final: KeeperContract[];
@@ -838,8 +863,20 @@ function resolveKeepers(seasons: SeasonData[], draftOnly: DraftOnlySeason[] = []
 
     // Replay draft picks and transactions in true chronological order. A
     // preseason trade must be applied before the draft that follows it.
+    // The draft ends with its last pick, and that is when every unclaimed
+    // player loses his draft claim — see `endUndraftedClaims`.
+    const draftedThisSeason = new Set(d.picks.map((p) => p.player_id));
+    let picksLeft = d.picks.length;
+    let claimsEnded = picksLeft === 0;
+    const endClaims = () => {
+      if (claimsEnded || picksLeft > 0) return;
+      endUndraftedClaims(contracts, draftedThisSeason, d.season);
+      claimsEnded = true;
+    };
+
     for (const ev of seasonTimeline(d)) {
       if (ev.kind === "pick") {
+        picksLeft--;
         const p = ev.pick;
         if (ignoredPlayers.has(p.player_id)) continue;
         const owner = d.rosterToOwner.get(Number(p.roster_id)) ?? null;
@@ -878,6 +915,7 @@ function resolveKeepers(seasons: SeasonData[], draftOnly: DraftOnlySeason[] = []
         continue;
       }
 
+      endClaims();
       const { txn: t, week, preseason } = ev;
       const when = preseason ? `${d.season} preseason` : `${d.season} wk${week}`;
 
@@ -916,7 +954,9 @@ function resolveKeepers(seasons: SeasonData[], draftOnly: DraftOnlySeason[] = []
         }
 
         const faRound = kr.undraftedFreeAgentRound;
-        if (!prior) {
+        // No draft claim in force — never drafted, or went undrafted since:
+        // an Undrafted Free Agent (1.7.2.4.1). History kept where there is one.
+        if (!prior || prior.originalDraftRound === null) {
           contracts.set(playerId, {
             playerId,
             ownerSlug: owner,
@@ -927,7 +967,7 @@ function resolveKeepers(seasons: SeasonData[], draftOnly: DraftOnlySeason[] = []
             origin: "undrafted-fa",
             startSeason: d.season,
             originalDraftRound: null,
-            provenance: [`${when}: undrafted FA pickup by ${owner} — R${faRound} value`],
+            provenance: [...(prior?.provenance ?? []), `${when}: undrafted FA pickup by ${owner} — R${faRound} value`],
           });
         } else {
           // "11th round OR the round originally drafted, whichever is EARLIER"
@@ -952,6 +992,8 @@ function resolveKeepers(seasons: SeasonData[], draftOnly: DraftOnlySeason[] = []
         }
       }
     }
+
+    endClaims();
 
     // Reconcile ownership against the season's actual final roster.
     //
@@ -1030,11 +1072,8 @@ function resolveKeepers(seasons: SeasonData[], draftOnly: DraftOnlySeason[] = []
       }
     }
 
+    endUndraftedClaims(contracts, drafted, d.season);
     for (const c of contracts.values()) {
-      if (!drafted.has(c.playerId) && c.ownerSlug !== null) {
-        c.ownerSlug = null;
-        c.provenance.push(`${d.season} draft: went undrafted — free agent`);
-      }
       c.keepsRemaining = Math.max(0, kr.maxKeepsAtOriginalCost - c.keepsUsed);
       c.expired = c.keepsRemaining === 0;
     }
