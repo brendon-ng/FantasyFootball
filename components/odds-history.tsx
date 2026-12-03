@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { Segmented } from "@/components/form";
 import { useIdentity } from "@/components/identity";
@@ -122,6 +122,54 @@ function pointAt(points: readonly OddsPoint[], t: number): OddsPoint | null {
 }
 
 const niceMax = (v: number): number => [0.1, 0.25, 0.5, 1].find((m) => v <= m + 1e-9) ?? 1;
+
+/** A chart's vertical range, as probabilities: `[bottom, top]`. */
+type YRange = readonly [number, number];
+
+/**
+ * How a chart picks its scale. `all` is zero to a round ceiling over every
+ * team; `pinned` fits the pinned teams alone, so a race at the top is not
+ * flattened by the teams at the bottom.
+ */
+type ScaleMode = "all" | "pinned";
+
+/**
+ * The narrowest a fitted range may be. The recorder's deadband is half a point,
+ * so anything tighter is a few steps of noise blown up to fill the chart.
+ */
+const MIN_SPAN = 0.05;
+const STEPS = [0.01, 0.02, 0.025, 0.05, 0.1, 0.2, 0.25, 0.5];
+
+/**
+ * A readable range around `lo..hi`: padded a little so a line does not ride
+ * the edge, kept inside 0..100%, and snapped to a step that leaves a round
+ * midpoint for the middle gridline.
+ */
+function fitRange(lo: number, hi: number): YRange {
+  if (hi - lo < MIN_SPAN) {
+    const mid = (lo + hi) / 2;
+    lo = mid - MIN_SPAN / 2;
+    hi = mid + MIN_SPAN / 2;
+  }
+  const pad = (hi - lo) * 0.08;
+  lo -= pad;
+  hi += pad;
+  if (lo < 0) [lo, hi] = [0, hi - lo];
+  if (hi > 1) [lo, hi] = [lo - (hi - 1), 1];
+  lo = Math.max(0, lo);
+  const step = STEPS.find((s) => s * 4 >= hi - lo) ?? 1;
+  lo = Math.max(0, Math.floor(lo / step + 1e-9) * step);
+  hi = Math.min(1, Math.ceil(hi / step - 1e-9) * step);
+  // An even number of steps, so the middle gridline lands on one.
+  if (Math.round((hi - lo) / step) % 2) {
+    if (hi + step <= 1 + 1e-9) hi += step;
+    else lo = Math.max(0, lo - step);
+  }
+  return [lo, hi];
+}
+
+/** A gridline label: whole where it is whole, to the tenth where it is not. */
+const tick = (v: number): string => `${+(v * 100).toFixed(1)}%`;
 
 /**
  * Through `fmt.pct`, to the tenth — the precision the history is stored at and
@@ -415,6 +463,32 @@ function SeasonOdds({
     [pins],
   );
 
+  // ---- the vertical scale
+  //
+  // TWO WAYS, one for each thing people want. The SCALE toggle sets every
+  // chart at once: all teams (zero to a round ceiling, the honest overview) or
+  // fitted to the pinned teams, which is how a race at the top gets room — the
+  // also-rans are clipped off the bottom instead of squashing it. DRAGGING THE
+  // AXIS of one chart zooms that chart to the band dragged, for the case the
+  // toggle cannot guess; double-click or "Reset zoom" undoes it. Choosing a
+  // scale clears every drag, so the toggle always means what it says.
+  const [scale, setScaleState] = useState<ScaleMode>("all");
+  const [zoom, setZoom] = useState<Partial<Record<ChartKey, YRange>>>({});
+  const setScale = useCallback((m: ScaleMode) => {
+    setScaleState(m);
+    setZoom({});
+  }, []);
+  const zoomChart = useCallback(
+    (key: ChartKey, r: YRange | null) =>
+      setZoom((z) => {
+        const next = { ...z };
+        if (r) next[key] = r;
+        else delete next[key];
+        return next;
+      }),
+    [],
+  );
+
   // ---- the linked crosshair and hover
   const at = pointAt(points, cursor ?? domain.to);
 
@@ -441,7 +515,7 @@ function SeasonOdds({
       <PanelHeader
         title="Odds over time"
         meta={`checked ${agoLabel(index.checkedAt)}`}
-        legend="Shaded bands are when the league's starters were on the field; quiet days are compressed. Tap a name or a line to compare."
+        legend="Shaded bands are when the league's starters were on the field; quiet days are compressed. Tap a name or a line to compare. Drag up or down a chart's scale to zoom it."
       />
       <div className="space-y-3 border-b border-ink-600 px-4 py-3 sm:px-5">
         <div className="flex flex-wrap items-center gap-2">
@@ -460,6 +534,17 @@ function SeasonOdds({
             onSeason={selectSeason}
             onWeeks={selectWeeks}
           />
+          <div className="ml-auto">
+            <Segmented
+              label="Vertical scale"
+              value={scale}
+              options={[
+                { value: "all", label: "All teams", hint: "Every chart from 0%, scaled to fit every team" },
+                { value: "pinned", label: "Fit pinned", hint: "Every chart fitted to the pinned teams alone" },
+              ]}
+              onChange={setScale}
+            />
+          </div>
         </div>
         <Brush
           axis={seasonAxis}
@@ -531,6 +616,9 @@ function SeasonOdds({
                   pins={pins}
                   colorOf={colorOf}
                   hover={hover}
+                  scale={scale}
+                  zoom={zoom[c.key] ?? null}
+                  onZoom={(r) => zoomChart(c.key, r)}
                   cursor={cursor}
                   at={at}
                   label={shortLabel}
@@ -809,6 +897,9 @@ function OddsChart({
   pins,
   colorOf,
   hover,
+  scale,
+  zoom,
+  onZoom,
   cursor,
   at,
   label,
@@ -827,6 +918,10 @@ function OddsChart({
   pins: number[];
   colorOf: Map<number, string>;
   hover: number | null;
+  scale: ScaleMode;
+  /** A range dragged on this chart's axis; wins over `scale` until reset. */
+  zoom: YRange | null;
+  onZoom: (r: YRange | null) => void;
   cursor: number | null;
   at: OddsPoint | null;
   label: (t: OddsTeam) => string;
@@ -846,12 +941,38 @@ function OddsChart({
     return first ? [first, ...inside] : inside;
   }, [points, domain]);
 
-  const yMax = useMemo(() => {
-    let max = 0;
-    for (const p of visible) for (let i = 0; i < T; i++) max = Math.max(max, read(chart.key, p, i, T) ?? 0);
-    return niceMax(max);
-  }, [visible, chart.key, T]);
-  const py = useCallback((v: number) => PAD_TOP + (1 - v / yMax) * (H - PAD_TOP - PAD_BOTTOM), [yMax]);
+  // The scale. FITTED TO THE PINNED TEAMS ONLY, never the hovered one — a
+  // range that moved under the pointer would make the line being read jump.
+  // With nothing pinned, or every pinned value blank (title if in, below 2%),
+  // it falls back to every team rather than inventing a range.
+  const fitted = useMemo((): YRange => {
+    const over = (who: readonly number[]) => {
+      let lo = Infinity;
+      let hi = -Infinity;
+      for (const p of visible)
+        for (const i of who) {
+          const v = read(chart.key, p, i, T);
+          if (v == null) continue;
+          lo = Math.min(lo, v);
+          hi = Math.max(hi, v);
+        }
+      return hi >= lo ? ([lo, hi] as const) : null;
+    };
+    const pinned = scale === "pinned" ? over(pins) : null;
+    if (pinned) return fitRange(pinned[0], pinned[1]);
+    return [0, niceMax(over(teams.map((_, i) => i))?.[1] ?? 0)];
+  }, [visible, chart.key, T, scale, pins, teams]);
+  const [y0, y1] = zoom ?? fitted;
+  const plotH = H - PAD_TOP - PAD_BOTTOM;
+  const py = useCallback((v: number) => PAD_TOP + (1 - (v - y0) / (y1 - y0)) * plotH, [y0, y1, plotH]);
+  /** Pixel -> value, the inverse of `py`, clamped to the chart. */
+  const vy = (y: number) => y0 + (1 - Math.min(1, Math.max(0, (y - PAD_TOP) / plotH))) * (y1 - y0);
+  const inRange = (v: number) => v >= y0 - 1e-9 && v <= y1 + 1e-9;
+  const clipId = useId();
+
+  // Dragging the axis: where it started and where it is, in pixels.
+  const [drag, setDrag] = useState<{ a: number; b: number } | null>(null);
+  const gutterY = (e: React.PointerEvent<HTMLDivElement>) => e.clientY - e.currentTarget.getBoundingClientRect().top;
 
   // One step path per team, rebuilt only when the data or the size changes.
   const paths = useMemo(
@@ -890,7 +1011,7 @@ function OddsChart({
     if (p) {
       for (let i = 0; i < T; i++) {
         const v = read(chart.key, p, i, T);
-        if (v == null) continue;
+        if (v == null || !inRange(v)) continue;
         const dist = Math.abs(py(v) - y);
         if (dist < best) {
           best = dist;
@@ -921,77 +1042,138 @@ function OddsChart({
             {label(teams[i])} {at ? pct(read(chart.key, at, i, T)) : "—"}
           </span>
         ))}
-      </figcaption>
-      <svg
-        ref={svgRef}
-        width={width}
-        height={H}
-        role="img"
-        aria-label={`${chart.title}, every team over time`}
-        className="block touch-pan-y select-none"
-        onPointerMove={(e) => {
-          const hit = locate(e);
-          onCursor(hit?.t ?? null);
-          onHover(hit?.nearest ?? null);
-        }}
-        onPointerLeave={() => {
-          onCursor(null);
-          onHover(null);
-        }}
-        onClick={(e) => {
-          const hit = locate(e);
-          if (hit?.nearest != null) onPick(hit.nearest);
-        }}
-      >
-        {/* Live windows: when the league's starters were on the field. */}
-        {bands.map(([a, b]) => (
-          <rect
-            key={a}
-            x={px(Math.max(a, domain.from))}
-            y={PAD_TOP}
-            width={Math.max(1, px(Math.min(b, domain.to)) - px(Math.max(a, domain.from)))}
-            height={H - PAD_TOP - PAD_BOTTOM}
-            fill="#16161b"
-          />
-        ))}
-        {/* Gridlines at 0, half and the top. */}
-        {[0, yMax / 2, yMax].map((v) => (
-          <g key={v}>
-            <line x1={GUTTER} x2={width} y1={py(v)} y2={py(v)} stroke="#1e1e25" strokeWidth={1} />
-            <text x={GUTTER - 6} y={py(v) + 3.5} textAnchor="end" fontSize={10} fill="#55555f" className="tabular">
-              {+(v * 100).toFixed(1)}%
-            </text>
-          </g>
-        ))}
-        {/* The field, faint — then the pinned and hovered teams on top. */}
-        {paths.map((d, i) =>
-          shown.includes(i) ? null : (
-            <path key={i} d={d} fill="none" stroke={MUTED} strokeOpacity={0.55} strokeWidth={1} />
-          ),
-        )}
-        {shown.map((i) => (
-          <path
-            key={`on-${i}`}
-            d={paths[i]}
-            fill="none"
-            stroke={colorOf.get(i) ?? "#f4f4f6"}
-            strokeWidth={hover === i ? 2.5 : 1.75}
-            strokeLinejoin="round"
-          />
-        ))}
-        {/* The crosshair, and each shown team's dot on it. */}
-        {cursor != null && at ? (
-          <g pointerEvents="none">
-            <line x1={px(cursor)} x2={px(cursor)} y1={PAD_TOP} y2={H - PAD_BOTTOM} stroke="#7a7a89" strokeWidth={1} />
-            {shown.map((i) => {
-              const v = read(chart.key, at, i, T);
-              return v == null ? null : (
-                <circle key={i} cx={px(cursor)} cy={py(v)} r={3} fill={colorOf.get(i) ?? "#f4f4f6"} />
-              );
-            })}
-          </g>
+        {zoom ? (
+          <button
+            type="button"
+            onClick={() => onZoom(null)}
+            className="ml-auto text-[11px] text-chalk-500 hover:text-chalk-200"
+            title="Back to the chosen scale"
+          >
+            Reset zoom
+          </button>
         ) : null}
-      </svg>
+      </figcaption>
+      <div className="relative">
+        <svg
+          ref={svgRef}
+          width={width}
+          height={H}
+          role="img"
+          aria-label={`${chart.title}, every team over time`}
+          className="block touch-pan-y select-none"
+          onPointerMove={(e) => {
+            const hit = locate(e);
+            onCursor(hit?.t ?? null);
+            onHover(hit?.nearest ?? null);
+          }}
+          onPointerLeave={() => {
+            onCursor(null);
+            onHover(null);
+          }}
+          onClick={(e) => {
+            const hit = locate(e);
+            if (hit?.nearest != null) onPick(hit.nearest);
+          }}
+        >
+          {/* Live windows: when the league's starters were on the field. */}
+          {bands.map(([a, b]) => (
+            <rect
+              key={a}
+              x={px(Math.max(a, domain.from))}
+              y={PAD_TOP}
+              width={Math.max(1, px(Math.min(b, domain.to)) - px(Math.max(a, domain.from)))}
+              height={H - PAD_TOP - PAD_BOTTOM}
+              fill="#16161b"
+            />
+          ))}
+          {/* Gridlines at the bottom, the middle and the top. */}
+          {[y0, (y0 + y1) / 2, y1].map((v) => (
+            <g key={v}>
+              <line x1={GUTTER} x2={width} y1={py(v)} y2={py(v)} stroke="#1e1e25" strokeWidth={1} />
+              <text x={GUTTER - 6} y={py(v) + 3.5} textAnchor="end" fontSize={10} fill="#55555f" className="tabular">
+                {tick(v)}
+              </text>
+            </g>
+          ))}
+          <clipPath id={clipId}>
+            <rect x={GUTTER} y={PAD_TOP - 2} width={plotW} height={plotH + 4} />
+          </clipPath>
+          {/* The field, faint — then the pinned and hovered teams on top. A team
+              outside a zoomed range is clipped off the edge, not squeezed in. */}
+          <g clipPath={`url(#${clipId})`}>
+            {paths.map((d, i) =>
+              shown.includes(i) ? null : (
+                <path key={i} d={d} fill="none" stroke={MUTED} strokeOpacity={0.55} strokeWidth={1} />
+              ),
+            )}
+            {shown.map((i) => (
+              <path
+                key={`on-${i}`}
+                d={paths[i]}
+                fill="none"
+                stroke={colorOf.get(i) ?? "#f4f4f6"}
+                strokeWidth={hover === i ? 2.5 : 1.75}
+                strokeLinejoin="round"
+              />
+            ))}
+          </g>
+          {/* The band being dragged on the axis. */}
+          {drag ? (
+            <rect
+              x={GUTTER}
+              y={Math.min(drag.a, drag.b)}
+              width={plotW}
+              height={Math.abs(drag.b - drag.a)}
+              fill="#a1a1aa"
+              fillOpacity={0.08}
+              stroke="#7a7a89"
+              strokeDasharray="3 3"
+              pointerEvents="none"
+            />
+          ) : null}
+          {/* The crosshair, and each shown team's dot on it. */}
+          {cursor != null && at ? (
+            <g pointerEvents="none">
+              <line x1={px(cursor)} x2={px(cursor)} y1={PAD_TOP} y2={H - PAD_BOTTOM} stroke="#7a7a89" strokeWidth={1} />
+              {shown.map((i) => {
+                const v = read(chart.key, at, i, T);
+                return v == null || !inRange(v) ? null : (
+                  <circle key={i} cx={px(cursor)} cy={py(v)} r={3} fill={colorOf.get(i) ?? "#f4f4f6"} />
+                );
+              })}
+            </g>
+          ) : null}
+        </svg>
+        {/* The axis is a handle: drag up or down it to zoom to that band. Its
+            own element so it can claim the touch (touch-action: none) while the
+            rest of the chart still scrolls the page. */}
+        <div
+          aria-hidden
+          title="Drag to zoom; double-click to reset"
+          className="absolute left-0 top-0 cursor-ns-resize"
+          style={{ width: GUTTER, height: H, touchAction: "none" }}
+          onPointerDown={(e) => {
+            e.currentTarget.setPointerCapture(e.pointerId);
+            const y = gutterY(e);
+            setDrag({ a: y, b: y });
+          }}
+          onPointerMove={(e) => {
+            if (drag) setDrag({ ...drag, b: gutterY(e) });
+          }}
+          onPointerUp={() => {
+            if (drag && Math.abs(drag.b - drag.a) >= 8) {
+              // To the half point, the precision a deadbanded line can honestly show.
+              const snap = (v: number) => Math.round(v * 200) / 200;
+              const lo = snap(vy(Math.max(drag.a, drag.b)));
+              const hi = snap(vy(Math.min(drag.a, drag.b)));
+              if (hi - lo >= 0.005) onZoom([lo, hi]);
+            }
+            setDrag(null);
+          }}
+          onPointerCancel={() => setDrag(null)}
+          onDoubleClick={() => onZoom(null)}
+        />
+      </div>
     </figure>
   );
 }

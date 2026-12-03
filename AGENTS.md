@@ -2009,6 +2009,22 @@ the URL form; anything else is an unshareable span held in state, since it is
 exploration rather than a link. Up to four weeks load every stored point; past
 that the thinned season series is already finer than the pixels.
 
+THE VERTICAL SCALE IS PICKED TWO WAYS TOO. The SCALE toggle sets every chart:
+"All teams" is 0% to a round ceiling over the whole field (the overview),
+"Fit pinned" fits each chart to the PINNED teams in the shown range, so a race
+between 75% and 99% gets the height instead of being squashed by teams at 5%.
+The rest of the field is CLIPPED at the chart's edge, not squeezed in. The fit is
+padded, kept inside 0–100%, and snapped so the three gridlines land on round
+numbers. It is never narrower than 5 points, because the deadband is half a
+point and a tighter range just blows up noise. It never follows the HOVERED
+team, or the axis would move under the line being read. DRAGGING A CHART'S AXIS
+zooms that one chart to the band dragged, snapped to the half point.
+Double-click the axis or use "Reset zoom" to undo it, and choosing a scale clears
+every drag. The axis gets its own overlay with `touch-action: none` so a phone
+can drag it while the chart itself still scrolls the page. Both are state, not
+URL: pins are not in the URL either, so a shared "fit pinned" would fit someone
+else's teams.
+
 EACH SAMPLE IS A CHILD PROCESS. The live providers cache fetches on the module
 for the life of a page — right in a browser, fatal in a process that watches
 all Sunday and would keep reading 1pm's game clock. A fresh process per sample
