@@ -672,6 +672,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 4
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "isaac-edejer",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796202532855,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 13
     }
   ],
   "503": [
@@ -5187,6 +5199,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 11
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "isaac-edejer",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796232198130,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "3225": [
@@ -7011,6 +7035,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 6
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "isaac-edejer",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796232484447,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "4040": [
@@ -8013,6 +8049,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 12
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "isaac-edejer",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796202532855,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 13
     }
   ],
   "4149": [
@@ -12966,6 +13014,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "isaac-edejer",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796202532855,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 13
     }
   ],
   "5870": [
@@ -17810,6 +17870,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 11
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jay-uppuluri",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796271034920,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "7042": [
@@ -20295,6 +20367,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 11
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "isaac-edejer",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796232198130,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "7601": [
@@ -22123,6 +22207,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 12
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "isaac-edejer",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796202532855,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 13
     }
   ],
   "8134": [
@@ -26424,6 +26520,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 12
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "eric-wong",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796202532855,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 13
     }
   ],
   "10218": [
@@ -26438,6 +26546,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 11
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "isaac-edejer",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796232484447,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "10219": [
@@ -27598,6 +27718,20 @@
       "week": 15
     }
   ],
+  "11557": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "isaac-edejer",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796202532855,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 13
+    }
+  ],
   "11560": [
     {
       "action": "draft",
@@ -28108,6 +28242,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 4
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "haley-rao",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796258284589,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "11582": [
@@ -28376,6 +28522,20 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 17
+    }
+  ],
+  "11603": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jivan-gubbi",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796273160927,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "11604": [
@@ -28704,6 +28864,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 10
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "isaac-edejer",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796202532855,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 13
     }
   ],
   "11630": [
@@ -29869,6 +30041,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 10
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jay-uppuluri",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796271034920,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "12493": [
@@ -30985,6 +31169,20 @@
       "week": 9
     }
   ],
+  "13285": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "brendon-ng",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796226423452,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
+    }
+  ],
   "13286": [
     {
       "action": "draft",
@@ -31247,6 +31445,20 @@
       "week": 3
     }
   ],
+  "13394": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "eric-wong",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796202532855,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 13
+    }
+  ],
   "13414": [
     {
       "action": "add",
@@ -31353,6 +31565,20 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 9
+    }
+  ],
+  "13968": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "haley-rao",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796258284589,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "ARI": [
@@ -32899,6 +33125,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 9
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jay-uppuluri",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796271067633,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "CLE": [
@@ -33439,6 +33677,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 12
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jay-uppuluri",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796271067633,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "DEN": [
@@ -33943,6 +34193,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 11
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jivan-gubbi",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796273245697,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "GB": [
@@ -37115,6 +37377,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 12
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "brendon-ng",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796226386097,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "NYJ": [
@@ -37609,6 +37883,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 4
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "brendon-ng",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796226386097,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "PIT": [
@@ -37851,6 +38137,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 12
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jivan-gubbi",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796273245697,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "SEA": [
@@ -38473,6 +38771,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 3
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "eric-wong",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796202532855,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 13
     }
   ],
   "TEN": [
@@ -38997,6 +39307,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 12
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "eric-wong",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796202532855,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 13
     }
   ],
   "espn-4427728": [
