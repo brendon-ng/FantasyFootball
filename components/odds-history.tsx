@@ -64,7 +64,12 @@ const PIN_HUES = ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#00830
 /** Identity violet — a literal for the same reason identity.tsx uses one. */
 const ME = "#a78bfa";
 const MUTED = "#55555f";
-const MAX_PINS = 4;
+/**
+ * Past the palette, hues repeat on a DASHED line rather than new hues being
+ * invented — the same composite encoding as the finish timeline. There is no
+ * cap on pins: pinning is also how a reader chooses what "Fit pinned" fits.
+ */
+const DASH = "5 3";
 
 type ChartKey = "playoffs" | "bye" | "champion" | "titleIfIn" | "lastPlace";
 const CHARTS: Array<{ key: ChartKey; title: string; hint: string }> = [
@@ -449,17 +454,22 @@ function SeasonOdds({
     for (let i = 1; i < T; i++) if ((valueAt(latest, "champion", i, T) ?? 0) > (valueAt(latest, "champion", best, T) ?? 0)) best = i;
     return [best];
   }, [pinState, mine, latest, T]);
-  const colorOf = useMemo(() => {
-    const out = new Map<number, string>();
+  const { colorOf, dashed } = useMemo(() => {
+    const colorOf = new Map<number, string>();
+    const dashed = new Set<number>();
     let n = 0;
-    for (const p of pins) out.set(p, p === mine ? ME : PIN_HUES[n++ % PIN_HUES.length]);
-    return out;
+    for (const p of pins) {
+      if (p === mine) {
+        colorOf.set(p, ME);
+        continue;
+      }
+      if (n >= PIN_HUES.length) dashed.add(p);
+      colorOf.set(p, PIN_HUES[n++ % PIN_HUES.length]);
+    }
+    return { colorOf, dashed };
   }, [pins, mine]);
   const togglePin = useCallback(
-    (team: number) => {
-      const has = pins.includes(team);
-      setPins(has ? pins.filter((p) => p !== team) : [...pins, team].slice(-MAX_PINS));
-    },
+    (team: number) => setPins(pins.includes(team) ? pins.filter((p) => p !== team) : [...pins, team]),
     [pins],
   );
 
@@ -555,6 +565,7 @@ function SeasonOdds({
           teams={T}
           pins={pins}
           colorOf={colorOf}
+          dashed={dashed}
           domain={domain}
           onSpan={selectSpan}
           onWeek={(w) => selectWeeks(w, w)}
@@ -578,12 +589,33 @@ function SeasonOdds({
                 <span
                   aria-hidden
                   className="h-2 w-2 rounded-full"
-                  style={{ background: color ?? "transparent", boxShadow: color ? undefined : `inset 0 0 0 1px ${MUTED}` }}
+                  style={{
+                    // A dashed line's chip is a ring: same hue, different mark.
+                    background: color && !dashed.has(i) ? color : "transparent",
+                    boxShadow: color ? (dashed.has(i) ? `inset 0 0 0 2px ${color}` : undefined) : `inset 0 0 0 1px ${MUTED}`,
+                  }}
                 />
                 {shortLabel(team)}
               </button>
             );
           })}
+          {/* Every team, then tap off the ones that should not shape the scale. */}
+          <button
+            type="button"
+            onClick={() => setPins(orderedTeams.map(({ i }) => i))}
+            className="px-1.5 py-1 text-xs text-chalk-500 hover:text-chalk-200"
+          >
+            All
+          </button>
+          {pins.length ? (
+            <button
+              type="button"
+              onClick={() => setPins([])}
+              className="px-1.5 py-1 text-xs text-chalk-500 hover:text-chalk-200"
+            >
+              Clear
+            </button>
+          ) : null}
         </div>
       </div>
 
@@ -615,6 +647,7 @@ function SeasonOdds({
                   windows={index.windows}
                   pins={pins}
                   colorOf={colorOf}
+                  dashed={dashed}
                   hover={hover}
                   scale={scale}
                   zoom={zoom[c.key] ?? null}
@@ -739,6 +772,7 @@ function Brush({
   teams,
   pins,
   colorOf,
+  dashed,
   domain,
   onSpan,
   onWeek,
@@ -751,6 +785,8 @@ function Brush({
   teams: number;
   pins: number[];
   colorOf: Map<number, string>;
+  /** Pinned teams drawn dashed, their hue being a repeat. */
+  dashed: ReadonlySet<number>;
   domain: { from: number; to: number };
   onSpan: (from: number, to: number) => void;
   onWeek: (week: number) => void;
@@ -853,7 +889,7 @@ function Brush({
           {bounds.slice(1, -1).map((b) => (
             <line key={b} x1={px(b)} x2={px(b)} y1={0} y2={BRUSH_H} stroke="#2a2a33" />
           ))}
-          {lines.map((d, k) => (d ? <path key={pins[k]} d={d} fill="none" stroke={colorOf.get(pins[k])} strokeWidth={1.25} strokeOpacity={0.9} /> : null))}
+          {lines.map((d, k) => (d ? <path key={pins[k]} d={d} fill="none" stroke={colorOf.get(pins[k])} strokeDasharray={dashed.has(pins[k]) ? DASH : undefined} strokeWidth={1.25} strokeOpacity={0.9} /> : null))}
           {/* Everything outside the window is dimmed; the window itself is outlined with grab handles. */}
           <rect x={0} y={0} width={Math.max(0, sel.x0)} height={BRUSH_H} fill="#08080a" fillOpacity={0.6} pointerEvents="none" />
           <rect x={sel.x1} y={0} width={Math.max(0, W - sel.x1)} height={BRUSH_H} fill="#08080a" fillOpacity={0.6} pointerEvents="none" />
@@ -896,6 +932,7 @@ function OddsChart({
   windows,
   pins,
   colorOf,
+  dashed,
   hover,
   scale,
   zoom,
@@ -917,6 +954,8 @@ function OddsChart({
   windows: ReadonlyArray<[number, number]>;
   pins: number[];
   colorOf: Map<number, string>;
+  /** Pinned teams drawn dashed, their hue being a repeat. */
+  dashed: ReadonlySet<number>;
   hover: number | null;
   scale: ScaleMode;
   /** A range dragged on this chart's axis; wins over `scale` until reset. */
@@ -1112,6 +1151,7 @@ function OddsChart({
                 d={paths[i]}
                 fill="none"
                 stroke={colorOf.get(i) ?? "#f4f4f6"}
+                strokeDasharray={dashed.has(i) ? DASH : undefined}
                 strokeWidth={hover === i ? 2.5 : 1.75}
                 strokeLinejoin="round"
               />

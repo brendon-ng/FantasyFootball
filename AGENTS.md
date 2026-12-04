@@ -2025,6 +2025,12 @@ can drag it while the chart itself still scrolls the page. Both are state, not
 URL: pins are not in the URL either, so a shared "fit pinned" would fit someone
 else's teams.
 
+PINS ARE UNCAPPED, because pinning is how a reader decides what "Fit pinned"
+fits — four was too few to say "the six teams in the race". "All" pins every
+team, so the bottom ones can be tapped off, and "Clear" empties the set. Past
+the seven-hue palette a pin gets a repeated hue on a DASHED line, with a ring
+for its chip, which is the finish timeline's encoding for the same problem.
+
 EACH SAMPLE IS A CHILD PROCESS. The live providers cache fetches on the module
 for the life of a page — right in a browser, fatal in a process that watches
 all Sunday and would keep reading 1pm's game clock. A fresh process per sample
