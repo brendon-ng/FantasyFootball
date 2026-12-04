@@ -10037,6 +10037,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 12
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "joe-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796371963246,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "9508": [
@@ -12644,6 +12656,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 2
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "joe-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796371963246,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "11620": [
@@ -14110,6 +14134,18 @@
       "preseason": false,
       "season": 2026,
       "timestamp": 1796226146360,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "ross-bechtel",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796349126555,
       "toSlug": null,
       "type": "free_agent",
       "week": 13
@@ -18884,6 +18920,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 11
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "ross-bechtel",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796349126555,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "CIN": [

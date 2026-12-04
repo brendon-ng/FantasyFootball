@@ -7068,6 +7068,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 11
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796368796350,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 13
     }
   ],
   "1971": [
@@ -34209,6 +34221,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 12
+    },
+    {
+      "action": "add",
+      "faabSpent": 15,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796368796350,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 13
     }
   ],
   "7042": [
@@ -48327,6 +48351,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 5
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "brendon-ng",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796349923262,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "11604": [
@@ -54947,6 +54983,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 9
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "cassidy-pensa",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796318590760,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "CLE": [
@@ -58270,6 +58318,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 8
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "cassidy-pensa",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796318590760,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "LAC": [
@@ -61660,6 +61720,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 4
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "brendon-ng",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796349803026,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "PIT": [
