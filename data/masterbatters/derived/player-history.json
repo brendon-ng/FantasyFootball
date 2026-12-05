@@ -1128,6 +1128,20 @@
       "week": 9
     }
   ],
+  "2359": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "brendon-ng",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796418955350,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
+    }
+  ],
   "2449": [
     {
       "action": "draft",
@@ -5223,6 +5237,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 10
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "ross-bechtel",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796411484054,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "6149": [
@@ -5708,6 +5734,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 12
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "ross-bechtel",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796411484054,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "6804": [
@@ -13720,6 +13758,18 @@
       "preseason": false,
       "season": 2026,
       "timestamp": 1796227404242,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "brendon-ng",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796418955350,
       "toSlug": null,
       "type": "free_agent",
       "week": 13

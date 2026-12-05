@@ -185,11 +185,11 @@
     },
     {
       "faab": 0,
-      "id": "a4a2395f-d09e-414a-8e4a-9a565213a2d3",
+      "id": "95fbdc29-88f2-4a55-8889-e48b5990880d",
       "items": [
         {
           "fromSlug": null,
-          "playerId": "13296",
+          "playerId": "11834",
           "toSlug": "brendon-ng"
         }
       ],
@@ -203,11 +203,11 @@
     },
     {
       "faab": 0,
-      "id": "95fbdc29-88f2-4a55-8889-e48b5990880d",
+      "id": "a4a2395f-d09e-414a-8e4a-9a565213a2d3",
       "items": [
         {
           "fromSlug": null,
-          "playerId": "11834",
+          "playerId": "13296",
           "toSlug": "brendon-ng"
         }
       ],
@@ -4253,29 +4253,6 @@
     },
     {
       "faab": 0,
-      "id": "d6459afb-5f2e-44bb-b47c-8ac26ecf3f25",
-      "items": [
-        {
-          "fromSlug": null,
-          "playerId": "8132",
-          "toSlug": "isaac-edejer"
-        },
-        {
-          "fromSlug": "isaac-edejer",
-          "playerId": "4147",
-          "toSlug": null
-        }
-      ],
-      "kind": "waiver",
-      "ownerSlugs": [
-        "isaac-edejer"
-      ],
-      "timestamp": 1796202532855,
-      "vetoed": false,
-      "week": 13
-    },
-    {
-      "faab": 0,
       "id": "525406c3-a12b-43c9-bc45-39fab442ba00",
       "items": [
         {
@@ -4292,6 +4269,29 @@
       "kind": "waiver",
       "ownerSlugs": [
         "eric-wong"
+      ],
+      "timestamp": 1796202532855,
+      "vetoed": false,
+      "week": 13
+    },
+    {
+      "faab": 0,
+      "id": "d6459afb-5f2e-44bb-b47c-8ac26ecf3f25",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "8132",
+          "toSlug": "isaac-edejer"
+        },
+        {
+          "fromSlug": "isaac-edejer",
+          "playerId": "4147",
+          "toSlug": null
+        }
+      ],
+      "kind": "waiver",
+      "ownerSlugs": [
+        "isaac-edejer"
       ],
       "timestamp": 1796202532855,
       "vetoed": false,
