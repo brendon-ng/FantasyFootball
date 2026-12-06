@@ -7514,6 +7514,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 11
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "kate-olson",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796517150238,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "8122": [
@@ -7984,6 +7996,20 @@
       "week": 0
     }
   ],
+  "8135": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "joe-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796506160708,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
+    }
+  ],
   "8136": [
     {
       "action": "add",
@@ -8106,6 +8132,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 7
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "kate-olson",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796517150238,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "8137": [
@@ -9528,6 +9566,18 @@
       "tradeId": "1432213309725097984",
       "type": "trade",
       "week": 12
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "joe-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796518622898,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 13
     }
   ],
   "9484": [
@@ -11545,6 +11595,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 9
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "kate-olson",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796517067173,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "11439": [
@@ -14199,6 +14261,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 13
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "joe-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796518622898,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 13
     }
   ],
   "12015": [
@@ -16492,6 +16566,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 11
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "kate-olson",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796517067173,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "12545": [
@@ -17189,6 +17275,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 9
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "joe-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796506160708,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "13287": [

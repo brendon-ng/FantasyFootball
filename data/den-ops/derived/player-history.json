@@ -6096,6 +6096,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 12
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jaymie-lew",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796543278499,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "1500": [
@@ -44599,6 +44611,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 10
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "spencer-kim",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796573134020,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "9502": [
@@ -51709,6 +51733,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 12
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "spencer-kim",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796573032624,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "12541": [
@@ -52081,6 +52117,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jaymie-lew",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796543130784,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "13287": [

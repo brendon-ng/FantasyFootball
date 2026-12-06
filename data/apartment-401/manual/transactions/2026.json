@@ -2022,29 +2022,6 @@
     },
     {
       "faab": 0,
-      "id": "04946a3a-4c2d-4bb8-8047-fa033bb54958",
-      "items": [
-        {
-          "fromSlug": null,
-          "playerId": "13301",
-          "toSlug": "mark-mcgreal"
-        },
-        {
-          "fromSlug": "mark-mcgreal",
-          "playerId": "5927",
-          "toSlug": null
-        }
-      ],
-      "kind": "waiver",
-      "ownerSlugs": [
-        "mark-mcgreal"
-      ],
-      "timestamp": 1792568144907,
-      "vetoed": false,
-      "week": 7
-    },
-    {
-      "faab": 0,
       "id": "d400d987-b447-4f7f-aded-ef89c58c41ab",
       "items": [
         {
@@ -2061,6 +2038,29 @@
       "kind": "waiver",
       "ownerSlugs": [
         "brendon-ng"
+      ],
+      "timestamp": 1792568144907,
+      "vetoed": false,
+      "week": 7
+    },
+    {
+      "faab": 0,
+      "id": "04946a3a-4c2d-4bb8-8047-fa033bb54958",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "13301",
+          "toSlug": "mark-mcgreal"
+        },
+        {
+          "fromSlug": "mark-mcgreal",
+          "playerId": "5927",
+          "toSlug": null
+        }
+      ],
+      "kind": "waiver",
+      "ownerSlugs": [
+        "mark-mcgreal"
       ],
       "timestamp": 1792568144907,
       "vetoed": false,
