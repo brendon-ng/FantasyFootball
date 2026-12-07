@@ -27532,6 +27532,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 9
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "diana-gonzalez",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796597588046,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "11439": [
@@ -28830,6 +28842,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 11
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "diana-gonzalez",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796597577476,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "11627": [
@@ -33737,6 +33761,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 13
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "diana-gonzalez",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796597534060,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "DEN": [
@@ -37647,6 +37683,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 11
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "diana-gonzalez",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796597534060,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "PHI": [

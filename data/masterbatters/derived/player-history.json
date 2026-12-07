@@ -2419,6 +2419,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 12
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "aidan-kelleher",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796579008141,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
     }
   ],
   "4046": [
@@ -13187,6 +13199,18 @@
       "preseason": false,
       "season": 2026,
       "timestamp": 1796229259543,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 13
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "aidan-kelleher",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796579008141,
       "toSlug": null,
       "type": "free_agent",
       "week": 13
