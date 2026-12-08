@@ -1,6 +1,7 @@
 import { BackLink } from "@/components/back-link";
+import { LiveScoreStrip } from "@/components/live-score-strip";
 import { OddsHistory } from "@/components/odds-history";
-import { getLeagueRefs, getOwnerMap, pageTitle } from "@/lib/data";
+import { getLeagueRefs, getOwnerMap, getScoreStrip, pageTitle } from "@/lib/data";
 
 export const generateMetadata = () => ({ title: pageTitle("Odds over time") });
 
@@ -14,8 +15,12 @@ export const generateMetadata = () => ({ title: pageTitle("Odds over time") });
  *
  * Linked from the standings' odds columns, not the nav: it is the history of
  * those columns, and the standings are where somebody wonders how they got there.
+ *
+ * THE LIVE SCOREBOARD SITS ABOVE THE CHARTS, the same strip as the home page.
+ * This page is mostly open on a Sunday, watching a line move, and the scores
+ * moving it were a tab away.
  */
-export default function OddsPage() {
+export default async function OddsPage() {
   const owners = Object.fromEntries(
     [...getOwnerMap().values()].map((o) => [o.slug, { name: o.name, firstName: o.firstName }]),
   );
@@ -31,6 +36,7 @@ export default function OddsPage() {
           Every team&apos;s chances of the playoffs, a bye, the title and last place, as they moved through the season.
         </p>
       </div>
+      <LiveScoreStrip {...await getScoreStrip()} />
       <OddsHistory owners={owners} seasons={seasons} />
     </div>
   );

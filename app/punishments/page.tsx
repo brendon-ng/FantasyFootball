@@ -1,5 +1,4 @@
 import { PunishmentTracker } from "@/components/punishment-tracker";
-import { MARK_DEPTH } from "@/lib/record-marks";
 import { EmptyState, Panel } from "@/components/ui";
 import {
   features,
@@ -9,13 +8,9 @@ import {
   getPunishmentTeams,
   getSeasonPunishments,
   getSeasons,
+  getScoreStrip,
   getLeagueRefs,
-  getLiveSchedule,
-  getLiveSeason,
-  getAllMeetings,
-  getMeetings,
   getPlayerTeams,
-  getRecordThresholds,
   getOwners,
   getUserIdToSlug,
   pageTitle,
@@ -50,47 +45,8 @@ export default async function PunishmentsPage() {
   const names = Object.fromEntries(
     [...getOwnerMap().values()].map((o) => [o.slug, o.name]),
   );
-  // The scoreboard strip's inputs, exactly as the home page assembles them.
-  const live = await getLiveSeason();
-  const upcomingIds = (await getLiveSchedule()).map((g) => g.id);
-  /**
-   * From the LAST FINISHED SEASON, the same rule the live season page uses.
-   * Neither provider publishes it for a season in progress in a shape worth
-   * trusting, and it is a setting that changes about never.
-   */
-  const finished = getSeasons().filter((s) => s.finalized);
-  const regularSeasonWeeks =
-    finished.length
-      ? (finished[finished.length - 1].regularSeasonWeeks ?? 14)
-      : 14;
-  // Meetings derive has archived for the season being played; see `MatchupCards`.
-  const liveSeason = Math.max(0, ...getAllMeetings().map((m) => m.season));
-  const archivedIds = getAllMeetings()
-    .filter((m) => m.season === liveSeason)
-    .map((m) => m.id);
-  const archivedThrough = Math.max(
-    0,
-    ...getSeasons().filter((s) => s.finalized).map((s) => s.season),
-  );
-  const h2h = Object.fromEntries(
-    getOwners().map((o) => [
-      o.slug,
-      Object.fromEntries(
-        getOwners()
-          .filter((x) => x.slug !== o.slug)
-          .map((x) => {
-            const g = getMeetings(o.slug, x.slug);
-            let w = 0, l = 0, t = 0;
-            for (const m of g) {
-              if (m.a.points === m.b.points) t++;
-              else if (m.a.points > m.b.points) w++;
-              else l++;
-            }
-            return [x.slug, { wins: w, losses: l, ties: t }];
-          }),
-      ),
-    ]),
-  );
+  // The scoreboard strip's inputs, the same assembly the home page uses.
+  const strip = await getScoreStrip();
   return (
     <PunishmentTracker
       seasons={getPunishmentLows()}
@@ -98,13 +54,13 @@ export default async function PunishmentsPage() {
       names={names}
       activeOwners={getOwners().filter((o) => o.active).length}
       leagueRefs={getLeagueRefs()}
-      initialLive={live}
-      thresholds={getRecordThresholds(MARK_DEPTH)}
-      h2h={h2h}
-      archivedThrough={archivedThrough}
-      archivedIds={archivedIds}
-      upcomingIds={upcomingIds}
-      regularSeasonWeeks={regularSeasonWeeks}
+      initialLive={strip.initial}
+      thresholds={strip.thresholds}
+      h2h={strip.h2h}
+      archivedThrough={strip.archivedThrough}
+      archivedIds={strip.archivedIds}
+      upcomingIds={strip.upcomingIds}
+      regularSeasonWeeks={strip.regularSeasonWeeks}
       teamByPlayer={getPlayerTeams()}
       userIdToSlug={getUserIdToSlug()}
       drawTitle={pageTitle("Wheel of Punishments")}

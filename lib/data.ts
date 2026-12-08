@@ -26,7 +26,7 @@ import type { LiveProvider } from "./live/types.ts";
 import { meetingId } from "./meeting.ts";
 import type { DerivedLow, SeasonLows, TeamMap } from "./punishments.ts";
 import type { SheetSource } from "./sheets-read.ts";
-import { type RecordList, type RecordThresholds } from "./record-marks.ts";
+import { MARK_DEPTH, type RecordList, type RecordThresholds } from "./record-marks.ts";
 import {
   resolveSeasonPunishment,
   type SeasonPunishment,
@@ -2345,5 +2345,58 @@ export function getRecordThresholds(depth?: number): RecordThresholds {
     combinedHigh: cap(r.highestCombined).map((s) => s.total),
     combinedLow: cap(r.lowestCombined).map((s) => s.total),
     playerWeek: cap(r.playerHigh).map((s) => s.points),
+  };
+}
+
+/**
+ * Everything the live scoreboard strip needs from the BUILD, for a page that
+ * shows it outside the home page — see `LiveScoreStrip`.
+ *
+ * ONE ASSEMBLY, not a copy per page. The strip is one component precisely so
+ * every rule about what a card may claim lives in one place, and its inputs
+ * drifting apart between pages would undo that: a card that badges a record on
+ * one page and not on another is the same bug as two renderers.
+ *
+ * Head-to-head is ACTIVE OWNERS ONLY and archived ids THIS SEASON ONLY, the
+ * home page's reasons: a departed owner cannot be in this week's fixtures, and
+ * earlier seasons are covered by `archivedThrough`.
+ */
+export async function getScoreStrip() {
+  const live = await getLiveSeason();
+  const owners = getOwnerMap();
+  const finalized = getSeasons()
+    .filter((s) => s.finalized)
+    .sort((a, b) => b.season - a.season);
+  const lastSeason = finalized[0];
+  const currentSeason = live?.season ?? (lastSeason ? lastSeason.season + 1 : 0);
+  const active = (slug: string) => owners.get(slug)?.active ?? false;
+  return {
+    initial: live,
+    refBySeason: getLeagueRefs(),
+    ownerNames: Object.fromEntries([...owners.values()].map((o) => [o.slug, o.name])),
+    userIdToSlug: getUserIdToSlug(),
+    teamByPlayer: getPlayerTeams(),
+    thresholds: getRecordThresholds(MARK_DEPTH),
+    h2h: Object.fromEntries(
+      getOwnerRecords()
+        .filter((r) => active(r.ownerSlug))
+        .map((r) => [
+          r.ownerSlug,
+          Object.fromEntries(
+            Object.entries(r.vs)
+              .filter(([opp]) => active(opp))
+              .map(([opp, v]) => [opp, { wins: v.wins, losses: v.losses, ties: v.ties }]),
+          ),
+        ]),
+    ),
+    archivedThrough: lastSeason?.season ?? 0,
+    archivedIds: getAllMeetings()
+      .filter((m) => m.season === currentSeason)
+      .map((m) => m.id),
+    upcomingIds: (await getLiveSchedule()).map((g) => g.id),
+    weeklyLowPunishment: features().weeklyLowPunishment,
+    // From the last FINISHED season; neither provider publishes it mid-season
+    // in a shape worth trusting.
+    regularSeasonWeeks: lastSeason?.regularSeasonWeeks ?? 14,
   };
 }

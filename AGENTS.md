@@ -2025,6 +2025,11 @@ can drag it while the chart itself still scrolls the page. Both are state, not
 URL: pins are not in the URL either, so a shared "fit pinned" would fit someone
 else's teams.
 
+THE LIVE SCOREBOARD SITS ABOVE THE CHARTS — the home page's strip, through
+`LiveScoreStrip`, since this page is mostly open on a Sunday watching a line
+move. Its build inputs come from `getScoreStrip()` in lib/data, which the home
+page and /punishments also read, so the three strips cannot be fed differently.
+
 PINS ARE UNCAPPED, because pinning is how a reader decides what "Fit pinned"
 fits — four was too few to say "the six teams in the race". "All" pins every
 team, so the bottom ones can be tapped off, and "Clear" empties the set. Past

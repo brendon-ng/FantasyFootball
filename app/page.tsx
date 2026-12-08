@@ -14,8 +14,8 @@ import {
   getDraftCompletedAt,
   getKeepers,
   getLeagueRefs,
-  getLiveSchedule,
   getLiveSeason,
+  getScoreStrip,
   getOwnerMap,
   getOwnerRecords,
   getPlayerTeams,
@@ -43,6 +43,8 @@ import {
  */
 export default async function HomePage() {
   const live = await getLiveSeason();
+  // The scoreboard strip's build inputs, shared with /punishments and /odds.
+  const strip = await getScoreStrip();
   const seasons = getSeasons();
   const owners = getOwnerMap();
   const records = getOwnerRecords();
@@ -147,31 +149,18 @@ export default async function HomePage() {
         // ACTIVE OWNERS ONLY. Which pairs play is decided client-side, so the
         // whole matrix has to ship — but a departed owner cannot appear in this
         // week's fixtures, and dropping them cuts it by about a third.
-        upcomingIds={(await getLiveSchedule()).map((g) => g.id)}
+        upcomingIds={strip.upcomingIds}
         // THIS SEASON ONLY. Earlier seasons are covered by `archivedThrough`,
         // and shipping every meeting id ever played would be most of a
         // megabyte to answer a question about six cards.
-        archivedIds={getAllMeetings()
-          .filter((m) => m.season === currentSeason)
-          .map((m) => m.id)}
+        archivedIds={strip.archivedIds}
         weeklyLowPunishment={features().weeklyLowPunishment}
         // From the last FINISHED season, the same rule /punishments uses:
         // neither provider publishes it mid-season in a shape worth trusting.
         regularSeasonWeeks={lastSeason?.regularSeasonWeeks ?? 14}
         seasonOdds={seasonOdds}
         clinch={clinch}
-        h2h={Object.fromEntries(
-          records
-            .filter((r) => owners.get(r.ownerSlug)?.active)
-            .map((r) => [
-              r.ownerSlug,
-              Object.fromEntries(
-                Object.entries(r.vs)
-                  .filter(([opp]) => owners.get(opp)?.active)
-                  .map(([opp, v]) => [opp, { wins: v.wins, losses: v.losses, ties: v.ties }]),
-              ),
-            ]),
-        )}
+        h2h={strip.h2h}
         lastSeasonTiles={
           lastSeason ? (
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
