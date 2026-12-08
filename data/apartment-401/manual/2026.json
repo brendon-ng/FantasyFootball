@@ -726,6 +726,66 @@
       },
       "kind": "regular",
       "week": 12
+    },
+    {
+      "away": {
+        "ownerSlug": "isaac-edejer",
+        "points": 130.3
+      },
+      "home": {
+        "ownerSlug": "haley-rao",
+        "points": 113.18
+      },
+      "kind": "regular",
+      "week": 13
+    },
+    {
+      "away": {
+        "ownerSlug": "brendon-ng",
+        "points": 97.3
+      },
+      "home": {
+        "ownerSlug": "mark-mcgreal",
+        "points": 64.82
+      },
+      "kind": "regular",
+      "week": 13
+    },
+    {
+      "away": {
+        "ownerSlug": "eric-wong",
+        "points": 101.76
+      },
+      "home": {
+        "ownerSlug": "diana-gonzalez",
+        "points": 105.42
+      },
+      "kind": "regular",
+      "week": 13
+    },
+    {
+      "away": {
+        "ownerSlug": "charlie-stoksik",
+        "points": 160.66
+      },
+      "home": {
+        "ownerSlug": "jivan-gubbi",
+        "points": 63.44
+      },
+      "kind": "regular",
+      "week": 13
+    },
+    {
+      "away": {
+        "ownerSlug": "jay-uppuluri",
+        "points": 79.02
+      },
+      "home": {
+        "ownerSlug": "sam-ellison",
+        "points": 124.4
+      },
+      "kind": "regular",
+      "week": 13
     }
   ],
   "playoffTeams": 6,
@@ -740,13 +800,13 @@
       "ownerSlugs": [
         "brendon-ng"
       ],
-      "pointsAgainst": 1480.46,
-      "pointsFor": 1473.48,
+      "pointsAgainst": 1545.28,
+      "pointsFor": 1570.78,
       "seed": 5,
       "teamName": "Too much dairy got me Tuten",
       "teamSlug": "brendon-ng",
       "ties": 0,
-      "wins": 6
+      "wins": 7
     },
     {
       "finalPlace": 0,
@@ -754,13 +814,13 @@
       "ownerSlugs": [
         "diana-gonzalez"
       ],
-      "pointsAgainst": 1415.9,
-      "pointsFor": 1225.56,
-      "seed": 9,
+      "pointsAgainst": 1517.66,
+      "pointsFor": 1330.98,
+      "seed": 8,
       "teamName": "Summer I turned Purdy",
       "teamSlug": "diana-gonzalez",
       "ties": 0,
-      "wins": 4
+      "wins": 5
     },
     {
       "finalPlace": 0,
@@ -768,22 +828,22 @@
       "ownerSlugs": [
         "sam-ellison"
       ],
-      "pointsAgainst": 1422.4,
-      "pointsFor": 1483.74,
-      "seed": 4,
+      "pointsAgainst": 1501.42,
+      "pointsFor": 1608.14,
+      "seed": 3,
       "teamName": "Gibbs Free Energy",
       "teamSlug": "sam-ellison",
       "ties": 0,
-      "wins": 8
+      "wins": 9
     },
     {
       "finalPlace": 0,
-      "losses": 7,
+      "losses": 8,
       "ownerSlugs": [
         "jay-uppuluri"
       ],
-      "pointsAgainst": 1380.48,
-      "pointsFor": 1270.58,
+      "pointsAgainst": 1504.88,
+      "pointsFor": 1349.6,
       "seed": 7,
       "teamName": "El Diablo",
       "teamSlug": "jay-uppuluri",
@@ -796,23 +856,23 @@
       "ownerSlugs": [
         "isaac-edejer"
       ],
-      "pointsAgainst": 1447.04,
-      "pointsFor": 1543.86,
+      "pointsAgainst": 1560.22,
+      "pointsFor": 1674.16,
       "seed": 2,
       "teamName": "waiting for goedert",
       "teamSlug": "isaac-edejer",
       "ties": 0,
-      "wins": 8
+      "wins": 9
     },
     {
       "finalPlace": 0,
-      "losses": 4,
+      "losses": 5,
       "ownerSlugs": [
         "haley-rao"
       ],
-      "pointsAgainst": 1476.72,
-      "pointsFor": 1528.14,
-      "seed": 3,
+      "pointsAgainst": 1607.02,
+      "pointsFor": 1641.32,
+      "seed": 4,
       "teamName": "Shraderbrau",
       "teamSlug": "haley-rao",
       "ties": 0,
@@ -820,12 +880,12 @@
     },
     {
       "finalPlace": 0,
-      "losses": 7,
+      "losses": 8,
       "ownerSlugs": [
         "jivan-gubbi"
       ],
-      "pointsAgainst": 1525.14,
-      "pointsFor": 1501.62,
+      "pointsAgainst": 1685.8,
+      "pointsFor": 1565.06,
       "seed": 6,
       "teamName": "McConkey Kong",
       "teamSlug": "jivan-gubbi",
@@ -838,22 +898,22 @@
       "ownerSlugs": [
         "charlie-stoksik"
       ],
-      "pointsAgainst": 1287.14,
-      "pointsFor": 1582.14,
+      "pointsAgainst": 1350.58,
+      "pointsFor": 1742.8,
       "seed": 1,
       "teamName": "Child McBride",
       "teamSlug": "charlie-stoksik",
       "ties": 0,
-      "wins": 9
+      "wins": 10
     },
     {
       "finalPlace": 0,
-      "losses": 9,
+      "losses": 10,
       "ownerSlugs": [
         "mark-mcgreal"
       ],
-      "pointsAgainst": 1488.38,
-      "pointsFor": 1292.96,
+      "pointsAgainst": 1585.68,
+      "pointsFor": 1357.78,
       "seed": 10,
       "teamName": "Dobbins Is A Free Elf",
       "teamSlug": "mark-mcgreal",
@@ -862,13 +922,13 @@
     },
     {
       "finalPlace": 0,
-      "losses": 8,
+      "losses": 9,
       "ownerSlugs": [
         "eric-wong"
       ],
-      "pointsAgainst": 1422.7,
-      "pointsFor": 1444.28,
-      "seed": 8,
+      "pointsAgainst": 1528.12,
+      "pointsFor": 1546.04,
+      "seed": 9,
       "teamName": "Eric's In Paris",
       "teamSlug": "eric-wong",
       "ties": 0,

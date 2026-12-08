@@ -44,10 +44,10 @@
     "losses": 54,
     "ownerSlug": "david-collier",
     "playoffAppearances": 6,
-    "pointsAgainst": 14800.1,
-    "pointsAgainstPerGame": 118.4,
-    "pointsFor": 15589.52,
-    "pointsForPerGame": 124.72,
+    "pointsAgainst": 14880.22,
+    "pointsAgainstPerGame": 118.1,
+    "pointsFor": 15736.44,
+    "pointsForPerGame": 124.89,
     "runnerUps": 0,
     "seasonsPlayed": 7,
     "thirdPlaces": 1,
@@ -216,10 +216,10 @@
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 1593.78,
-        "pointsFor": 1681.42,
+        "pointsAgainst": 1673.9,
+        "pointsFor": 1828.34,
         "ties": 0,
-        "wins": 8
+        "wins": 9
       },
       "tyler-jung": {
         "losses": 4,
@@ -234,8 +234,8 @@
         "wins": 5
       }
     },
-    "winPct": 0.568,
-    "wins": 71,
+    "winPct": 0.5714,
+    "wins": 72,
     "worstFinish": 10
   },
   {
@@ -280,13 +280,13 @@
       }
     ],
     "lastPlaces": 0,
-    "losses": 56,
+    "losses": 57,
     "ownerSlug": "brendon-ng",
     "playoffAppearances": 6,
-    "pointsAgainst": 14480.08,
-    "pointsAgainstPerGame": 114.92,
-    "pointsFor": 15255.58,
-    "pointsForPerGame": 121.08,
+    "pointsAgainst": 14637.4,
+    "pointsAgainstPerGame": 115.26,
+    "pointsFor": 15358.98,
+    "pointsForPerGame": 120.94,
     "runnerUps": 0,
     "seasonsPlayed": 7,
     "thirdPlaces": 2,
@@ -365,14 +365,14 @@
         "wins": 0
       },
       "lauren-gross": {
-        "losses": 4,
+        "losses": 5,
         "playoff": {
           "losses": 1,
           "ties": 0,
           "wins": 1
         },
-        "pointsAgainst": 1143.98,
-        "pointsFor": 1185.18,
+        "pointsAgainst": 1301.3,
+        "pointsFor": 1288.58,
         "ties": 0,
         "wins": 6
       },
@@ -473,7 +473,7 @@
         "wins": 2
       }
     },
-    "winPct": 0.5556,
+    "winPct": 0.5512,
     "wins": 70,
     "worstFinish": 7
   },
@@ -514,13 +514,13 @@
       }
     ],
     "lastPlaces": 0,
-    "losses": 45,
+    "losses": 46,
     "ownerSlug": "tyler-jung",
     "playoffAppearances": 4,
-    "pointsAgainst": 13184.1,
+    "pointsAgainst": 13303.42,
     "pointsAgainstPerGame": 118.78,
-    "pointsFor": 14471.52,
-    "pointsForPerGame": 130.37,
+    "pointsFor": 14586.62,
+    "pointsForPerGame": 130.24,
     "runnerUps": 2,
     "seasonsPlayed": 6,
     "thirdPlaces": 1,
@@ -671,14 +671,14 @@
         "wins": 9
       },
       "safvet-besen": {
-        "losses": 3,
+        "losses": 4,
         "playoff": {
           "losses": 0,
           "ties": 0,
           "wins": 1
         },
-        "pointsAgainst": 1241.22,
-        "pointsFor": 1463.6,
+        "pointsAgainst": 1360.54,
+        "pointsFor": 1578.7,
         "ties": 0,
         "wins": 7
       },
@@ -695,7 +695,7 @@
         "wins": 8
       }
     },
-    "winPct": 0.5946,
+    "winPct": 0.5893,
     "wins": 66,
     "worstFinish": 8
   },
@@ -741,13 +741,13 @@
       }
     ],
     "lastPlaces": 0,
-    "losses": 62,
+    "losses": 63,
     "ownerSlug": "jake-gibbons",
     "playoffAppearances": 5,
-    "pointsAgainst": 15387.08,
-    "pointsAgainstPerGame": 121.16,
-    "pointsFor": 15354,
-    "pointsForPerGame": 120.9,
+    "pointsAgainst": 15521.06,
+    "pointsAgainstPerGame": 121.26,
+    "pointsFor": 15440.12,
+    "pointsForPerGame": 120.63,
     "runnerUps": 1,
     "seasonsPlayed": 7,
     "thirdPlaces": 0,
@@ -802,26 +802,26 @@
         "wins": 6
       },
       "jaymie-lew": {
-        "losses": 5,
+        "losses": 6,
         "playoff": {
           "losses": 0,
           "ties": 0,
           "wins": 3
         },
-        "pointsAgainst": 1680.38,
-        "pointsFor": 1750.88,
+        "pointsAgainst": 1814.36,
+        "pointsFor": 1837,
         "ties": 0,
         "wins": 8
       },
       "katie-barnes": {
-        "losses": 3,
+        "losses": 4,
         "playoff": {
           "losses": 0,
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 808.2,
-        "pointsFor": 687.36,
+        "pointsAgainst": 942.18,
+        "pointsFor": 773.48,
         "ties": 0,
         "wins": 2
       },
@@ -922,7 +922,7 @@
         "wins": 2
       }
     },
-    "winPct": 0.5118,
+    "winPct": 0.5078,
     "wins": 65,
     "worstFinish": 9
   },
@@ -971,10 +971,10 @@
     "losses": 69,
     "ownerSlug": "jaymie-lew",
     "playoffAppearances": 3,
-    "pointsAgainst": 15580.66,
-    "pointsAgainstPerGame": 123.66,
-    "pointsFor": 14953.46,
-    "pointsForPerGame": 118.68,
+    "pointsAgainst": 15666.78,
+    "pointsAgainstPerGame": 123.36,
+    "pointsFor": 15087.44,
+    "pointsForPerGame": 118.8,
     "runnerUps": 1,
     "seasonsPlayed": 7,
     "thirdPlaces": 1,
@@ -1035,10 +1035,10 @@
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 1750.88,
-        "pointsFor": 1680.38,
+        "pointsAgainst": 1837,
+        "pointsFor": 1814.36,
         "ties": 0,
-        "wins": 5
+        "wins": 6
       },
       "lauren-gross": {
         "losses": 7,
@@ -1071,10 +1071,10 @@
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 687.36,
-        "pointsFor": 808.2,
+        "pointsAgainst": 773.48,
+        "pointsFor": 942.18,
         "ties": 0,
-        "wins": 3
+        "wins": 4
       },
       "michaela-frederick": {
         "losses": 3,
@@ -1149,8 +1149,8 @@
         "wins": 4
       }
     },
-    "winPct": 0.4524,
-    "wins": 57,
+    "winPct": 0.4567,
+    "wins": 58,
     "worstFinish": 11
   },
   {
@@ -1378,10 +1378,10 @@
     "losses": 20,
     "ownerSlug": "katie-barnes",
     "playoffAppearances": 1,
-    "pointsAgainst": 5984.12,
-    "pointsAgainstPerGame": 136,
-    "pointsFor": 6049.6,
-    "pointsForPerGame": 137.49,
+    "pointsAgainst": 6070.24,
+    "pointsAgainstPerGame": 134.89,
+    "pointsFor": 6183.58,
+    "pointsForPerGame": 137.41,
     "runnerUps": 0,
     "seasonsPlayed": 2,
     "thirdPlaces": 0,
@@ -1430,10 +1430,10 @@
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 687.36,
-        "pointsFor": 808.2,
+        "pointsAgainst": 773.48,
+        "pointsFor": 942.18,
         "ties": 0,
-        "wins": 3
+        "wins": 4
       },
       "lauren-gross": {
         "losses": 3,
@@ -1454,10 +1454,10 @@
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 687.36,
-        "pointsFor": 808.2,
+        "pointsAgainst": 773.48,
+        "pointsFor": 942.18,
         "ties": 0,
-        "wins": 3
+        "wins": 4
       },
       "reagan-schmidt": {
         "losses": 4,
@@ -1508,8 +1508,8 @@
         "wins": 2
       }
     },
-    "winPct": 0.5455,
-    "wins": 24,
+    "winPct": 0.5556,
+    "wins": 25,
     "worstFinish": 7
   },
   {
@@ -1554,13 +1554,13 @@
       }
     ],
     "lastPlaces": 1,
-    "losses": 62,
+    "losses": 63,
     "ownerSlug": "cassidy-pensa",
     "playoffAppearances": 3,
-    "pointsAgainst": 15613.8,
-    "pointsAgainstPerGame": 122.94,
-    "pointsFor": 15157.76,
-    "pointsForPerGame": 119.35,
+    "pointsAgainst": 15747.46,
+    "pointsAgainstPerGame": 123.03,
+    "pointsFor": 15277.6,
+    "pointsForPerGame": 119.36,
     "runnerUps": 1,
     "seasonsPlayed": 7,
     "thirdPlaces": 0,
@@ -1699,14 +1699,14 @@
         "wins": 3
       },
       "reagan-schmidt": {
-        "losses": 9,
+        "losses": 10,
         "playoff": {
           "losses": 0,
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 1460.12,
-        "pointsFor": 1315.22,
+        "pointsAgainst": 1593.78,
+        "pointsFor": 1435.06,
         "ties": 0,
         "wins": 3
       },
@@ -1747,7 +1747,7 @@
         "wins": 7
       }
     },
-    "winPct": 0.5118,
+    "winPct": 0.5078,
     "wins": 65,
     "worstFinish": 11
   },
@@ -1796,10 +1796,10 @@
     "losses": 64,
     "ownerSlug": "reagan-schmidt",
     "playoffAppearances": 3,
-    "pointsAgainst": 15441.08,
-    "pointsAgainstPerGame": 121.58,
-    "pointsFor": 15084.6,
-    "pointsForPerGame": 118.78,
+    "pointsAgainst": 15560.92,
+    "pointsAgainstPerGame": 121.57,
+    "pointsFor": 15218.26,
+    "pointsForPerGame": 118.89,
     "runnerUps": 1,
     "seasonsPlayed": 7,
     "thirdPlaces": 0,
@@ -1836,10 +1836,10 @@
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 1315.22,
-        "pointsFor": 1460.12,
+        "pointsAgainst": 1435.06,
+        "pointsFor": 1593.78,
         "ties": 0,
-        "wins": 9
+        "wins": 10
       },
       "david-collier": {
         "losses": 7,
@@ -1986,8 +1986,8 @@
         "wins": 6
       }
     },
-    "winPct": 0.4961,
-    "wins": 63,
+    "winPct": 0.5,
+    "wins": 64,
     "worstFinish": 12
   },
   {
@@ -2032,13 +2032,13 @@
       }
     ],
     "lastPlaces": 0,
-    "losses": 67,
+    "losses": 68,
     "ownerSlug": "spencer-kim",
     "playoffAppearances": 3,
-    "pointsAgainst": 15358.92,
-    "pointsAgainstPerGame": 119.99,
-    "pointsFor": 15442.92,
-    "pointsForPerGame": 120.65,
+    "pointsAgainst": 15505.84,
+    "pointsAgainstPerGame": 120.2,
+    "pointsFor": 15523.04,
+    "pointsForPerGame": 120.33,
     "runnerUps": 1,
     "seasonsPlayed": 7,
     "thirdPlaces": 0,
@@ -2081,14 +2081,14 @@
         "wins": 8
       },
       "david-collier": {
-        "losses": 8,
+        "losses": 9,
         "playoff": {
           "losses": 0,
           "ties": 0,
           "wins": 1
         },
-        "pointsAgainst": 1681.42,
-        "pointsFor": 1593.78,
+        "pointsAgainst": 1828.34,
+        "pointsFor": 1673.9,
         "ties": 0,
         "wins": 6
       },
@@ -2225,7 +2225,7 @@
         "wins": 3
       }
     },
-    "winPct": 0.4766,
+    "winPct": 0.4729,
     "wins": 61,
     "worstFinish": 10
   },
@@ -2274,10 +2274,10 @@
     "losses": 66,
     "ownerSlug": "safvet-besen",
     "playoffAppearances": 4,
-    "pointsAgainst": 15450.62,
-    "pointsAgainstPerGame": 124.6,
-    "pointsFor": 14991.24,
-    "pointsForPerGame": 120.9,
+    "pointsAgainst": 15565.72,
+    "pointsAgainstPerGame": 124.53,
+    "pointsFor": 15110.56,
+    "pointsForPerGame": 120.88,
     "runnerUps": 0,
     "seasonsPlayed": 7,
     "thirdPlaces": 1,
@@ -2458,14 +2458,14 @@
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 1463.6,
-        "pointsFor": 1241.22,
+        "pointsAgainst": 1578.7,
+        "pointsFor": 1360.54,
         "ties": 0,
-        "wins": 3
+        "wins": 4
       }
     },
-    "winPct": 0.4677,
-    "wins": 58,
+    "winPct": 0.472,
+    "wins": 59,
     "worstFinish": 12
   },
   {
@@ -2503,10 +2503,10 @@
     "losses": 50,
     "ownerSlug": "lauren-gross",
     "playoffAppearances": 2,
-    "pointsAgainst": 11438.72,
-    "pointsAgainstPerGame": 119.15,
-    "pointsFor": 11583.84,
-    "pointsForPerGame": 120.67,
+    "pointsAgainst": 11542.12,
+    "pointsAgainstPerGame": 118.99,
+    "pointsFor": 11741.16,
+    "pointsForPerGame": 121.04,
     "runnerUps": 0,
     "seasonsPlayed": 5,
     "thirdPlaces": 1,
@@ -2519,10 +2519,10 @@
           "ties": 0,
           "wins": 1
         },
-        "pointsAgainst": 1185.18,
-        "pointsFor": 1143.98,
+        "pointsAgainst": 1288.58,
+        "pointsFor": 1301.3,
         "ties": 0,
-        "wins": 4
+        "wins": 5
       },
       "cassidy-pensa": {
         "losses": 6,
@@ -2669,8 +2669,8 @@
         "wins": 6
       }
     },
-    "winPct": 0.4792,
-    "wins": 46,
+    "winPct": 0.4845,
+    "wins": 47,
     "worstFinish": 10
   },
   {
@@ -3088,13 +3088,13 @@
       }
     ],
     "lastPlaces": 0,
-    "losses": 23,
+    "losses": 24,
     "ownerSlug": "maddy-perdue",
     "playoffAppearances": 2,
-    "pointsAgainst": 5914.66,
-    "pointsAgainstPerGame": 134.42,
-    "pointsFor": 5498.36,
-    "pointsForPerGame": 124.96,
+    "pointsAgainst": 6048.64,
+    "pointsAgainstPerGame": 134.41,
+    "pointsFor": 5584.48,
+    "pointsForPerGame": 124.1,
     "runnerUps": 0,
     "seasonsPlayed": 2,
     "thirdPlaces": 0,
@@ -3137,26 +3137,26 @@
         "wins": 3
       },
       "jaymie-lew": {
-        "losses": 3,
+        "losses": 4,
         "playoff": {
           "losses": 0,
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 808.2,
-        "pointsFor": 687.36,
+        "pointsAgainst": 942.18,
+        "pointsFor": 773.48,
         "ties": 0,
         "wins": 2
       },
       "katie-barnes": {
-        "losses": 3,
+        "losses": 4,
         "playoff": {
           "losses": 0,
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 808.2,
-        "pointsFor": 687.36,
+        "pointsAgainst": 942.18,
+        "pointsFor": 773.48,
         "ties": 0,
         "wins": 2
       },
@@ -3221,7 +3221,7 @@
         "wins": 1
       }
     },
-    "winPct": 0.4773,
+    "winPct": 0.4667,
     "wins": 21,
     "worstFinish": 6
   },

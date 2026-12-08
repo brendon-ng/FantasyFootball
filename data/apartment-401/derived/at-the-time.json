@@ -436,8 +436,18 @@
       "label": "Biggest margin in league history",
       "opponentSlug": "isaac-edejer",
       "ownerSlug": "jay-uppuluri",
-      "stillStands": true,
+      "stillStands": false,
       "value": 96.5
+    }
+  ],
+  "2026-13-charlie-stoksik-vs-jivan-gubbi": [
+    {
+      "kind": "blowout",
+      "label": "Biggest margin in league history",
+      "opponentSlug": "jivan-gubbi",
+      "ownerSlug": "charlie-stoksik",
+      "stillStands": true,
+      "value": 97.22
     }
   ]
 }

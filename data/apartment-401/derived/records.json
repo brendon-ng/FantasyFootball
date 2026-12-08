@@ -1,6 +1,15 @@
 {
   "biggestBlowout": [
     {
+      "margin": 97.22,
+      "opponentPoints": 63.44,
+      "opponentSlug": "jivan-gubbi",
+      "ownerSlug": "charlie-stoksik",
+      "points": 160.66,
+      "season": 2026,
+      "week": 13
+    },
+    {
       "margin": 96.5,
       "opponentPoints": 70.96,
       "opponentSlug": "isaac-edejer",
@@ -215,15 +224,6 @@
       "points": 113.56,
       "season": 2025,
       "week": 12
-    },
-    {
-      "margin": 66.08,
-      "opponentPoints": 79.62,
-      "opponentSlug": "kate-grillo",
-      "ownerSlug": "sam-ellison",
-      "points": 145.7,
-      "season": 2023,
-      "week": 10
     }
   ],
   "highestCombined": [
@@ -572,6 +572,15 @@
       "week": 11
     },
     {
+      "opponentPoints": 64.82,
+      "opponentSlug": "mark-mcgreal",
+      "ownerSlug": "brendon-ng",
+      "points": 97.3,
+      "season": 2026,
+      "total": 162.12,
+      "week": 13
+    },
+    {
       "opponentPoints": 73.66,
       "opponentSlug": "eric-wong",
       "ownerSlug": "diana-gonzalez",
@@ -669,15 +678,6 @@
       "season": 2025,
       "total": 170.84,
       "week": 14
-    },
-    {
-      "opponentPoints": 76.64,
-      "opponentSlug": "isaac-edejer",
-      "ownerSlug": "jay-uppuluri",
-      "points": 94.56,
-      "season": 2025,
-      "total": 171.2,
-      "week": 17
     }
   ],
   "narrowestWin": [
@@ -1449,6 +1449,14 @@
       "week": 15
     },
     {
+      "opponentPoints": 160.66,
+      "opponentSlug": "charlie-stoksik",
+      "ownerSlug": "jivan-gubbi",
+      "points": 63.44,
+      "season": 2026,
+      "week": 13
+    },
+    {
       "opponentPoints": 106.7,
       "opponentSlug": "haley-rao",
       "ownerSlug": "charlie-stoksik",
@@ -1473,6 +1481,14 @@
       "week": 5
     },
     {
+      "opponentPoints": 97.3,
+      "opponentSlug": "brendon-ng",
+      "ownerSlug": "mark-mcgreal",
+      "points": 64.82,
+      "season": 2026,
+      "week": 13
+    },
+    {
       "opponentPoints": 165,
       "opponentSlug": "sam-ellison",
       "ownerSlug": "brendon-ng",
@@ -1495,22 +1511,6 @@
       "points": 66.7,
       "season": 2022,
       "week": 14
-    },
-    {
-      "opponentPoints": 106.56,
-      "opponentSlug": "charlie-stoksik",
-      "ownerSlug": "isaac-edejer",
-      "points": 66.82,
-      "season": 2025,
-      "week": 11
-    },
-    {
-      "opponentPoints": 84.7,
-      "opponentSlug": "charlie-stoksik",
-      "ownerSlug": "diana-gonzalez",
-      "points": 67.7,
-      "season": 2025,
-      "week": 17
     }
   ]
 }
