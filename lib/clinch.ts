@@ -557,3 +557,151 @@ export function scenariosHold(scenarios: readonly Scenario[], weekScores: Readon
       sc.margins.every((mc) => (weekScores.get(mc.rival) ?? 0) - (weekScores.get(mc.team) ?? 0) <= mc.by),
   );
 }
+
+// ======================================================= how likely each one is
+
+/** Simulated weeks behind every clinch percentage. */
+export const CLINCH_SIMS = 20000;
+const CLINCH_SEED = 20261208;
+
+/** One team's score this week as a normal distribution; `sd` 0 is a final score. */
+export interface WeekDist {
+  mean: number;
+  sd: number;
+}
+
+export interface ClinchOdds {
+  /** Chance at least one of the team's scenarios happens: the chance it clinches this week. */
+  clinch: number;
+  /** Per scenario, in the order given: the chance ALL of its conditions happen together. */
+  scenarios: number[];
+}
+
+/**
+ * How likely each team is to clinch this week, and each of its scenarios.
+ *
+ * ONE SET OF SIMULATED WEEKS FOR EVERYTHING, which is what keeps the
+ * probabilities honest when the conditions are not independent. "Jake wins
+ * and Lindsey wins and Jake outscores Lindsey by 50" is not the product of
+ * three chances: the margin is far likelier given Jake won, and the scenarios
+ * of one team usually share games, so its total is not their sum either.
+ * Every team's score is drawn once per simulated week and every condition is
+ * read off the same draw, so all of that falls out of counting.
+ *
+ * THE DISTRIBUTIONS ARE THE SEASON ODDS', for the same week: each team's live
+ * distribution once games are on, its pregame optimum before (see
+ * `clinchWeekDists`). A finished game is an `sd` of 0, so it simply holds.
+ *
+ * THE DRAWS ARE SEEDED AND REUSED. Team i's k-th draw is the same standard
+ * normal on every call, so as live scores move the percentages slide rather
+ * than re-rolling noise every minute.
+ *
+ * NEVER A FALSE CERTAINTY. A scenario resting on any score still in play
+ * that happened in none of the draws is reported at half a draw rather than 0,
+ * and one that happened in all of them half a draw short of 1, so `pctWhole`
+ * prints "<1%" and ">99%". Exact 0 and 1 are kept for scenarios decided by
+ * final scores alone.
+ *
+ * A tied game counts for neither side, as it does in the scenarios themselves.
+ * Returns null when a team in this week's games has no distribution yet.
+ */
+export function clinchOdds(
+  results: readonly TeamClinch[],
+  pairs: ReadonlyArray<readonly [number, number]>,
+  dists: ReadonlyMap<number, WeekDist>,
+  sims = CLINCH_SIMS,
+): Map<number, ClinchOdds> | null {
+  const ids = [...new Set(pairs.flat())];
+  if (!ids.length || ids.some((id) => !dists.has(id))) return null;
+  const at = new Map(ids.map((id, i) => [id, i]));
+  const opp = new Map<number, number>();
+  for (const [a, b] of pairs) {
+    opp.set(a, b);
+    opp.set(b, a);
+  }
+  const mean = Float64Array.from(ids, (id) => dists.get(id)!.mean);
+  const sd = Float64Array.from(ids, (id) => Math.max(0, dists.get(id)!.sd));
+  const z = standardDraws(ids.length, sims);
+
+  // Each scenario compiled to index checks once, not looked up per draw.
+  type Compiled = { games: Array<[number, number, boolean]>; margins: Array<[number, number, number]>; random: boolean };
+  const compile = (sc: Scenario): Compiled | null => {
+    const games: Compiled["games"] = [];
+    const margins: Compiled["margins"] = [];
+    for (const g of sc.games) {
+      const i = at.get(g.rosterId);
+      const j = at.get(opp.get(g.rosterId) ?? -1);
+      if (i == null || j == null) return null;
+      games.push([i, j, g.result === "win"]);
+    }
+    for (const m of sc.margins) {
+      const i = at.get(m.team);
+      const j = at.get(m.rival);
+      if (i == null || j == null) return null;
+      margins.push([i, j, m.by]);
+    }
+    const involved = [...games.flatMap(([i, j]) => [i, j]), ...margins.flatMap(([i, j]) => [i, j])];
+    return { games, margins, random: involved.some((i) => sd[i] > 0) };
+  };
+  const teams = results
+    .filter((t) => t.scenarios.length > 0)
+    .map((t) => ({ t, compiled: t.scenarios.map(compile) }));
+  if (teams.some(({ compiled }) => compiled.some((c) => c == null))) return null;
+
+  const hits = teams.map(({ compiled }) => new Int32Array(compiled.length));
+  const any = new Int32Array(teams.length);
+  const score = new Float64Array(ids.length);
+  for (let k = 0; k < sims; k++) {
+    for (let i = 0; i < ids.length; i++) score[i] = mean[i] + sd[i] * z[i * sims + k];
+    teams.forEach(({ compiled }, ti) => {
+      let hit = false;
+      compiled.forEach((c, si) => {
+        const ok =
+          c!.games.every(([i, j, win]) => (win ? score[i] > score[j] : score[i] < score[j])) &&
+          c!.margins.every(([i, j, by]) => score[j] - score[i] <= by);
+        if (ok) {
+          hits[ti][si]++;
+          hit = true;
+        }
+      });
+      if (hit) any[ti]++;
+    });
+  }
+
+  const share = (n: number, random: boolean) =>
+    !random ? n / sims : n === 0 ? 0.5 / sims : n === sims ? 1 - 0.5 / sims : n / sims;
+  const out = new Map<number, ClinchOdds>();
+  teams.forEach(({ t, compiled }, ti) => {
+    out.set(t.rosterId, {
+      clinch: share(any[ti], compiled.some((c) => c!.random)),
+      scenarios: compiled.map((c, si) => share(hits[ti][si], c!.random)),
+    });
+  });
+  return out;
+}
+
+/** `teams` x `sims` standard normals, team-major, seeded and cached. */
+let drawCache: { teams: number; sims: number; z: Float64Array } | null = null;
+function standardDraws(teams: number, sims: number): Float64Array {
+  if (drawCache && drawCache.teams >= teams && drawCache.sims === sims) return drawCache.z;
+  let a = CLINCH_SEED >>> 0;
+  const rand = () => {
+    // mulberry32
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const z = new Float64Array(teams * sims);
+  for (let i = 0; i < z.length; i += 2) {
+    // Box–Muller, both halves used.
+    const u = Math.max(rand(), 1e-12);
+    const v = rand();
+    const r = Math.sqrt(-2 * Math.log(u));
+    z[i] = r * Math.cos(2 * Math.PI * v);
+    if (i + 1 < z.length) z[i + 1] = r * Math.sin(2 * Math.PI * v);
+  }
+  drawCache = { teams, sims, z };
+  return z;
+}

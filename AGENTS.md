@@ -2137,6 +2137,22 @@ conditions — worded from its side ("Lindsey doesn't trail Jake by more than
 35.66", "doesn't lose to" against its own opponent) so it can lead even when
 its game is not in the scenario — then everyone else's games.
 
+EVERY LINE CARRIES ITS CHANCE, and the panel is ordered by it. A team's
+figure is the chance it clinches this week (any of its scenarios), a
+scenario's the chance ALL of its conditions happen together. Teams run most
+likely first, standings breaking ties; scenarios keep the fewest-conditions
+order with ties most likely first. `clinchOdds()` in lib/clinch.ts counts them
+over 20,000 simulated weeks drawn ONCE PER TEAM and shared by every condition —
+"Jake wins and Lindsey wins and Jake outscores Lindsey by 50" is not a product
+of three chances, and a team's scenarios overlap, so its total is not their
+sum. The distributions are the season odds' own for that week
+(`clinchWeekDists`: live once a game is on, the pregame optimum before), so
+the numbers move with the scores. Draws are seeded and reused so they slide
+rather than re-roll; a result still in play never prints as 0% or 100%.
+CHECKED against brute force: for 4,000 random score lines per league,
+`bruteForceSafe` and `scenariosHold` agree with every team's and every
+scenario's figure to within a point, all three leagues, week 14 of 2026.
+
 A game between two OTHER teams is phrased from the CONTENDER's side — closer
 to the team in question, then the better record — so it reads "Brendon loses"
 rather than "Josh wins". A tied game is not covered.

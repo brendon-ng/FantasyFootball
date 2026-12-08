@@ -145,7 +145,12 @@ export function SeasonPanels({
   // The odds for the live standings rows — the analyzer's simulation with no
   // trade applied. Null input outside a live season; the hook idles and the
   // columns stay off.
-  const { odds: seasonOddsMap, available: seasonOddsAvailable, games: seasonGames } = useSeasonOdds(
+  const {
+    odds: seasonOddsMap,
+    available: seasonOddsAvailable,
+    games: seasonGames,
+    weekDists: seasonWeekDists,
+  } = useSeasonOdds(
     live && seasonOdds ? { live, refBySeason, ...seasonOdds } : null,
   );
   const draft = useLiveDraft(refBySeason[String(live?.season ?? fallbackSeason)] ?? null);
@@ -391,6 +396,7 @@ export function SeasonPanels({
           byes={clinch.byes}
           tiebreaker={clinch.tiebreaker}
           records={clinch.records}
+          dists={seasonWeekDists}
         />
       ) : null}
     </>

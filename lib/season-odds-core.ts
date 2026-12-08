@@ -243,3 +243,27 @@ export function seasonOdds(input: {
     })[0] ?? null
   );
 }
+
+/**
+ * Every team's score distribution for the week the clinching scenarios are
+ * about — the first not fully scored — so their percentages use exactly the
+ * numbers the season odds do. Under way, that is each team's live distribution
+ * (`liveWeekFixed`); before kickoff, its best lineup's total at the pregame
+ * spread. Null until whichever of those it needs has loaded.
+ */
+export function clinchWeekDists(input: {
+  season: LiveSeason;
+  teams: readonly LiveTeam[];
+  clock: OddsClock;
+  before: Lineups | null;
+  liveTotals: LiveTotals["byTeam"] | null;
+}): Map<number, ScoreDist> | null {
+  const week = (input.season.lastScoredLeg ?? 0) + 1;
+  if (input.clock.liveWeek === week) {
+    if (!input.liveTotals) return null;
+    return liveWeekFixed({ ...input, week }).fixed;
+  }
+  const lineups = input.before?.get(week);
+  if (!lineups) return null;
+  return new Map([...lineups].map(([r, l]) => [r, { mean: l.total, sd: pregameSd(l.total) }]));
+}

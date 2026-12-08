@@ -2,8 +2,16 @@
 
 import { useMemo } from "react";
 
-import { Panel, PanelHeader } from "@/components/ui";
-import { clinchScenarios, marginFor, type ClinchTarget, type Scenario, type TeamClinch } from "@/lib/clinch";
+import { Panel, PanelHeader, fmt } from "@/components/ui";
+import {
+  clinchOdds,
+  clinchScenarios,
+  marginFor,
+  type ClinchTarget,
+  type Scenario,
+  type TeamClinch,
+  type WeekDist,
+} from "@/lib/clinch";
 import type { LiveWeekGame } from "@/lib/live/types";
 import type { LiveSeason } from "@/lib/types";
 
@@ -19,6 +27,12 @@ import type { LiveSeason } from "@/lib/types";
  * it, how many get a bye, and the tiebreaker. Only points for is modelled, so a
  * league with any other tiebreaker gets no panel rather than a wrong one.
  *
+ * ORDERED BY HOW LIKELY, with the chance printed beside every line. Teams run
+ * most likely to clinch first; a team's scenarios keep the fewest-conditions
+ * order and break ties most likely first. The chances come from `clinchOdds`,
+ * on the season odds' own distributions for this week, so they move live with
+ * the scores. Until those load, teams sit in standings order with no numbers.
+ *
  * NAMES ARE FIRST NAMES, full only where two teams share one — a scenario names
  * four or five teams and full names would wrap every line. Every name carries
  * `data-owner`, so a viewer's own team lights up wherever it is mentioned.
@@ -32,6 +46,7 @@ export function ClinchScenarios({
   byes,
   tiebreaker,
   records,
+  dists,
 }: {
   live: LiveSeason;
   games: Record<number, LiveWeekGame[]>;
@@ -42,6 +57,8 @@ export function ClinchScenarios({
   tiebreaker: string;
   /** The league's record single-week team scores under this season's lineup; see `getScoreRecords`. */
   records: { high: number; low: number };
+  /** Each team's score distribution this week, from `useSeasonOdds`; null while loading. */
+  dists: ReadonlyMap<number, WeekDist> | null;
 }) {
   // The first week not fully scored. Scenarios are about its FINAL results, so
   // they stand all week, live games included, until the platform scores it.
@@ -71,10 +88,30 @@ export function ClinchScenarios({
     }
     const input = { teams: live.teams, week, fixtures, regularSeasonWeeks, playoffTeams, byes, margins };
     return {
+      pairs: fixtures.get(week) ?? [],
       playoffs: clinchScenarios(input, "playoffs"),
       bye: byes > 0 ? clinchScenarios(input, "bye") : [],
     };
   }, [live, games, week, regularSeasonWeeks, playoffTeams, byes, tiebreaker, margins]);
+
+  // Recomputed as the live distributions move; the scenarios themselves only
+  // change when the standings do.
+  const odds = useMemo(() => {
+    if (!result || !dists) return null;
+    return {
+      playoffs: clinchOdds(result.playoffs, result.pairs, dists),
+      bye: clinchOdds(result.bye, result.pairs, dists),
+    };
+  }, [result, dists]);
+
+  // Standings order — wins (a tie half), then points for — for the clinched
+  // footnote, and for ties and the moment before the odds arrive.
+  const standing = useMemo(() => {
+    const ranked = [...live.teams].sort(
+      (a, b) => b.wins + b.ties / 2 - (a.wins + a.ties / 2) || b.pointsFor - a.pointsFor,
+    );
+    return new Map(ranked.map((t, i) => [t.rosterId, i]));
+  }, [live.teams]);
 
   // First names, falling back to the full name where two teams share one.
   const labels = useMemo(() => {
@@ -98,9 +135,11 @@ export function ClinchScenarios({
 
   if (!result) return null;
   const withScenarios = (list: TeamClinch[]) => list.filter((t) => t.scenarios.length > 0);
+  const byStanding = (a: TeamClinch, b: TeamClinch) =>
+    (standing.get(a.rosterId) ?? 0) - (standing.get(b.rosterId) ?? 0);
   const sections: Array<{ target: ClinchTarget; title: string; list: TeamClinch[] }> = [
-    { target: "playoffs", title: "Playoff spot", list: result.playoffs },
-    { target: "bye", title: "First-round bye", list: result.bye },
+    { target: "playoffs", title: "Playoff spot", list: [...result.playoffs].sort(byStanding) },
+    { target: "bye", title: "First-round bye", list: [...result.bye].sort(byStanding) },
   ];
   if (!sections.some((s) => withScenarios(s.list).length)) return null;
 
@@ -148,37 +187,67 @@ export function ClinchScenarios({
       <PanelHeader title="Clinching Scenarios" meta={`week ${week}`} />
       <div className="divide-y divide-ink-700">
         {sections.map(({ target, title, list }) => {
-          const teams = withScenarios(list);
+          const chances = odds?.[target] ?? null;
+          const teamChance = (t: TeamClinch) => chances?.get(t.rosterId)?.clinch ?? 0;
+          // Most likely first; standings order (already applied) breaks ties.
+          const teams = chances ? withScenarios(list).sort((a, b) => teamChance(b) - teamChance(a)) : withScenarios(list);
           const clinched = list.filter((t) => t.clinched);
           if (!teams.length) return null;
           return (
             <section key={target} className="px-4 py-3 sm:px-5">
               <h3 className="text-[11px] font-semibold uppercase tracking-wide text-chalk-500">{title}</h3>
               <ul className="mt-2 space-y-3">
-                {teams.map((t) => (
-                  <li key={t.rosterId} className="text-sm">
-                    <div>
-                      {name(t.rosterId)} <span className="text-chalk-500">clinches with</span>
-                    </div>
-                    <ul className="mt-1 space-y-0.5 text-chalk-300">
-                      {t.scenarios.map((sc, i) => (
-                        <li key={i} className="flex gap-2">
-                          <span className="w-5 shrink-0 text-right text-[11px] leading-5 text-chalk-600">
-                            {i === 0 ? "" : "or"}
+                {teams.map((t) => {
+                  const own = chances?.get(t.rosterId) ?? null;
+                  // Fewest conditions first, as `lib/clinch` returns them;
+                  // equal counts most likely first.
+                  const size = (sc: Scenario) => sc.games.length + sc.margins.length;
+                  const ordered = t.scenarios
+                    .map((sc, i) => ({ sc, p: own?.scenarios[i] ?? null }))
+                    .sort((a, b) => size(a.sc) - size(b.sc) || (b.p ?? 0) - (a.p ?? 0));
+                  return (
+                    <li key={t.rosterId} className="text-sm">
+                      <div className="flex items-baseline gap-2">
+                        <span className="min-w-0 flex-1">
+                          {name(t.rosterId)} <span className="text-chalk-500">clinches with</span>
+                        </span>
+                        {own ? (
+                          <span
+                            className="tabular shrink-0 text-xs font-semibold text-chalk-100"
+                            title="Chance of clinching this week: any one of these happening"
+                          >
+                            {fmt.pctWhole(own.clinch)}
                           </span>
-                          <span className="min-w-0">
-                            {clause(t.rosterId, sc).map((c, j) => (
-                              <span key={j}>
-                                {j > 0 ? <span className="text-chalk-600"> and </span> : null}
-                                {c}
+                        ) : null}
+                      </div>
+                      <ul className="mt-1 space-y-0.5 text-chalk-300">
+                        {ordered.map(({ sc, p }, i) => (
+                          <li key={i} className="flex gap-2">
+                            <span className="w-5 shrink-0 text-right text-[11px] leading-5 text-chalk-600">
+                              {i === 0 ? "" : "or"}
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              {clause(t.rosterId, sc).map((c, j) => (
+                                <span key={j}>
+                                  {j > 0 ? <span className="text-chalk-600"> and </span> : null}
+                                  {c}
+                                </span>
+                              ))}
+                            </span>
+                            {p != null ? (
+                              <span
+                                className="tabular shrink-0 text-[11px] leading-5 text-chalk-500"
+                                title="Chance all of this happens"
+                              >
+                                {fmt.pctWhole(p)}
                               </span>
-                            ))}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </li>
-                ))}
+                            ) : null}
+                          </li>
+                        ))}
+                      </ul>
+                    </li>
+                  );
+                })}
               </ul>
               {clinched.length ? (
                 <p className="mt-3 text-xs text-chalk-500">
@@ -196,7 +265,8 @@ export function ClinchScenarios({
         })}
       </div>
       <p className="border-t border-ink-700 px-4 py-2.5 text-[11px] leading-relaxed text-chalk-600 sm:px-5">
-        Seeded by wins, then points for.{" "}
+        Seeded by wins, then points for. Each line&rsquo;s percentage is the chance all of it happens, from this
+        week&rsquo;s projections and live scores; a team&rsquo;s total counts scenarios that overlap once.{" "}
         {futureWeeks > 0 ? (
           <>
             Before the final week, points for only breaks a tie where one team leads by more than{" "}

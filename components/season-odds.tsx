@@ -21,8 +21,9 @@ import {
   playerLookup,
   seasonOdds,
   teamStatesOf,
+  clinchWeekDists,
 } from "@/lib/season-odds-core";
-import type { Odds } from "@/lib/trade-sim";
+import type { Odds, ScoreDist } from "@/lib/trade-sim";
 import type { LiveWeekGame } from "@/lib/live/types";
 import type { LiveSeason, LiveTeam } from "@/lib/types";
 
@@ -92,6 +93,8 @@ export function useSeasonOdds(input: {
   available: boolean;
   /** The season's fixtures, week -> games, shared so the clinching scenarios need not fetch them again. */
   games: Record<number, LiveWeekGame[]>;
+  /** Each team's score distribution for the clinching week; see `clinchWeekDists`. */
+  weekDists: Map<number, ScoreDist> | null;
 } {
   const live = input?.live ?? null;
   const refBySeason = input?.refBySeason ?? NO_REFS;
@@ -161,5 +164,11 @@ export function useSeasonOdds(input: {
     [before, gamesReady, season, teams, teamStates, clock, format, fixtures, liveTotals, espn],
   );
 
-  return { odds, available: clock.available, games };
+  // The clinching scenarios' percentages read the same distributions.
+  const weekDists = useMemo(
+    () => (season ? clinchWeekDists({ season, teams, clock, before, liveTotals }) : null),
+    [season, teams, clock, before, liveTotals],
+  );
+
+  return { odds, available: clock.available, games, weekDists };
 }
