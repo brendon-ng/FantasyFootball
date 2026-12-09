@@ -1242,7 +1242,7 @@
     "birth_date": "1996-07-24",
     "full_name": "Joe Mixon",
     "position": "RB",
-    "team": null,
+    "team": "SEA",
     "years_exp": 9
   },
   "4029": {
@@ -2824,7 +2824,7 @@
     "birth_date": "1997-03-21",
     "full_name": "Nick Westbrook-Ikhine",
     "position": "WR",
-    "team": "IND",
+    "team": null,
     "years_exp": 6
   },
   "7523": {
@@ -4007,7 +4007,7 @@
     "birth_date": "2002-10-21",
     "full_name": "Carson Steele",
     "position": "RB",
-    "team": null,
+    "team": "PHI",
     "years_exp": 2
   },
   "11583": {
@@ -4204,6 +4204,13 @@
     "full_name": "Tyrone Tracy Jr.",
     "position": "RB",
     "team": "NYG",
+    "years_exp": 2
+  },
+  "11729": {
+    "birth_date": "2001-07-30",
+    "full_name": "Sione Vaki",
+    "position": "RB",
+    "team": "DET",
     "years_exp": 2
   },
   "11748": {

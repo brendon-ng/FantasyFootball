@@ -10199,6 +10199,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 7
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "safvet-besen",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796804013977,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "2583": [
@@ -28699,6 +28711,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 11
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "safvet-besen",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796849603598,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "6007": [
@@ -29344,6 +29368,18 @@
       "timestamp": 1796406187748,
       "toSlug": null,
       "type": "free_agent",
+      "week": 13
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "tyler-jung",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796803836048,
+      "toSlug": null,
+      "type": "waiver",
       "week": 13
     }
   ],
@@ -31832,6 +31868,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "safvet-besen",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796803836048,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 13
     }
   ],
   "6813": [
@@ -36021,6 +36069,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 12
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "david-collier",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796837408744,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "7554": [
@@ -42160,6 +42220,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 10
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "safvet-besen",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796849603598,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "8210": [
@@ -44687,6 +44759,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 1
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "safvet-besen",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796804013977,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "9504": [
@@ -49652,6 +49736,20 @@
       "week": 12
     }
   ],
+  "11729": [
+    {
+      "action": "add",
+      "faabSpent": 6,
+      "fromSlug": null,
+      "ownerSlug": "tyler-jung",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796803836048,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 13
+    }
+  ],
   "11748": [
     {
       "action": "add",
@@ -52091,6 +52189,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 13
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "david-collier",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796837408744,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "13279": [
@@ -52164,6 +52274,18 @@
       "timestamp": 1796543130784,
       "toSlug": null,
       "type": "free_agent",
+      "week": 13
+    },
+    {
+      "action": "add",
+      "faabSpent": 2,
+      "fromSlug": null,
+      "ownerSlug": "safvet-besen",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796803836048,
+      "toSlug": null,
+      "type": "waiver",
       "week": 13
     }
   ],
@@ -54739,6 +54861,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 12
+    },
+    {
+      "action": "add",
+      "faabSpent": 6,
+      "fromSlug": null,
+      "ownerSlug": "tyler-jung",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796803836048,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 13
     }
   ],
   "CIN": [
