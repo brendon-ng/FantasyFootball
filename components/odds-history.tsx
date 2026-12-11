@@ -182,6 +182,18 @@ const tick = (v: number): string => `${+(v * 100).toFixed(1)}%`;
  */
 const pct = (v: number | null): string => (v == null ? "—" : fmt.pct(v));
 
+/**
+ * A two-finger compare's change, in percentage POINTS, signed left to right in
+ * time. One decimal, the precision the figures themselves print at; a change
+ * too small to show at that precision reads 0.0 rather than a signed nothing.
+ */
+const deltaPts = (a: number | null, b: number | null): string => {
+  if (a == null || b == null) return "—";
+  const d = (b - a) * 100;
+  if (Math.abs(d) < 0.05) return "0.0 pts";
+  return `${d > 0 ? "+" : "−"}${Math.abs(d).toFixed(1)} pts`;
+};
+
 function useWidth<T extends HTMLElement>(): [React.RefObject<T | null>, number] {
   const ref = useRef<T>(null);
   const [width, setWidth] = useState(0);
@@ -351,6 +363,12 @@ function SeasonOdds({
   const weeks = index.weeks;
   const [cursor, setCursor] = useState<number | null>(null);
   const [hover, setHover] = useState<number | null>(null);
+  /**
+   * The two-finger compare: the two moments being held, ordered in time, or
+   * null. Shared by every chart like the crosshair, so a Sunday reads straight
+   * down the stack; each chart's caption carries its own figures' change.
+   */
+  const [compare, setCompare] = useState<{ a: number; b: number } | null>(null);
   const end = Math.max(index.checkedAt, index.points[index.points.length - 1]?.[0] ?? 0);
   const seasonFrom = Math.min(index.points[0]?.[0] ?? end - 1, weeks[0]?.from ?? Infinity);
   /** Where each week starts, then the end — `bounds[i]..bounds[i+1]` is week i. */
@@ -387,12 +405,14 @@ function SeasonOdds({
     setCustom(null);
     setRange("season");
     setCursor(null);
+    setCompare(null);
   }, [setRange]);
   const selectWeeks = useCallback(
     (a: number, b: number) => {
       setCustom(null);
       setRange(a === b ? `${a}` : `${Math.min(a, b)}-${Math.max(a, b)}`);
       setCursor(null);
+      setCompare(null);
     },
     [setRange],
   );
@@ -407,6 +427,7 @@ function SeasonOdds({
         setRange("season");
         setCustom({ from, to });
         setCursor(null);
+        setCompare(null);
       }
     },
     [bounds, seasonFrom, end, weeks, selectSeason, selectWeeks, setRange],
@@ -525,7 +546,7 @@ function SeasonOdds({
       <PanelHeader
         title="Odds over time"
         meta={`checked ${agoLabel(index.checkedAt)}`}
-        legend="Shaded bands are when the league's starters were on the field; quiet days are compressed. Tap a name or a line to compare. Drag up or down a chart's scale to zoom it."
+        legend="Shaded bands are when the league's starters were on the field; quiet days are compressed. Tap a name or a line to pin it. Hold with two fingers to compare two moments. Drag up or down a chart's scale to zoom it."
       />
       <div className="space-y-3 border-b border-ink-600 px-4 py-3 sm:px-5">
         <div className="flex flex-wrap items-center gap-2">
@@ -620,17 +641,39 @@ function SeasonOdds({
       </div>
 
       <div className="px-4 pb-3 pt-2 sm:px-5">
-        <div className="flex h-5 items-center text-[11px] tabular text-chalk-500">
-          {cursor != null
-            ? momentLabel(cursor)
-            : domain.to >= end
-              ? `Now · ${momentLabel(index.checkedAt)}`
-              : momentLabel(domain.to)}
-          {weeks.length ? (
-            <span className="ml-2 text-chalk-600">
-              · Week {weeks.filter((w) => w.from <= (cursor ?? domain.to)).pop()?.week ?? weeks[0].week}
-            </span>
-          ) : null}
+        <div className="flex min-h-5 flex-wrap items-center text-[11px] tabular text-chalk-500">
+          {compare ? (
+            <>
+              {/* Both ends of the two-finger compare, in time order. The
+                  figures themselves are per chart, in each caption. */}
+              <span className="text-chalk-200">{momentLabel(compare.a)}</span>
+              {weeks.length ? (
+                <span className="ml-1.5 text-chalk-600">
+                  W{weeks.filter((w) => w.from <= compare.a).pop()?.week ?? weeks[0].week}
+                </span>
+              ) : null}
+              <span className="mx-1.5 text-chalk-600">→</span>
+              <span className="text-chalk-200">{momentLabel(compare.b)}</span>
+              {weeks.length ? (
+                <span className="ml-1.5 text-chalk-600">
+                  W{weeks.filter((w) => w.from <= compare.b).pop()?.week ?? weeks[0].week}
+                </span>
+              ) : null}
+            </>
+          ) : (
+            <>
+              {cursor != null
+                ? momentLabel(cursor)
+                : domain.to >= end
+                  ? `Now · ${momentLabel(index.checkedAt)}`
+                  : momentLabel(domain.to)}
+              {weeks.length ? (
+                <span className="ml-2 text-chalk-600">
+                  · Week {weeks.filter((w) => w.from <= (cursor ?? domain.to)).pop()?.week ?? weeks[0].week}
+                </span>
+              ) : null}
+            </>
+          )}
           <span className="ml-auto text-chalk-600">{rangeLabel(span, custom, covered.length === weeks.length)}</span>
         </div>
         <div ref={wrapRef} className="space-y-1">
@@ -654,6 +697,8 @@ function SeasonOdds({
                   onZoom={(r) => zoomChart(c.key, r)}
                   cursor={cursor}
                   at={at}
+                  compare={compare}
+                  onCompare={setCompare}
                   label={shortLabel}
                   fullLabel={label}
                   onCursor={setCursor}
@@ -939,6 +984,8 @@ function OddsChart({
   onZoom,
   cursor,
   at,
+  compare,
+  onCompare,
   label,
   fullLabel,
   onCursor,
@@ -963,6 +1010,9 @@ function OddsChart({
   onZoom: (r: YRange | null) => void;
   cursor: number | null;
   at: OddsPoint | null;
+  /** The two moments being compared, ordered in time — see SeasonOdds. */
+  compare: { a: number; b: number } | null;
+  onCompare: (c: { a: number; b: number } | null) => void;
   label: (t: OddsTeam) => string;
   fullLabel: (t: OddsTeam) => string;
   onCursor: (t: number | null) => void;
@@ -1064,6 +1114,131 @@ function OddsChart({
   const shown = [...pins, ...(hover != null && !pins.includes(hover) ? [hover] : [])];
   const bands = windows.filter(([a, b]) => b > domain.from && a < domain.to);
 
+  // ---- the two-finger compare, the Stocks gesture
+  //
+  // HOLD WITH TWO FINGERS and each finger gets a marker snapped to the nearest
+  // recorded point; the caption reads the pinned teams at both ends and the
+  // change between them, the header above the stack reads the two times.
+  // Releasing either finger dismisses it and the remaining finger is the
+  // ordinary crosshair again. A mouse has no second finger, so Shift-drag is
+  // the same gesture with the press as one end and the drag as the other.
+  //
+  // SCROLL AND PINCH ARE CLAIMED ONLY WHILE TWO FINGERS ARE DOWN. The chart
+  // keeps `touch-pan-y`, so one finger still scrolls the page; a non-passive
+  // touchmove listener (React's are passive at the root, so preventDefault
+  // there is ignored) stops the browser taking the two-finger gesture over
+  // as a scroll or a pinch-zoom, and Safari's gesturestart is refused while
+  // comparing for the same reason.
+  const pointers = useRef(new Map<number, { x: number; type: string }>());
+  /** The Shift-drag's anchor time, while one is running. */
+  const anchor = useRef<number | null>(null);
+  /** A compare just ended: the click it would otherwise fire must not pin a team. */
+  const suppressClick = useRef(0);
+
+  /** The recorded moment nearest a pixel — nearest on the compressed axis, as the finger sees it. */
+  const snapTime = useCallback(
+    (x: number): number => {
+      let best = domain.from;
+      let bestDist = Math.abs(px(domain.from) - x);
+      for (const t of [...visible.map((p) => p[0]), domain.to]) {
+        if (t < domain.from || t > domain.to) continue;
+        const dist = Math.abs(px(t) - x);
+        if (dist < bestDist) {
+          best = t;
+          bestDist = dist;
+        }
+      }
+      return best;
+    },
+    [domain, px, visible],
+  );
+
+  const localX = (e: { clientX: number }) =>
+    Math.min(width, Math.max(GUTTER, e.clientX - svgRef.current!.getBoundingClientRect().left));
+
+  /** Re-derive the compare from the fingers currently down, or dismiss it. */
+  const syncCompare = useCallback(() => {
+    const touches = [...pointers.current.values()].filter((p) => p.type === "touch");
+    if (touches.length >= 2) {
+      const [a, b] = touches
+        .slice(0, 2)
+        .map((p) => snapTime(p.x))
+        .sort((m, n) => m - n);
+      onCompare({ a, b });
+      onCursor(null);
+      onHover(null);
+    } else if (anchor.current == null) {
+      onCompare(null);
+    }
+  }, [snapTime, onCompare, onCursor, onHover]);
+
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const claim = (e: TouchEvent) => {
+      if (e.touches.length >= 2) e.preventDefault();
+    };
+    const refuseGesture = (e: Event) => {
+      if ([...pointers.current.values()].filter((p) => p.type === "touch").length >= 2) e.preventDefault();
+    };
+    svg.addEventListener("touchmove", claim, { passive: false });
+    svg.addEventListener("gesturestart", refuseGesture);
+    return () => {
+      svg.removeEventListener("touchmove", claim);
+      svg.removeEventListener("gesturestart", refuseGesture);
+    };
+  }, []);
+
+  const pointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
+    pointers.current.set(e.pointerId, { x: localX(e), type: e.pointerType });
+    if (e.pointerType === "touch") {
+      if ([...pointers.current.values()].filter((p) => p.type === "touch").length >= 2) {
+        suppressClick.current = Date.now();
+        syncCompare();
+      }
+    } else if (e.shiftKey) {
+      // The mouse's second finger: press anchors one end, drag moves the other.
+      e.currentTarget.setPointerCapture(e.pointerId);
+      anchor.current = snapTime(localX(e));
+      suppressClick.current = Date.now();
+      onCompare({ a: anchor.current, b: anchor.current });
+      onCursor(null);
+      onHover(null);
+    }
+  };
+
+  const pointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    const held = pointers.current.get(e.pointerId);
+    if (held) held.x = localX(e);
+    const touches = [...pointers.current.values()].filter((p) => p.type === "touch");
+    if (touches.length >= 2) {
+      syncCompare();
+      return;
+    }
+    if (anchor.current != null && e.pointerType !== "touch") {
+      const t = snapTime(localX(e));
+      onCompare({ a: Math.min(anchor.current, t), b: Math.max(anchor.current, t) });
+      return;
+    }
+    const hit = locate(e);
+    onCursor(hit?.t ?? null);
+    onHover(hit?.nearest ?? null);
+  };
+
+  const pointerEnd = (e: React.PointerEvent<SVGSVGElement>) => {
+    pointers.current.delete(e.pointerId);
+    if (anchor.current != null && e.pointerType !== "touch") {
+      anchor.current = null;
+      onCompare(null);
+      return;
+    }
+    // One finger lifted: the compare is over, whatever is still down.
+    if (e.pointerType === "touch") syncCompare();
+  };
+
+  const atA = compare ? pointAt(points, compare.a) : null;
+  const atB = compare ? pointAt(points, compare.b) : null;
+
   return (
     <figure className="relative">
       <figcaption className="flex min-h-5 flex-wrap items-baseline gap-x-3 gap-y-0.5 pl-[34px]">
@@ -1078,7 +1253,15 @@ function OddsChart({
             style={{ color: colorOf.get(i) ?? "#f4f4f6" }}
             title={fullLabel(teams[i])}
           >
-            {label(teams[i])} {at ? pct(read(chart.key, at, i, T)) : "—"}
+            {label(teams[i])}{" "}
+            {compare
+              ? `${pct(atA ? read(chart.key, atA, i, T) : null)} → ${pct(atB ? read(chart.key, atB, i, T) : null)} (${deltaPts(
+                  atA ? read(chart.key, atA, i, T) : null,
+                  atB ? read(chart.key, atB, i, T) : null,
+                )})`
+              : at
+                ? pct(read(chart.key, at, i, T))
+                : "—"}
           </span>
         ))}
         {zoom ? (
@@ -1100,16 +1283,18 @@ function OddsChart({
           role="img"
           aria-label={`${chart.title}, every team over time`}
           className="block touch-pan-y select-none"
-          onPointerMove={(e) => {
-            const hit = locate(e);
-            onCursor(hit?.t ?? null);
-            onHover(hit?.nearest ?? null);
-          }}
+          onPointerDown={pointerDown}
+          onPointerMove={pointerMove}
+          onPointerUp={pointerEnd}
+          onPointerCancel={pointerEnd}
           onPointerLeave={() => {
-            onCursor(null);
-            onHover(null);
+            if (!pointers.current.size && anchor.current == null) {
+              onCursor(null);
+              onHover(null);
+            }
           }}
           onClick={(e) => {
+            if (Date.now() - suppressClick.current < 500) return;
             const hit = locate(e);
             if (hit?.nearest != null) onPick(hit.nearest);
           }}
@@ -1171,8 +1356,48 @@ function OddsChart({
               pointerEvents="none"
             />
           ) : null}
-          {/* The crosshair, and each shown team's dot on it. */}
-          {cursor != null && at ? (
+          {/* The compare: the span between the two held moments shaded, a
+              marker at each end, and each shown team's dot on both. */}
+          {compare ? (
+            <g pointerEvents="none">
+              <rect
+                x={px(compare.a)}
+                y={PAD_TOP}
+                width={Math.max(0, px(compare.b) - px(compare.a))}
+                height={H - PAD_TOP - PAD_BOTTOM}
+                fill="#f4f4f6"
+                fillOpacity={0.05}
+              />
+              {[compare.a, compare.b].map((t, k) => (
+                <line
+                  key={k}
+                  x1={px(t)}
+                  x2={px(t)}
+                  y1={PAD_TOP}
+                  y2={H - PAD_BOTTOM}
+                  stroke="#f4f4f6"
+                  strokeOpacity={0.85}
+                  strokeWidth={1}
+                />
+              ))}
+              {shown.map((i) =>
+                [atA, atB].map((p, k) => {
+                  const v = p ? read(chart.key, p, i, T) : null;
+                  return v == null || !inRange(v) ? null : (
+                    <circle
+                      key={`${i}-${k}`}
+                      cx={px(k === 0 ? compare.a : compare.b)}
+                      cy={py(v)}
+                      r={3}
+                      fill={colorOf.get(i) ?? "#f4f4f6"}
+                      stroke="#0b0b0e"
+                      strokeWidth={1}
+                    />
+                  );
+                }),
+              )}
+            </g>
+          ) : cursor != null && at ? (
             <g pointerEvents="none">
               <line x1={px(cursor)} x2={px(cursor)} y1={PAD_TOP} y2={H - PAD_BOTTOM} stroke="#7a7a89" strokeWidth={1} />
               {shown.map((i) => {
