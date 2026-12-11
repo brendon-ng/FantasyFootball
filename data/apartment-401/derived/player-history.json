@@ -16464,6 +16464,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jivan-gubbi",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796945277832,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "6813": [
@@ -24775,6 +24787,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 12
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "sam-ellison",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796875117906,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "9229": [
@@ -27096,6 +27120,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "sam-ellison",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796875097260,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "10444": [
@@ -28360,6 +28396,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 10
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "sam-ellison",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796875117906,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "11581": [
@@ -29506,6 +29554,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 5
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jivan-gubbi",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796945277832,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "11646": [

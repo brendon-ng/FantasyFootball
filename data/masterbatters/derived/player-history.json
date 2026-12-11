@@ -2877,6 +2877,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 12
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796950226625,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "4195": [
@@ -3243,6 +3255,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 10
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796950226625,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "4866": [
@@ -3879,6 +3903,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 7
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "kaitlin-zarbis",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796942468755,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "5012": [
@@ -6674,6 +6710,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 12
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "kaitlin-zarbis",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796942468755,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "7561": [

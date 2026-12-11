@@ -40387,6 +40387,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 6
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "cassidy-pensa",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796940900910,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "8137": [
@@ -46246,6 +46258,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796941253985,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "10225": [
@@ -48033,6 +48057,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 10
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "cassidy-pensa",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796940900910,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "11581": [
@@ -48601,6 +48637,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 4
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796941277727,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "11618": [
@@ -50146,6 +50194,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 1
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "safvet-besen",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796930651114,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "11949": [
@@ -52087,6 +52147,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 8
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796941357067,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "13150": [
@@ -52113,6 +52185,20 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 9
+    }
+  ],
+  "13269": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796941364186,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "13274": [
@@ -55273,6 +55359,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 13
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "cassidy-pensa",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796940753493,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "CLE": [
@@ -55835,6 +55933,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 7
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "safvet-besen",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796930651114,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "DAL": [
@@ -56689,6 +56799,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 11
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "cassidy-pensa",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796940753493,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "GB": [
@@ -58077,6 +58199,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 12
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796941096645,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "KC": [
@@ -59347,6 +59481,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796941096645,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "LV": [
