@@ -4225,6 +4225,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "charlie-stoksik",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797079252877,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "2711": [
@@ -6811,6 +6823,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jay-uppuluri",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797056585756,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "4036": [
@@ -12620,6 +12644,18 @@
       "preseason": false,
       "season": 2026,
       "timestamp": 1796806742133,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jay-uppuluri",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797056585756,
       "toSlug": null,
       "type": "free_agent",
       "week": 14
@@ -21535,6 +21571,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 15
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "charlie-stoksik",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797079252877,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "8112": [

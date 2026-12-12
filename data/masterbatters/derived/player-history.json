@@ -3817,6 +3817,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 12
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "joe-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797043677202,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "5001": [
@@ -12717,6 +12729,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 9
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "joe-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797043677202,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "11584": [
@@ -14204,6 +14228,18 @@
       "preseason": false,
       "season": 2026,
       "timestamp": 1796804274383,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "joe-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797112896312,
       "toSlug": null,
       "type": "free_agent",
       "week": 14
@@ -18191,6 +18227,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 9
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "joe-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797112896312,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "13311": [

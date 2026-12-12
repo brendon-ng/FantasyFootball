@@ -4956,6 +4956,52 @@
       "timestamp": 1796961764503,
       "vetoed": false,
       "week": 14
+    },
+    {
+      "faab": 0,
+      "id": "4ee3b744-0ec7-4894-a97a-e32f7ef78927",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "5846",
+          "toSlug": "jay-uppuluri"
+        },
+        {
+          "fromSlug": "jay-uppuluri",
+          "playerId": "4035",
+          "toSlug": null
+        }
+      ],
+      "kind": "add",
+      "ownerSlugs": [
+        "jay-uppuluri"
+      ],
+      "timestamp": 1797056585756,
+      "vetoed": false,
+      "week": 14
+    },
+    {
+      "faab": 0,
+      "id": "9cd3dbf8-77ad-4e87-b764-9053458083d6",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "8111",
+          "toSlug": "charlie-stoksik"
+        },
+        {
+          "fromSlug": "charlie-stoksik",
+          "playerId": "2505",
+          "toSlug": null
+        }
+      ],
+      "kind": "add",
+      "ownerSlugs": [
+        "charlie-stoksik"
+      ],
+      "timestamp": 1797079252877,
+      "vetoed": false,
+      "week": 14
     }
   ]
 }
