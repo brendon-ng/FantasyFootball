@@ -5893,6 +5893,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 5
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "mark-mcgreal",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796961718650,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "3327": [
@@ -10167,6 +10179,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 8
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "mark-mcgreal",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796961764503,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "4983": [
@@ -27910,6 +27934,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 13
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "isaac-edejer",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796955917930,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "11560": [
@@ -29784,6 +29820,20 @@
       "week": 8
     }
   ],
+  "11729": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "isaac-edejer",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796955917930,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
+    }
+  ],
   "11783": [
     {
       "action": "add",
@@ -31375,6 +31425,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 12
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "mark-mcgreal",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1796961764503,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "13274": [
