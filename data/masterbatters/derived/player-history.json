@@ -223,6 +223,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "ross-bechtel",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797143791655,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "650": [
@@ -1751,6 +1763,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 8
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "robbie-goodman",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797190072347,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "3286": [
@@ -6162,6 +6186,20 @@
       "week": 6
     }
   ],
+  "6918": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "joe-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797176581236,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
+    }
+  ],
   "7002": [
     {
       "action": "add",
@@ -9643,6 +9681,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 14
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "ross-bechtel",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797143791655,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "9480": [
@@ -10591,6 +10641,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 6
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797176950704,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "9753": [
@@ -10825,6 +10887,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 5
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "srishti-dhawan",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797180180300,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "9758": [
@@ -11146,6 +11220,18 @@
       "preseason": false,
       "season": 2026,
       "timestamp": 1796838990071,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797176950704,
       "toSlug": null,
       "type": "free_agent",
       "week": 14
@@ -18239,6 +18325,30 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "joe-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797176581236,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "srishti-dhawan",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797180180300,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "13311": [
@@ -18618,6 +18728,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 10
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "brendon-ng",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797184584742,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "13417": [
@@ -20468,6 +20590,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 12
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "robbie-goodman",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797190072347,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "HOU": [

@@ -43604,6 +43604,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 13
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "tyler-jung",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797176425103,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "9226": [
@@ -49794,6 +49806,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 12
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "spencer-kim",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797174465113,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "11729": [
@@ -50322,6 +50346,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 10
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "tyler-jung",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797184473849,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "12457": [
@@ -50545,6 +50581,18 @@
       "preseason": false,
       "season": 2026,
       "timestamp": 1797014993180,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "tyler-jung",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797184449096,
       "toSlug": null,
       "type": "free_agent",
       "week": 14
@@ -52973,6 +53021,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 13
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "tyler-jung",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797184449096,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "13545": [

@@ -8931,6 +8931,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 3
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "diana-gonzalez",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797184758168,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "4234": [
@@ -27968,6 +27980,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 15
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "diana-gonzalez",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797184758168,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "11557": [
@@ -30168,6 +30192,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 5
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jivan-gubbi",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797179464296,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "12474": [
@@ -31883,6 +31919,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 2
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jivan-gubbi",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797179464296,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "13417": [
@@ -33077,6 +33125,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 8
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "diana-gonzalez",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797184736098,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "CHI": [
@@ -34125,6 +34185,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 13
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "diana-gonzalez",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797184736098,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "DEN": [
