@@ -3866,3 +3866,10 @@ Secrets in `deploy.yml` (`TRADE_LOCK_*`, `SHEETS_API_KEY`) are NOT available to
 previews unless added in the Vercel project's Environment Variables (Preview
 scope). Without them the trade pages say they are not set up, which is fine for
 most PRs.
+
+VERCEL BUILDS EVERY BRANCH, not just PR branches, and `odds-history` is pushed
+all day. That branch holds only JSON, so every push mailed a failed deployment.
+Vercel reads `vercel.json` from the commit it deploys, never from `main`, so the
+opt-out lives ON that branch: the odds recorder writes
+`{"git":{"deploymentEnabled":false}}` there before each commit. Any other
+non-site branch pushed in future needs the same.
