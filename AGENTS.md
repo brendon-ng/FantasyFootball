@@ -3844,3 +3844,25 @@ Round conversion divides ADP by *this league's* team count, so pick 15 is round 
 in a 10-team league. Surplus value shown in the UI is `costRound - adpRound`:
 positive means the keeper pick is cheaper than market. Mind the direction —
 round numbers count up as value counts down.
+
+## Vercel PR previews
+
+Every pull request gets a Vercel preview deployment, posted on the PR by Vercel's
+GitHub app. PRODUCTION IS STILL GITHUB PAGES; Vercel never deploys `main`
+(`git.deploymentEnabled` in `vercel.json`), so there is one production site and
+`deploy.yml` stays the only Pages workflow.
+
+`vercel.json` runs the same `npm run build` and serves `out/` as plain static
+files (`framework: null` — Vercel's Next.js builder expects one app, not three
+assembled ones).
+
+A PREVIEW IS SERVED FROM THE DOMAIN ROOT, not `/<repo>/`. Vercel sets `VERCEL=1`
+in its builds, and `next.config.ts` and `build-all.mjs` drop the repo segment
+when they see it, so a league lives at `/<league>/` and the picker at `/`.
+`withBasePath()` needs nothing new. Locally, `VERCEL=1 npm run build` and
+`npx serve out` reproduces a preview.
+
+Secrets in `deploy.yml` (`TRADE_LOCK_*`, `SHEETS_API_KEY`) are NOT available to
+previews unless added in the Vercel project's Environment Variables (Preview
+scope). Without them the trade pages say they are not set up, which is fine for
+most PRs.

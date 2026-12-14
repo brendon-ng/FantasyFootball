@@ -16,9 +16,16 @@ import type { NextConfig } from "next";
 //
 // Each build is therefore a single-league site and needs no league plumbing of
 // its own — see scripts/build-all.mjs for the assembly.
+//
+// VERCEL PREVIEWS SERVE FROM THE DOMAIN ROOT. Every pull request gets a Vercel
+// preview deployment (see vercel.json), and there the site lives at
+// https://<preview>.vercel.app/, not under /<repo>/ — so the repo segment drops
+// out and a league is at /<league>/. Vercel sets VERCEL=1 in its builds. The
+// same rule is in scripts/build-all.mjs for the picker's links.
 const repo = process.env.GITHUB_REPOSITORY?.split("/")[1] ?? "FantasyFootball";
+const siteRoot = process.env.VERCEL ? "" : `/${repo}`;
 const league = process.env.LEAGUE ?? "den-ops";
-const basePath = process.env.NODE_ENV === "production" ? `/${repo}/${league}` : "";
+const basePath = process.env.NODE_ENV === "production" ? `${siteRoot}/${league}` : "";
 
 const nextConfig: NextConfig = {
   // Pages serves static files only — there is no Next.js server.
