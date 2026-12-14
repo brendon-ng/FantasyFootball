@@ -672,8 +672,14 @@ export function clinchOdds(
     !random ? n / sims : n === 0 ? 0.5 / sims : n === sims ? 1 - 0.5 / sims : n / sims;
   const out = new Map<number, ClinchOdds>();
   teams.forEach(({ t, compiled }, ti) => {
+    // ONE SETTLED SCENARIO SETTLES THE TEAM. A scenario on final scores alone
+    // that holds is a clinch, whatever the team's other scenarios still hang
+    // on — "a win, OR a loss and a Jake loss" is 100% once the win is in, even
+    // with Jake's game still going. Asking whether ANY scenario was random
+    // capped exactly that case at ">99%".
+    const settled = compiled.some((c, si) => !c!.random && hits[ti][si] === sims);
     out.set(t.rosterId, {
-      clinch: share(any[ti], compiled.some((c) => c!.random)),
+      clinch: settled ? 1 : share(any[ti], compiled.some((c) => c!.random)),
       scenarios: compiled.map((c, si) => share(hits[ti][si], c!.random)),
     });
   });
