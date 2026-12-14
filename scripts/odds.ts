@@ -435,6 +435,13 @@ const git = (out: string, ...args: string[]): string =>
  */
 function push(out: string, enabled: boolean) {
   if (!enabled) return;
+  // Vercel builds a preview for every branch push, and this branch holds only
+  // JSON, so each push mailed a failed deployment. Vercel reads vercel.json from
+  // the commit it is deploying, never from main, so the opt-out has to live on
+  // this branch. Harmless to the browser, which reads files by path.
+  const vercel = join(out, "vercel.json");
+  const optOut = `${JSON.stringify({ git: { deploymentEnabled: false } }, null, 2)}\n`;
+  if (!existsSync(vercel) || readFileSync(vercel, "utf8") !== optOut) writeFileSync(vercel, optOut);
   git(out, "add", "-A");
   try {
     git(out, "diff", "--cached", "--quiet");
