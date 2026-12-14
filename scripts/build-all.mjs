@@ -91,8 +91,10 @@ for (const league of leagues) {
 // directory if the source is ever flipped to a branch deploy.
 writeFileSync(join(ROOT, "out", ".nojekyll"), "");
 
-const repo = process.env.GITHUB_REPOSITORY?.split("/")[1] ?? "DenOpsFF";
-const base = `/${repo}`;
+// Mirrors next.config.ts: GitHub Pages serves under /<repo>/, a Vercel preview
+// from the domain root.
+const repo = process.env.GITHUB_REPOSITORY?.split("/")[1] ?? "FantasyFootball";
+const base = process.env.VERCEL ? "" : `/${repo}`;
 // Read from the assembled output rather than public/, so the picker can only
 // reference an avatar that actually shipped. The extension varies by league —
 // Sleeper stores whatever was uploaded.
