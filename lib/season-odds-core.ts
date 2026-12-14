@@ -172,8 +172,19 @@ export function liveWeekFixed(input: {
       [m.a, ra],
       [m.b, rb],
     ] as const) {
-      const projectedTotal = input.liveTotals?.get(side.ownerSlug)?.projected;
-      if (projectedTotal != null) {
+      const live = input.liveTotals?.get(side.ownerSlug);
+      const projectedTotal = live?.projected;
+      if (live?.done) {
+        /**
+         * EVERY STARTER HAS FINISHED: the score is a fact, not a forecast.
+         * `distribution` floors its variance at 0.1 (inherited from Sleeper),
+         * which leaves a finished team about a third of a point of spread —
+         * enough to turn a 0.12-point win into a coin flip. apartment-401's
+         * 2026 week 14 did exactly that: Diana beat Jay 105.98 to 105.86 with
+         * both teams done, and her clinched playoff spot read 64%.
+         */
+        fixed.set(r, { mean: side.points, sd: 0 });
+      } else if (projectedTotal != null) {
         const d = distribution(side.points, projectedTotal);
         fixed.set(r, { mean: d.mean, sd: Math.sqrt(d.variance) });
       } else {

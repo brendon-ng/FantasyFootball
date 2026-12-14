@@ -522,7 +522,10 @@ function AnalyzerBody({
         pairs.push([ra, rb]);
         for (const [side, r] of [[m.a, ra], [m.b, rb]] as const) {
           const projected = liveTotals?.[side.ownerSlug]?.projected;
-          if (projected != null) {
+          if (liveTotals?.[side.ownerSlug]?.done) {
+            // Every starter has finished: the score is exact. See `liveWeekFixed`.
+            fixed.set(r, { mean: side.points, sd: 0 });
+          } else if (projected != null) {
             const d = distribution(side.points, projected);
             fixed.set(r, { mean: d.mean, sd: Math.sqrt(d.variance) });
           } else {
