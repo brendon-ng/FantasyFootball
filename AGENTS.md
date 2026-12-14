@@ -2053,6 +2053,13 @@ To work on the chart without the branch, put files under `public/odds-dev/`
 NO BACKFILL. Weeks before the recorder first ran have no points, and cannot:
 the projections as they stood on a past Sunday are not published anywhere.
 
+A TEAM WHOSE STARTERS HAVE ALL FINISHED HAS NO SPREAD. `liveWeekFixed` (and
+the analyzer's copy) enter it at its score with `sd: 0`, keyed on the live
+totals' `done`. `distribution` floors variance at 0.1, inherited from Sleeper,
+which is harmless on a matchup card but left a finished team a third of a point
+of noise here: apartment-401's 2026 week 14 had Diana beat Jay 105.98 to 105.86
+with both teams done, and her clinched playoff spot read 64%.
+
 A WEEK ALREADY UNDER WAY IS LOCKED TO THE TRADE. Once a matchup has points on the
 board, that week enters the simulation at each team's LIVE distribution — score
 so far plus `useLiveProjections` — identically in both scenarios, and the trade's
