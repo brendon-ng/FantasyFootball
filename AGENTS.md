@@ -1996,7 +1996,9 @@ GAME TIME ON THE X AXIS. Quiet stretches run at 1/16 speed, the way a stock
 chart skips nights, so a Sunday gets the width and a Tuesday a sliver. The
 shaded bands are the league's live windows, stored per league as
 `[kickoff, last seen live]`; two windows within 15 minutes are one, so a job
-boundary mid-game does not split a Sunday.
+boundary mid-game does not split a Sunday. EVERY CHART CARRIES ITS OWN X AXIS (week labels across a
+season, kickoff times inside a week), so none has to be read against the one at
+the bottom of the stack.
 
 THE RANGE IS PICKED TWO WAYS, one control each for the two things people do.
 The WEEK STRIP is a date-range picker: tap a week, tap another and the run

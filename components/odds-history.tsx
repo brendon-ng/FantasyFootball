@@ -679,35 +679,38 @@ function SeasonOdds({
         <div ref={wrapRef} className="space-y-1">
           {width > 0
             ? charts.map((c) => (
-                <OddsChart
-                  key={c.key}
-                  chart={c}
-                  width={width}
-                  points={points}
-                  teams={index.teams}
-                  axis={axis}
-                  domain={domain}
-                  windows={index.windows}
-                  pins={pins}
-                  colorOf={colorOf}
-                  dashed={dashed}
-                  hover={hover}
-                  scale={scale}
-                  zoom={zoom[c.key] ?? null}
-                  onZoom={(r) => zoomChart(c.key, r)}
-                  cursor={cursor}
-                  at={at}
-                  compare={compare}
-                  onCompare={setCompare}
-                  label={shortLabel}
-                  fullLabel={label}
-                  onCursor={setCursor}
-                  onHover={setHover}
-                  onPick={togglePin}
-                />
+                <div key={c.key}>
+                  <OddsChart
+                    chart={c}
+                    width={width}
+                    points={points}
+                    teams={index.teams}
+                    axis={axis}
+                    domain={domain}
+                    windows={index.windows}
+                    pins={pins}
+                    colorOf={colorOf}
+                    dashed={dashed}
+                    hover={hover}
+                    scale={scale}
+                    zoom={zoom[c.key] ?? null}
+                    onZoom={(r) => zoomChart(c.key, r)}
+                    cursor={cursor}
+                    at={at}
+                    compare={compare}
+                    onCompare={setCompare}
+                    label={shortLabel}
+                    fullLabel={label}
+                    onCursor={setCursor}
+                    onHover={setHover}
+                    onPick={togglePin}
+                  />
+                  {/* Every chart carries its own time axis, so none has to be
+                      read against the one at the bottom of the stack. */}
+                  <XAxis width={width} axis={axis} domain={domain} weeks={weeks} windows={index.windows} season={covered.length > 2} />
+                </div>
               ))
             : null}
-          {width > 0 ? <XAxis width={width} axis={axis} domain={domain} weeks={weeks} windows={index.windows} season={covered.length > 2} /> : null}
         </div>
       </div>
       <p className="border-t border-ink-700 px-4 py-2.5 text-[11px] text-chalk-600 sm:px-5">
