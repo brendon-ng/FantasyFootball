@@ -1481,17 +1481,30 @@ function XAxis({
   const gap = season ? 24 : 46;
   const labels: typeof raw = [];
   for (const l of raw) if (!labels.length || l.x - labels[labels.length - 1].x >= gap) labels.push(l);
+  // A label never runs off either end of the plot: a week whose sliver sits
+  // at the right edge would otherwise centre "W15" half outside the chart and
+  // clip to "W1". Near an edge the label is anchored TO that edge, so the
+  // browser's own text metrics keep it inside; the width estimate (a generous
+  // 7.5px a character) only decides whether it is near.
+  const place = (l: (typeof labels)[number]): { x: number; anchor: "start" | "middle" | "end" } => {
+    const w = l.text.length * 7.5;
+    const x = season ? l.x : l.tick + 2;
+    const start = season ? x - w / 2 : x;
+    if (start + w > width) return { x: width, anchor: "end" };
+    if (start < GUTTER) return { x: GUTTER, anchor: "start" };
+    return { x, anchor: season ? "middle" : "start" };
+  };
   return (
     <svg width={width} height={18} className="block" aria-hidden>
       {labels.map((l) => (
         <g key={`${l.text}-${l.tick}`}>
           <line x1={l.tick} x2={l.tick} y1={0} y2={4} stroke="#3a3a46" />
           <text
-            x={season ? l.x : l.tick + 2}
+            x={place(l).x}
             y={14}
             fontSize={10}
             fill="#7a7a89"
-            textAnchor={season ? "middle" : "start"}
+            textAnchor={place(l).anchor}
             className="tabular"
           >
             {l.text}
