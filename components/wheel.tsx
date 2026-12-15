@@ -271,12 +271,27 @@ export function Wheel({
                 : s.text;
             return (
               <g key={s.id}>
-                <path
-                  d={`M ${C} ${C} L ${x0} ${y0} A ${R} ${R} 0 ${step > 180 ? 1 : 0} 1 ${x1} ${y1} Z`}
-                  fill={hueFor(i, slices.length)}
-                  stroke="#08080a"
-                  strokeWidth={1.5}
-                />
+                {slices.length === 1 ? (
+                  // A LONE SLICE IS A CIRCLE. Its arc would start and end on
+                  // the same point, and SVG drops an arc whose endpoints
+                  // coincide, so the wedge collapsed to a line and the last
+                  // punishment left rendered as a black disc.
+                  <circle
+                    cx={C}
+                    cy={C}
+                    r={R}
+                    fill={hueFor(i, slices.length)}
+                    stroke="#08080a"
+                    strokeWidth={1.5}
+                  />
+                ) : (
+                  <path
+                    d={`M ${C} ${C} L ${x0} ${y0} A ${R} ${R} 0 ${step > 180 ? 1 : 0} 1 ${x1} ${y1} Z`}
+                    fill={hueFor(i, slices.length)}
+                    stroke="#08080a"
+                    strokeWidth={1.5}
+                  />
+                )}
                 <text
                   x={lx}
                   y={ly}
