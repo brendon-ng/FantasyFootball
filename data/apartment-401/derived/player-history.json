@@ -33319,6 +33319,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 9
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "eric-wong",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797351603565,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "CIN": [

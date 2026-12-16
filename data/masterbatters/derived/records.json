@@ -282,6 +282,15 @@
       "week": 1
     },
     {
+      "opponentPoints": 139.84,
+      "opponentSlug": "lindsey-freeze",
+      "ownerSlug": "brendon-ng",
+      "points": 151.04,
+      "season": 2026,
+      "total": 290.88,
+      "week": 14
+    },
+    {
       "opponentPoints": 124.2,
       "opponentSlug": "srishti-dhawan",
       "ownerSlug": "brendon-ng",
@@ -442,15 +451,6 @@
       "season": 2025,
       "total": 273.66,
       "week": 7
-    },
-    {
-      "opponentPoints": 130.76,
-      "opponentSlug": "allison-fosbery",
-      "ownerSlug": "robbie-goodman",
-      "points": 140.86,
-      "season": 2026,
-      "total": 271.62,
-      "week": 9
     }
   ],
   "lowestCombined": [
@@ -727,6 +727,15 @@
       "week": 1
     },
     {
+      "margin": 1.32,
+      "opponentPoints": 99.18,
+      "opponentSlug": "josh-greenebaum",
+      "ownerSlug": "joe-gibbons",
+      "points": 100.5,
+      "season": 2026,
+      "week": 14
+    },
+    {
       "margin": 2.08,
       "opponentPoints": 136.26,
       "opponentSlug": "srishti-dhawan",
@@ -896,15 +905,6 @@
       "points": 107.36,
       "season": 2025,
       "week": 12
-    },
-    {
-      "margin": 4.8,
-      "opponentPoints": 104.38,
-      "opponentSlug": "kaitlin-zarbis",
-      "ownerSlug": "brendon-ng",
-      "points": 109.18,
-      "season": 2025,
-      "week": 5
     }
   ],
   "playerHigh": [
@@ -1029,6 +1029,14 @@
       "week": 2
     },
     {
+      "ownerSlug": "aidan-kelleher",
+      "playerId": "9488",
+      "points": 42.1,
+      "season": 2026,
+      "started": true,
+      "week": 14
+    },
+    {
       "ownerSlug": "josh-greenebaum",
       "playerId": "7547",
       "points": 41.4,
@@ -1093,20 +1101,12 @@
       "week": 2
     },
     {
-      "ownerSlug": "kaitlin-zarbis",
-      "playerId": "6770",
-      "points": 39.48,
+      "ownerSlug": "allison-fosbery",
+      "playerId": "7594",
+      "points": 39.5,
       "season": 2026,
       "started": true,
-      "week": 8
-    },
-    {
-      "ownerSlug": "brendon-ng",
-      "playerId": "11564",
-      "points": 39.46,
-      "season": 2026,
-      "started": true,
-      "week": 5
+      "week": 14
     }
   ],
   "weeklyHigh": [

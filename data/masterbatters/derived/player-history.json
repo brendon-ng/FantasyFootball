@@ -2913,6 +2913,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797370624294,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "4195": [
@@ -12648,6 +12660,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 12
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797370617461,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "11579": [
@@ -18605,6 +18629,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 12
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "aidan-kelleher",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797353257246,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
     }
   ],
   "13414": [

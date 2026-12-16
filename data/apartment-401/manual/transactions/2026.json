@@ -2871,29 +2871,6 @@
     },
     {
       "faab": 0,
-      "id": "f42e8a82-640a-44b5-b395-bfa114f4178b",
-      "items": [
-        {
-          "fromSlug": null,
-          "playerId": "CHI",
-          "toSlug": "eric-wong"
-        },
-        {
-          "fromSlug": "eric-wong",
-          "playerId": "CIN",
-          "toSlug": null
-        }
-      ],
-      "kind": "waiver",
-      "ownerSlugs": [
-        "eric-wong"
-      ],
-      "timestamp": 1793783008718,
-      "vetoed": false,
-      "week": 9
-    },
-    {
-      "faab": 0,
       "id": "8440e9ad-7e17-4e46-865c-877a1d6fcf04",
       "items": [
         {
@@ -2910,6 +2887,29 @@
       "kind": "waiver",
       "ownerSlugs": [
         "charlie-stoksik"
+      ],
+      "timestamp": 1793783008718,
+      "vetoed": false,
+      "week": 9
+    },
+    {
+      "faab": 0,
+      "id": "f42e8a82-640a-44b5-b395-bfa114f4178b",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "CHI",
+          "toSlug": "eric-wong"
+        },
+        {
+          "fromSlug": "eric-wong",
+          "playerId": "CIN",
+          "toSlug": null
+        }
+      ],
+      "kind": "waiver",
+      "ownerSlugs": [
+        "eric-wong"
       ],
       "timestamp": 1793783008718,
       "vetoed": false,
@@ -4230,16 +4230,16 @@
     },
     {
       "faab": 0,
-      "id": "3a3a566c-ebf8-4a49-a552-f356f9dc81f7",
+      "id": "d6459afb-5f2e-44bb-b47c-8ac26ecf3f25",
       "items": [
         {
           "fromSlug": null,
-          "playerId": "11628",
+          "playerId": "8132",
           "toSlug": "isaac-edejer"
         },
         {
           "fromSlug": "isaac-edejer",
-          "playerId": "5859",
+          "playerId": "4147",
           "toSlug": null
         }
       ],
@@ -4253,16 +4253,16 @@
     },
     {
       "faab": 0,
-      "id": "d6459afb-5f2e-44bb-b47c-8ac26ecf3f25",
+      "id": "3a3a566c-ebf8-4a49-a552-f356f9dc81f7",
       "items": [
         {
           "fromSlug": null,
-          "playerId": "8132",
+          "playerId": "11628",
           "toSlug": "isaac-edejer"
         },
         {
           "fromSlug": "isaac-edejer",
-          "playerId": "4147",
+          "playerId": "5859",
           "toSlug": null
         }
       ],
@@ -5071,6 +5071,24 @@
       "timestamp": 1797184758168,
       "vetoed": false,
       "week": 14
+    },
+    {
+      "faab": 0,
+      "id": "776b13c1-2a48-49d2-9794-55e5b8bfeaee",
+      "items": [
+        {
+          "fromSlug": "eric-wong",
+          "playerId": "CHI",
+          "toSlug": null
+        }
+      ],
+      "kind": "drop",
+      "ownerSlugs": [
+        "eric-wong"
+      ],
+      "timestamp": 1797351603565,
+      "vetoed": false,
+      "week": 15
     }
   ]
 }

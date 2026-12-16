@@ -709,6 +709,15 @@
       "week": 17
     },
     {
+      "margin": 0.12,
+      "opponentPoints": 105.86,
+      "opponentSlug": "jay-uppuluri",
+      "ownerSlug": "diana-gonzalez",
+      "points": 105.98,
+      "season": 2026,
+      "week": 14
+    },
+    {
       "margin": 0.26,
       "opponentPoints": 106.82,
       "opponentSlug": "eric-wong",
@@ -896,15 +905,6 @@
       "points": 144.42,
       "season": 2024,
       "week": 12
-    },
-    {
-      "margin": 2.12,
-      "opponentPoints": 98.52,
-      "opponentSlug": "jivan-gubbi",
-      "ownerSlug": "eric-wong",
-      "points": 100.64,
-      "season": 2025,
-      "week": 13
     }
   ],
   "playerHigh": [
@@ -1029,6 +1029,14 @@
       "week": 16
     },
     {
+      "ownerSlug": "charlie-stoksik",
+      "playerId": "7594",
+      "points": 45.5,
+      "season": 2026,
+      "started": true,
+      "week": 14
+    },
+    {
       "ownerSlug": "haley-rao",
       "playerId": "5850",
       "points": 45.3,
@@ -1099,14 +1107,6 @@
       "season": 2022,
       "started": true,
       "week": 17
-    },
-    {
-      "ownerSlug": "isaac-edejer",
-      "playerId": "9221",
-      "points": 43.4,
-      "season": 2026,
-      "started": true,
-      "week": 3
     }
   ],
   "weeklyHigh": [
