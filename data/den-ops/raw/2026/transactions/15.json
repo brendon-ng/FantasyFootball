@@ -1,0 +1,27 @@
+[
+  {
+    "adds": {
+      "WAS": 4
+    },
+    "consenter_ids": [
+      4
+    ],
+    "created": 1797434826199,
+    "creator": "1049399449467871232",
+    "draft_picks": [],
+    "drops": {
+      "JAX": 4
+    },
+    "leg": 15,
+    "metadata": null,
+    "roster_ids": [
+      4
+    ],
+    "settings": null,
+    "status": "complete",
+    "status_updated": 1797434826199,
+    "transaction_id": "1438949591050379264",
+    "type": "free_agent",
+    "waiver_budget": []
+  }
+]

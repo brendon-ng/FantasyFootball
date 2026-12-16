@@ -29145,6 +29145,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 11
+    },
+    {
+      "action": "add",
+      "faabSpent": 0,
+      "fromSlug": null,
+      "ownerSlug": "tyler-jung",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408604092,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "6111": [
@@ -44039,6 +44051,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 10
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "brendon-ng",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408604092,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "9484": [
@@ -44907,6 +44931,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 15
+    },
+    {
+      "action": "add",
+      "faabSpent": 85,
+      "fromSlug": null,
+      "ownerSlug": "david-collier",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408604092,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "9508": [
@@ -48591,6 +48627,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 13
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "brendon-ng",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408604092,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "11604": [
@@ -50358,6 +50406,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "tyler-jung",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408604092,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "12457": [
@@ -50595,6 +50655,20 @@
       "timestamp": 1797184449096,
       "toSlug": null,
       "type": "free_agent",
+      "week": 14
+    }
+  ],
+  "12472": [
+    {
+      "action": "add",
+      "faabSpent": 10,
+      "fromSlug": null,
+      "ownerSlug": "brendon-ng",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408604092,
+      "toSlug": null,
+      "type": "waiver",
       "week": 14
     }
   ],
@@ -52727,6 +52801,20 @@
       "week": 11
     }
   ],
+  "13317": [
+    {
+      "action": "add",
+      "faabSpent": 5,
+      "fromSlug": null,
+      "ownerSlug": "brendon-ng",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408604092,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
+    }
+  ],
   "13322": [
     {
       "action": "add",
@@ -52755,6 +52843,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "david-collier",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408604092,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "13337": [
@@ -55055,6 +55155,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 13
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "tyler-jung",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408604092,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "CIN": [
@@ -56675,6 +56787,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "add",
+      "faabSpent": 2,
+      "fromSlug": null,
+      "ownerSlug": "tyler-jung",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408604092,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "DET": [
@@ -57595,6 +57719,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 12
+    },
+    {
+      "action": "add",
+      "faabSpent": 2,
+      "fromSlug": null,
+      "ownerSlug": "tyler-jung",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408604092,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "IND": [
@@ -58319,6 +58455,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797434826199,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "KC": [
@@ -61870,6 +62018,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 12
+    },
+    {
+      "action": "add",
+      "faabSpent": 0,
+      "fromSlug": null,
+      "ownerSlug": "brendon-ng",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408604092,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "PHI": [
@@ -62276,6 +62436,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 13
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "brendon-ng",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408604092,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "PIT": [
@@ -64066,6 +64238,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 8
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797434826199,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ]
 }

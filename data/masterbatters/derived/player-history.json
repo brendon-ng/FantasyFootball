@@ -235,6 +235,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 14
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797434582139,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "650": [
@@ -1772,6 +1784,18 @@
       "preseason": false,
       "season": 2026,
       "timestamp": 1797190072347,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "robbie-goodman",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797406104761,
       "toSlug": null,
       "type": "free_agent",
       "week": 14
@@ -4118,6 +4142,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797434614625,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "5045": [
@@ -6056,6 +6092,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 13
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "josh-greenebaum",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408393827,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "6813": [
@@ -6207,6 +6255,18 @@
       "preseason": false,
       "season": 2026,
       "timestamp": 1797176581236,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "joe-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797397806789,
       "toSlug": null,
       "type": "free_agent",
       "week": 14
@@ -6784,6 +6844,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408393827,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "7561": [
@@ -7244,6 +7316,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 6
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408393827,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "7607": [
@@ -10325,6 +10409,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 13
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "josh-greenebaum",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408393827,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "9502": [
@@ -10665,6 +10761,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797434402905,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "9753": [
@@ -11420,6 +11528,18 @@
       "timestamp": 1796973406177,
       "toSlug": null,
       "type": "waiver",
+      "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "brendon-ng",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797394011635,
+      "toSlug": null,
+      "type": "free_agent",
       "week": 14
     }
   ],
@@ -12770,6 +12890,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 13
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "josh-greenebaum",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408393827,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "11581": [
@@ -14367,6 +14499,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 13
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "kaitlin-zarbis",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408393827,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "11783": [
@@ -17448,6 +17592,20 @@
       "week": 9
     }
   ],
+  "12787": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "kaitlin-zarbis",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408393827,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
+    }
+  ],
   "13150": [
     {
       "action": "add",
@@ -17801,6 +17959,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "robbie-goodman",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408393827,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "13285": [
@@ -18401,6 +18571,20 @@
       "week": 2
     }
   ],
+  "13317": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "josh-greenebaum",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408393827,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
+    }
+  ],
   "13322": [
     {
       "action": "add",
@@ -18775,6 +18959,18 @@
       "timestamp": 1797184584742,
       "toSlug": null,
       "type": "free_agent",
+      "week": 14
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "brendon-ng",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408393827,
+      "toSlug": null,
+      "type": "waiver",
       "week": 14
     }
   ],
@@ -19280,6 +19476,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 14
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "josh-greenebaum",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797438020826,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "BUF": [
@@ -19499,6 +19707,18 @@
       "timestamp": 1796834304509,
       "toSlug": null,
       "type": "free_agent",
+      "week": 14
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "brendon-ng",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408393827,
+      "toSlug": null,
+      "type": "waiver",
       "week": 14
     }
   ],
@@ -19852,6 +20072,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 13
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "ross-bechtel",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408393827,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "CIN": [
@@ -20420,6 +20652,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797434301312,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "GB": [
@@ -20637,6 +20881,18 @@
       "timestamp": 1797190072347,
       "toSlug": null,
       "type": "free_agent",
+      "week": 14
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "ross-bechtel",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408393827,
+      "toSlug": null,
+      "type": "waiver",
       "week": 14
     }
   ],
@@ -21301,6 +21557,18 @@
       "timestamp": 1796839984471,
       "toSlug": null,
       "type": "free_agent",
+      "week": 14
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "aidan-kelleher",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408393827,
+      "toSlug": null,
+      "type": "waiver",
       "week": 14
     }
   ],
@@ -22356,6 +22624,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 9
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "robbie-goodman",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797408393827,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 14
     }
   ],
   "NYG": [
@@ -22594,6 +22874,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 11
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "josh-greenebaum",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797438020826,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "PIT": [
@@ -23334,6 +23626,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 13
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797434301312,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ]
 }
