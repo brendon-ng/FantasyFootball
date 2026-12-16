@@ -679,35 +679,39 @@ function SeasonOdds({
         <div ref={wrapRef} className="space-y-1">
           {width > 0
             ? charts.map((c) => (
-                <OddsChart
-                  key={c.key}
-                  chart={c}
-                  width={width}
-                  points={points}
-                  teams={index.teams}
-                  axis={axis}
-                  domain={domain}
-                  windows={index.windows}
-                  pins={pins}
-                  colorOf={colorOf}
-                  dashed={dashed}
-                  hover={hover}
-                  scale={scale}
-                  zoom={zoom[c.key] ?? null}
-                  onZoom={(r) => zoomChart(c.key, r)}
-                  cursor={cursor}
-                  at={at}
-                  compare={compare}
-                  onCompare={setCompare}
-                  label={shortLabel}
-                  fullLabel={label}
-                  onCursor={setCursor}
-                  onHover={setHover}
-                  onPick={togglePin}
-                />
+                <div key={c.key}>
+                  <OddsChart
+                    chart={c}
+                    width={width}
+                    points={points}
+                    teams={index.teams}
+                    axis={axis}
+                    domain={domain}
+                    windows={index.windows}
+                    weeks={weeks}
+                    pins={pins}
+                    colorOf={colorOf}
+                    dashed={dashed}
+                    hover={hover}
+                    scale={scale}
+                    zoom={zoom[c.key] ?? null}
+                    onZoom={(r) => zoomChart(c.key, r)}
+                    cursor={cursor}
+                    at={at}
+                    compare={compare}
+                    onCompare={setCompare}
+                    label={shortLabel}
+                    fullLabel={label}
+                    onCursor={setCursor}
+                    onHover={setHover}
+                    onPick={togglePin}
+                  />
+                  {/* Every chart carries its own time axis, so none has to be
+                      read against the one at the bottom of the stack. */}
+                  <XAxis width={width} axis={axis} domain={domain} weeks={weeks} windows={index.windows} season={covered.length > 2} />
+                </div>
               ))
             : null}
-          {width > 0 ? <XAxis width={width} axis={axis} domain={domain} weeks={weeks} windows={index.windows} season={covered.length > 2} /> : null}
         </div>
       </div>
       <p className="border-t border-ink-700 px-4 py-2.5 text-[11px] text-chalk-600 sm:px-5">
@@ -975,6 +979,7 @@ function OddsChart({
   axis,
   domain,
   windows,
+  weeks,
   pins,
   colorOf,
   dashed,
@@ -999,6 +1004,7 @@ function OddsChart({
   axis: TimeAxis;
   domain: { from: number; to: number };
   windows: ReadonlyArray<[number, number]>;
+  weeks: OddsSeasonIndex["weeks"];
   pins: number[];
   colorOf: Map<number, string>;
   /** Pinned teams drawn dashed, their hue being a repeat. */
@@ -1310,6 +1316,20 @@ function OddsChart({
               fill="#16161b"
             />
           ))}
+          {/* Week boundaries, the same ticks the axis under the chart labels. */}
+          {weeks
+            .filter((w) => w.from > domain.from && w.from < domain.to)
+            .map((w) => (
+              <line
+                key={`wk-${w.week}`}
+                x1={px(w.from)}
+                x2={px(w.from)}
+                y1={PAD_TOP}
+                y2={H}
+                stroke="#3a3a46"
+                strokeWidth={1}
+              />
+            ))}
           {/* Gridlines at the bottom, the middle and the top. */}
           {[y0, (y0 + y1) / 2, y1].map((v) => (
             <g key={v}>
@@ -1462,39 +1482,64 @@ function XAxis({
 }) {
   const plotW = Math.max(1, width - GUTTER);
   const px = (t: number) => GUTTER + axis.x(t) * plotW;
-  // Week labels across a season, kickoff labels inside a week — thinned so
-  // they never collide.
-  const raw = season
-    ? weeks
-        .map((w, i) => ({ w, from: w.from, to: weeks[i + 1]?.from ?? domain.to }))
-        .filter(({ from, to }) => to > domain.from && from < domain.to)
-        .map(({ w, from, to }) => {
-          const a = px(Math.max(from, domain.from));
-          return { x: (a + px(Math.min(to, domain.to))) / 2, text: `W${w.week}`, tick: a };
-        })
-    : windows
-        .filter(([a, b]) => b > domain.from && a < domain.to)
-        .map(([a]) => ({ x: px(Math.max(a, domain.from)), text: kickoffLabel(a), tick: px(Math.max(a, domain.from)) }));
-  const gap = season ? 24 : 46;
-  const labels: typeof raw = [];
-  for (const l of raw) if (!labels.length || l.x - labels[labels.length - 1].x >= gap) labels.push(l);
-  return (
-    <svg width={width} height={18} className="block" aria-hidden>
-      {labels.map((l) => (
-        <g key={`${l.text}-${l.tick}`}>
-          <line x1={l.tick} x2={l.tick} y1={0} y2={4} stroke="#3a3a46" />
-          <text
-            x={season ? l.x : l.tick + 2}
-            y={14}
-            fontSize={10}
-            fill="#7a7a89"
-            textAnchor={season ? "middle" : "start"}
-            className="tabular"
-          >
+  // Two rows, both read the same way: every label STARTS where the thing it
+  // names starts. The top row names the game days (Thu, Sun, Mon — with the
+  // kickoff hour once the range is a week or two), the bottom row the weeks,
+  // each after a tall tick on the boundary the charts above also draw. A label
+  // that would run off the right edge is pinned to it instead, which only
+  // happens to the week or day just begun, so it still sits beside its tick.
+  type Label = { tick: number; text: string };
+  const thin = (raw: Label[], gap: number) => {
+    const out: Label[] = [];
+    let last: Label | null = null;
+    for (const l of raw) {
+      // Two windows in a row on one day (a Monday double-header) are one day
+      // to a reader, so the second is never a label of its own.
+      const repeat = last?.text === l.text;
+      last = l;
+      if (repeat) continue;
+      if (!out.length || l.tick - out[out.length - 1].tick >= gap) out.push(l);
+    }
+    return out;
+  };
+  const days = thin(
+    windows
+      .filter(([a, b]) => b > domain.from && a < domain.to)
+      .map(([a]) => ({
+        tick: px(Math.max(a, domain.from)),
+        text: season ? new Date(a * 1000).toLocaleDateString(undefined, { weekday: "short" }) : kickoffLabel(a),
+      })),
+    season ? 26 : 46,
+  );
+  const weekLabels = thin(
+    weeks
+      .map((w, i) => ({ w, from: w.from, to: weeks[i + 1]?.from ?? domain.to }))
+      .filter(({ from, to }) => to > domain.from && from < domain.to)
+      .map(({ w, from }) => ({ tick: px(Math.max(from, domain.from)), text: `W${w.week}` })),
+    24,
+  );
+  // 7.5px a character is generous for 10px text; it only decides whether a
+  // label is near the right edge, and the browser's metrics do the placing.
+  const place = (l: Label) =>
+    l.tick + 3 + l.text.length * 7.5 > width
+      ? { x: width, anchor: "end" as const }
+      : { x: l.tick + 3, anchor: "start" as const };
+  const row = (labels: Label[], y: number, fill: string, tickTop: number, tickBottom: number) =>
+    labels.map((l) => {
+      const at = place(l);
+      return (
+        <g key={`${y}-${l.text}-${l.tick}`}>
+          <line x1={l.tick} x2={l.tick} y1={tickTop} y2={tickBottom} stroke="#3a3a46" />
+          <text x={at.x} y={y} fontSize={10} fill={fill} textAnchor={at.anchor} className="tabular">
             {l.text}
           </text>
         </g>
-      ))}
+      );
+    });
+  return (
+    <svg width={width} height={30} className="block" aria-hidden>
+      {row(days, 11, "#55555f", 0, 3)}
+      {row(weekLabels, 25, "#9a9aa8", 0, 27)}
     </svg>
   );
 }

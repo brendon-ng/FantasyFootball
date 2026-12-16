@@ -1996,7 +1996,14 @@ GAME TIME ON THE X AXIS. Quiet stretches run at 1/16 speed, the way a stock
 chart skips nights, so a Sunday gets the width and a Tuesday a sliver. The
 shaded bands are the league's live windows, stored per league as
 `[kickoff, last seen live]`; two windows within 15 minutes are one, so a job
-boundary mid-game does not split a Sunday.
+boundary mid-game does not split a Sunday. EVERY CHART CARRIES ITS OWN X AXIS, so none has to be read against the one at
+the bottom of the stack. Two rows, and every label STARTS where the thing it
+names starts: game days on top (Thu, Sun, Mon in the reader's own time zone, the
+kickoff hour too once the range is a week or two; two windows in a row on one
+day are one label), weeks below, each after a tall tick on the boundary that
+every chart also draws as a line. Centring a week label in its span read as
+inconsistent the moment the current week was a sliver at the right edge, so
+nothing is centred; a label that would run off the edge is pinned to it.
 
 THE RANGE IS PICKED TWO WAYS, one control each for the two things people do.
 The WEEK STRIP is a date-range picker: tap a week, tap another and the run
