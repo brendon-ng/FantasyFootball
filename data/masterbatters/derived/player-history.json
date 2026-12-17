@@ -4250,6 +4250,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 9
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "lindsey-freeze",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797446919125,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "5189": [
@@ -5665,6 +5677,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 10
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "lindsey-freeze",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797446919125,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "6770": [
@@ -7731,6 +7755,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 12
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "lindsey-freeze",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797447527000,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "8112": [
@@ -9166,6 +9202,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 11
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "lindsey-freeze",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797447527000,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "8228": [
@@ -9789,6 +9837,20 @@
       "toSlug": null,
       "type": "waiver",
       "week": 14
+    }
+  ],
+  "9229": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "lindsey-freeze",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797446582694,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "9480": [
@@ -10891,6 +10953,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 10
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "josh-greenebaum",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797490599654,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "9756": [
@@ -17841,6 +17915,18 @@
       "tradeId": "1432213309725097984",
       "type": "trade",
       "week": 12
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "josh-greenebaum",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797490599654,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "13276": [
@@ -19854,6 +19940,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "allison-fosbery",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797458077126,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "CHI": [
@@ -21998,6 +22096,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "allison-fosbery",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797458077126,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "LV": [
@@ -22796,6 +22906,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 11
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "lindsey-freeze",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797446582694,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "PHI": [
