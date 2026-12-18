@@ -1475,29 +1475,6 @@
     },
     {
       "faab": 0,
-      "id": "6503d86c-1f87-47be-a017-2fa2d25d9018",
-      "items": [
-        {
-          "fromSlug": null,
-          "playerId": "SF",
-          "toSlug": "isaac-edejer"
-        },
-        {
-          "fromSlug": "isaac-edejer",
-          "playerId": "5844",
-          "toSlug": null
-        }
-      ],
-      "kind": "waiver",
-      "ownerSlugs": [
-        "isaac-edejer"
-      ],
-      "timestamp": 1791963266740,
-      "vetoed": false,
-      "week": 6
-    },
-    {
-      "faab": 0,
       "id": "f7a212eb-0e67-4af8-bd09-006cdd20635b",
       "items": [
         {
@@ -1514,6 +1491,29 @@
       "kind": "waiver",
       "ownerSlugs": [
         "jivan-gubbi"
+      ],
+      "timestamp": 1791963266740,
+      "vetoed": false,
+      "week": 6
+    },
+    {
+      "faab": 0,
+      "id": "6503d86c-1f87-47be-a017-2fa2d25d9018",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "SF",
+          "toSlug": "isaac-edejer"
+        },
+        {
+          "fromSlug": "isaac-edejer",
+          "playerId": "5844",
+          "toSlug": null
+        }
+      ],
+      "kind": "waiver",
+      "ownerSlugs": [
+        "isaac-edejer"
       ],
       "timestamp": 1791963266740,
       "vetoed": false,
@@ -5179,6 +5179,75 @@
         "jay-uppuluri"
       ],
       "timestamp": 1797437782617,
+      "vetoed": false,
+      "week": 15
+    },
+    {
+      "faab": 0,
+      "id": "fcb33ee3-287e-4bd2-b7a8-020af3903fb4",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "7694",
+          "toSlug": "haley-rao"
+        },
+        {
+          "fromSlug": "haley-rao",
+          "playerId": "9484",
+          "toSlug": null
+        }
+      ],
+      "kind": "add",
+      "ownerSlugs": [
+        "haley-rao"
+      ],
+      "timestamp": 1797554491543,
+      "vetoed": false,
+      "week": 15
+    },
+    {
+      "faab": 0,
+      "id": "befcd636-7003-4b57-b848-42ea4348fb85",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "7600",
+          "toSlug": "haley-rao"
+        },
+        {
+          "fromSlug": "haley-rao",
+          "playerId": "11610",
+          "toSlug": null
+        }
+      ],
+      "kind": "add",
+      "ownerSlugs": [
+        "haley-rao"
+      ],
+      "timestamp": 1797554524971,
+      "vetoed": false,
+      "week": 15
+    },
+    {
+      "faab": 0,
+      "id": "5abbb887-9e2c-4342-b129-af68edb65a7f",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "12787",
+          "toSlug": "sam-ellison"
+        },
+        {
+          "fromSlug": "sam-ellison",
+          "playerId": "8121",
+          "toSlug": null
+        }
+      ],
+      "kind": "add",
+      "ownerSlugs": [
+        "sam-ellison"
+      ],
+      "timestamp": 1797566611531,
       "vetoed": false,
       "week": 15
     }

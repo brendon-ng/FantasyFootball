@@ -20559,6 +20559,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 13
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "haley-rao",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797554524971,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "7601": [
@@ -21187,6 +21199,20 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 13
+    }
+  ],
+  "7694": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "haley-rao",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797554491543,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "7741": [
@@ -21861,6 +21887,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "sam-ellison",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797566611531,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "8122": [
@@ -25259,6 +25297,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "haley-rao",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797554491543,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "9486": [
@@ -28930,6 +28980,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 4
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "haley-rao",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797554524971,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "11618": [
@@ -31471,6 +31533,20 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    }
+  ],
+  "12787": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "sam-ellison",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797566611531,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "12961": [
