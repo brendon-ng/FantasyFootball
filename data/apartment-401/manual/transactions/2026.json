@@ -5250,6 +5250,52 @@
       "timestamp": 1797566611531,
       "vetoed": false,
       "week": 15
+    },
+    {
+      "faab": 0,
+      "id": "104f2fe3-1378-4e2f-8ec9-7c81e759423d",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "12718",
+          "toSlug": "isaac-edejer"
+        },
+        {
+          "fromSlug": "isaac-edejer",
+          "playerId": "6783",
+          "toSlug": null
+        }
+      ],
+      "kind": "add",
+      "ownerSlugs": [
+        "isaac-edejer"
+      ],
+      "timestamp": 1797622633276,
+      "vetoed": false,
+      "week": 15
+    },
+    {
+      "faab": 0,
+      "id": "ea8a8f22-dd78-4535-bb10-7067bb5b1554",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "12472",
+          "toSlug": "jivan-gubbi"
+        },
+        {
+          "fromSlug": "jivan-gubbi",
+          "playerId": "11643",
+          "toSlug": null
+        }
+      ],
+      "kind": "add",
+      "ownerSlugs": [
+        "jivan-gubbi"
+      ],
+      "timestamp": 1797660378595,
+      "vetoed": false,
+      "week": 15
     }
   ]
 }

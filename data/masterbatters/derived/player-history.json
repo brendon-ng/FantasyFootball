@@ -3427,6 +3427,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "joe-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797656512160,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "4943": [
@@ -7500,6 +7512,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 5
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "kaitlin-zarbis",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797661921725,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "7839": [
@@ -10068,6 +10092,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jake-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797657587181,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "9486": [
@@ -11429,6 +11465,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "allison-fosbery",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797611577999,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "10218": [
@@ -12211,6 +12259,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 13
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "kate-olson",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797613850201,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "11439": [
@@ -15023,6 +15083,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 13
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "joe-gibbons",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797656512160,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "12015": [
@@ -17678,6 +17750,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "kaitlin-zarbis",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797661921725,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "13150": [
@@ -17816,6 +17900,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "ross-bechtel",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797613213921,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "13274": [
@@ -18057,6 +18153,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 14
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "ross-bechtel",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797613213921,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "13285": [
@@ -19222,6 +19330,32 @@
       "toSlug": null,
       "type": "waiver",
       "week": 12
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "allison-fosbery",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797611577999,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
+    }
+  ],
+  "13670": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "kate-olson",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797613850201,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "13833": [
@@ -22108,6 +22242,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 15
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "allison-fosbery",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797616013205,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 15
     }
   ],
   "LV": [
@@ -22917,6 +23063,18 @@
       "timestamp": 1797446582694,
       "toSlug": null,
       "type": "free_agent",
+      "week": 15
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "allison-fosbery",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797616013205,
+      "toSlug": null,
+      "type": "waiver",
       "week": 15
     }
   ],

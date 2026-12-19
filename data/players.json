@@ -2005,8 +2005,8 @@
     "birth_date": "1995-07-28",
     "full_name": "Michael Badgley",
     "position": "K",
-    "team": null,
-    "years_exp": 7
+    "team": "PIT",
+    "years_exp": 8
   },
   "5248": {
     "birth_date": "1995-04-13",
@@ -3895,7 +3895,7 @@
     "birth_date": "2000-09-13",
     "full_name": "Jaleel McLaughlin",
     "position": "RB",
-    "team": "LAC",
+    "team": null,
     "years_exp": 3
   },
   "11533": {
@@ -4841,6 +4841,13 @@
     "full_name": "Trey Smack",
     "position": "K",
     "team": "GB",
+    "years_exp": 0
+  },
+  "13670": {
+    "birth_date": "2003-04-23",
+    "full_name": "Harrison Wallace III",
+    "position": "WR",
+    "team": "ARI",
     "years_exp": 0
   },
   "13833": {

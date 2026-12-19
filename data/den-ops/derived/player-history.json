@@ -20064,6 +20064,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 3
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "spencer-kim",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797614597948,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "4943": [
@@ -38492,6 +38504,20 @@
       "week": 4
     }
   ],
+  "7694": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "spencer-kim",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797614629065,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
+    }
+  ],
   "7741": [
     {
       "action": "add",
@@ -52331,6 +52357,20 @@
       "week": 14
     }
   ],
+  "12787": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "spencer-kim",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797614643474,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
+    }
+  ],
   "13150": [
     {
       "action": "add",
@@ -52851,6 +52891,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 13
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "spencer-kim",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797614643474,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "13330": [
@@ -54677,6 +54729,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 10
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "spencer-kim",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797614629065,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "CAR": [

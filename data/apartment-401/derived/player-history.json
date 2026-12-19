@@ -15662,6 +15662,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 13
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "isaac-edejer",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797622633276,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "6786": [
@@ -29760,6 +29772,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jivan-gubbi",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797660378595,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "11646": [
@@ -30290,6 +30314,20 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    }
+  ],
+  "12472": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jivan-gubbi",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797660378595,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "12474": [
@@ -31533,6 +31571,20 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    }
+  ],
+  "12718": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "isaac-edejer",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797622633276,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "12787": [
