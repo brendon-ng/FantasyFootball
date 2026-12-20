@@ -2887,6 +2887,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 9
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "mark-mcgreal",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797713953220,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "1992": [
@@ -25071,6 +25083,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 12
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "eric-wong",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797716443635,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "9480": [
@@ -30014,6 +30038,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "isaac-edejer",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797769675362,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "11783": [
@@ -31929,6 +31965,20 @@
       "week": 0
     }
   ],
+  "13317": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "isaac-edejer",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797769675362,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
+    }
+  ],
   "13330": [
     {
       "action": "add",
@@ -32203,6 +32253,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 9
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "mark-mcgreal",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797713953220,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "13968": [
@@ -33315,6 +33377,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "diana-gonzalez",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797716387194,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "CHI": [
@@ -40101,6 +40175,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 13
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "diana-gonzalez",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797716387194,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "espn-4427728": [

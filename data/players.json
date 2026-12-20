@@ -3104,7 +3104,7 @@
     "birth_date": "1999-09-07",
     "full_name": "Riley Patterson",
     "position": "K",
-    "team": "BAL",
+    "team": null,
     "years_exp": 5
   },
   "8110": {
@@ -3895,7 +3895,7 @@
     "birth_date": "2000-09-13",
     "full_name": "Jaleel McLaughlin",
     "position": "RB",
-    "team": null,
+    "team": "LAC",
     "years_exp": 3
   },
   "11533": {
