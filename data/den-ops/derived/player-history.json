@@ -46226,6 +46226,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 11
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jaymie-lew",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797788524170,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "10222": [
@@ -50706,6 +50718,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jaymie-lew",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797788524170,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "12472": [
@@ -52543,6 +52567,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 12
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "brendon-ng",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1797788260772,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "13286": [

@@ -2068,24 +2068,6 @@
     },
     {
       "faab": 0,
-      "id": "6674db76-745e-41b3-965c-d6909188d1d6",
-      "items": [
-        {
-          "fromSlug": null,
-          "playerId": "96",
-          "toSlug": "sam-ellison"
-        }
-      ],
-      "kind": "waiver",
-      "ownerSlugs": [
-        "sam-ellison"
-      ],
-      "timestamp": 1792568144907,
-      "vetoed": false,
-      "week": 7
-    },
-    {
-      "faab": 0,
       "id": "ff8227da-4478-419d-b45b-1d52d8393c04",
       "items": [
         {
@@ -2102,6 +2084,24 @@
       "kind": "waiver",
       "ownerSlugs": [
         "isaac-edejer"
+      ],
+      "timestamp": 1792568144907,
+      "vetoed": false,
+      "week": 7
+    },
+    {
+      "faab": 0,
+      "id": "6674db76-745e-41b3-965c-d6909188d1d6",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "96",
+          "toSlug": "sam-ellison"
+        }
+      ],
+      "kind": "waiver",
+      "ownerSlugs": [
+        "sam-ellison"
       ],
       "timestamp": 1792568144907,
       "vetoed": false,
