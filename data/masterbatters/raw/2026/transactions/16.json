@@ -1,0 +1,27 @@
+[
+  {
+    "adds": {
+      "CIN": 5
+    },
+    "consenter_ids": [
+      5
+    ],
+    "created": 1798013541275,
+    "creator": "1118648108470116352",
+    "draft_picks": [],
+    "drops": {
+      "JAX": 5
+    },
+    "leg": 16,
+    "metadata": null,
+    "roster_ids": [
+      5
+    ],
+    "settings": null,
+    "status": "complete",
+    "status_updated": 1798013541275,
+    "transaction_id": "1441376898012692481",
+    "type": "free_agent",
+    "waiver_budget": []
+  }
+]

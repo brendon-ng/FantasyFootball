@@ -1196,29 +1196,6 @@
     },
     {
       "faab": 0,
-      "id": "91c82a24-de7f-443b-b334-2fbc5c8c4d11",
-      "items": [
-        {
-          "fromSlug": null,
-          "playerId": "3163",
-          "toSlug": "brendon-ng"
-        },
-        {
-          "fromSlug": "brendon-ng",
-          "playerId": "11643",
-          "toSlug": null
-        }
-      ],
-      "kind": "waiver",
-      "ownerSlugs": [
-        "brendon-ng"
-      ],
-      "timestamp": 1791359099987,
-      "vetoed": false,
-      "week": 5
-    },
-    {
-      "faab": 0,
       "id": "25d9ba72-d701-47ad-805e-dd4c59deedce",
       "items": [
         {
@@ -1235,6 +1212,29 @@
       "kind": "waiver",
       "ownerSlugs": [
         "isaac-edejer"
+      ],
+      "timestamp": 1791359099987,
+      "vetoed": false,
+      "week": 5
+    },
+    {
+      "faab": 0,
+      "id": "91c82a24-de7f-443b-b334-2fbc5c8c4d11",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "3163",
+          "toSlug": "brendon-ng"
+        },
+        {
+          "fromSlug": "brendon-ng",
+          "playerId": "11643",
+          "toSlug": null
+        }
+      ],
+      "kind": "waiver",
+      "ownerSlugs": [
+        "brendon-ng"
       ],
       "timestamp": 1791359099987,
       "vetoed": false,
@@ -1884,29 +1884,6 @@
     },
     {
       "faab": 0,
-      "id": "37f192bc-21ed-4484-adb1-92e59e7fc044",
-      "items": [
-        {
-          "fromSlug": null,
-          "playerId": "7553",
-          "toSlug": "isaac-edejer"
-        },
-        {
-          "fromSlug": "isaac-edejer",
-          "playerId": "11435",
-          "toSlug": null
-        }
-      ],
-      "kind": "waiver",
-      "ownerSlugs": [
-        "isaac-edejer"
-      ],
-      "timestamp": 1792568144907,
-      "vetoed": false,
-      "week": 7
-    },
-    {
-      "faab": 0,
       "id": "d138b5ea-9ffb-49e8-9db2-c6206409fbc3",
       "items": [
         {
@@ -1923,6 +1900,29 @@
       "kind": "waiver",
       "ownerSlugs": [
         "sam-ellison"
+      ],
+      "timestamp": 1792568144907,
+      "vetoed": false,
+      "week": 7
+    },
+    {
+      "faab": 0,
+      "id": "37f192bc-21ed-4484-adb1-92e59e7fc044",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "7553",
+          "toSlug": "isaac-edejer"
+        },
+        {
+          "fromSlug": "isaac-edejer",
+          "playerId": "11435",
+          "toSlug": null
+        }
+      ],
+      "kind": "waiver",
+      "ownerSlugs": [
+        "isaac-edejer"
       ],
       "timestamp": 1792568144907,
       "vetoed": false,
@@ -2357,29 +2357,6 @@
     },
     {
       "faab": 0,
-      "id": "bad532da-65bf-4a84-a664-0262ac7f426a",
-      "items": [
-        {
-          "fromSlug": null,
-          "playerId": "8210",
-          "toSlug": "brendon-ng"
-        },
-        {
-          "fromSlug": "brendon-ng",
-          "playerId": "11435",
-          "toSlug": null
-        }
-      ],
-      "kind": "waiver",
-      "ownerSlugs": [
-        "brendon-ng"
-      ],
-      "timestamp": 1793171422802,
-      "vetoed": false,
-      "week": 8
-    },
-    {
-      "faab": 0,
       "id": "617110bb-e16c-403f-a298-765d491bfe1a",
       "items": [
         {
@@ -2396,6 +2373,29 @@
       "kind": "waiver",
       "ownerSlugs": [
         "isaac-edejer"
+      ],
+      "timestamp": 1793171422802,
+      "vetoed": false,
+      "week": 8
+    },
+    {
+      "faab": 0,
+      "id": "bad532da-65bf-4a84-a664-0262ac7f426a",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "8210",
+          "toSlug": "brendon-ng"
+        },
+        {
+          "fromSlug": "brendon-ng",
+          "playerId": "11435",
+          "toSlug": null
+        }
+      ],
+      "kind": "waiver",
+      "ownerSlugs": [
+        "brendon-ng"
       ],
       "timestamp": 1793171422802,
       "vetoed": false,
@@ -3288,24 +3288,6 @@
     },
     {
       "faab": 0,
-      "id": "7c028915-9a11-43fb-b511-879195d4def2",
-      "items": [
-        {
-          "fromSlug": null,
-          "playerId": "GB",
-          "toSlug": "haley-rao"
-        }
-      ],
-      "kind": "waiver",
-      "ownerSlugs": [
-        "haley-rao"
-      ],
-      "timestamp": 1794384310028,
-      "vetoed": false,
-      "week": 10
-    },
-    {
-      "faab": 0,
       "id": "ce4274e3-bfff-44bd-aaf5-ef733ce31c3f",
       "items": [
         {
@@ -3322,6 +3304,24 @@
       "kind": "waiver",
       "ownerSlugs": [
         "jay-uppuluri"
+      ],
+      "timestamp": 1794384310028,
+      "vetoed": false,
+      "week": 10
+    },
+    {
+      "faab": 0,
+      "id": "7c028915-9a11-43fb-b511-879195d4def2",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "GB",
+          "toSlug": "haley-rao"
+        }
+      ],
+      "kind": "waiver",
+      "ownerSlugs": [
+        "haley-rao"
       ],
       "timestamp": 1794384310028,
       "vetoed": false,
@@ -3552,29 +3552,6 @@
     },
     {
       "faab": 0,
-      "id": "ce63a9d6-a710-46b4-8aae-79d58be068c8",
-      "items": [
-        {
-          "fromSlug": null,
-          "playerId": "KC",
-          "toSlug": "brendon-ng"
-        },
-        {
-          "fromSlug": "brendon-ng",
-          "playerId": "LAR",
-          "toSlug": null
-        }
-      ],
-      "kind": "waiver",
-      "ownerSlugs": [
-        "brendon-ng"
-      ],
-      "timestamp": 1794989112048,
-      "vetoed": false,
-      "week": 11
-    },
-    {
-      "faab": 0,
       "id": "e7ba899a-7383-4c1e-b26e-388fbf198fa0",
       "items": [
         {
@@ -3614,6 +3591,29 @@
       "kind": "waiver",
       "ownerSlugs": [
         "isaac-edejer"
+      ],
+      "timestamp": 1794989112048,
+      "vetoed": false,
+      "week": 11
+    },
+    {
+      "faab": 0,
+      "id": "ce63a9d6-a710-46b4-8aae-79d58be068c8",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "KC",
+          "toSlug": "brendon-ng"
+        },
+        {
+          "fromSlug": "brendon-ng",
+          "playerId": "LAR",
+          "toSlug": null
+        }
+      ],
+      "kind": "waiver",
+      "ownerSlugs": [
+        "brendon-ng"
       ],
       "timestamp": 1794989112048,
       "vetoed": false,

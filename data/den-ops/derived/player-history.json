@@ -15216,6 +15216,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 7
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jaymie-lew",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798014788907,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "4036": [
@@ -28735,6 +28747,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jaymie-lew",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798014788907,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "6007": [
@@ -47878,6 +47902,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "tyler-jung",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798008505235,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 15
     }
   ],
   "11575": [
@@ -49034,6 +49070,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 9
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jaymie-lew",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798014907153,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "11626": [
@@ -51389,6 +51437,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 11
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "jaymie-lew",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798014907153,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "12501": [
@@ -53271,6 +53331,20 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 5
+    }
+  ],
+  "13670": [
+    {
+      "action": "add",
+      "faabSpent": 19,
+      "fromSlug": null,
+      "ownerSlug": "tyler-jung",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798013451114,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 15
     }
   ],
   "13833": [
@@ -56923,6 +56997,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "tyler-jung",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798013451114,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 15
     }
   ],
   "DET": [
@@ -59134,6 +59220,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "tyler-jung",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798013451114,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 15
     }
   ],
   "LAC": [
@@ -59885,6 +59983,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "add",
+      "faabSpent": 0,
+      "fromSlug": null,
+      "ownerSlug": "tyler-jung",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798013451114,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 15
     }
   ],
   "LV": [
