@@ -3265,16 +3265,16 @@
     },
     {
       "faab": 0,
-      "id": "45a4b161-5885-4a76-b06a-118d7aace36b",
+      "id": "ce4274e3-bfff-44bd-aaf5-ef733ce31c3f",
       "items": [
         {
           "fromSlug": null,
-          "playerId": "12491",
+          "playerId": "BAL",
           "toSlug": "jay-uppuluri"
         },
         {
           "fromSlug": "jay-uppuluri",
-          "playerId": "11628",
+          "playerId": "DET",
           "toSlug": null
         }
       ],
@@ -3288,16 +3288,16 @@
     },
     {
       "faab": 0,
-      "id": "ce4274e3-bfff-44bd-aaf5-ef733ce31c3f",
+      "id": "45a4b161-5885-4a76-b06a-118d7aace36b",
       "items": [
         {
           "fromSlug": null,
-          "playerId": "BAL",
+          "playerId": "12491",
           "toSlug": "jay-uppuluri"
         },
         {
           "fromSlug": "jay-uppuluri",
-          "playerId": "DET",
+          "playerId": "11628",
           "toSlug": null
         }
       ],
@@ -4647,16 +4647,16 @@
     },
     {
       "faab": 0,
-      "id": "8857e2b9-7827-47f6-ab67-1359c02aac27",
+      "id": "c1e7ece1-9db2-4c70-bf67-07681d8ade39",
       "items": [
         {
           "fromSlug": null,
-          "playerId": "5995",
+          "playerId": "12522",
           "toSlug": "isaac-edejer"
         },
         {
           "fromSlug": "isaac-edejer",
-          "playerId": "13337",
+          "playerId": "4039",
           "toSlug": null
         }
       ],
@@ -4670,16 +4670,16 @@
     },
     {
       "faab": 0,
-      "id": "c1e7ece1-9db2-4c70-bf67-07681d8ade39",
+      "id": "8857e2b9-7827-47f6-ab67-1359c02aac27",
       "items": [
         {
           "fromSlug": null,
-          "playerId": "12522",
+          "playerId": "5995",
           "toSlug": "isaac-edejer"
         },
         {
           "fromSlug": "isaac-edejer",
-          "playerId": "4039",
+          "playerId": "13337",
           "toSlug": null
         }
       ],
@@ -5383,6 +5383,65 @@
       "timestamp": 1797769675362,
       "vetoed": false,
       "week": 15
+    },
+    {
+      "faab": 0,
+      "id": "07421681-5616-4a95-9631-04d8c3fd3dd8",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "DET",
+          "toSlug": "haley-rao"
+        },
+        {
+          "fromSlug": "haley-rao",
+          "playerId": "13968",
+          "toSlug": null
+        }
+      ],
+      "kind": "add",
+      "ownerSlugs": [
+        "haley-rao"
+      ],
+      "timestamp": 1798071194792,
+      "vetoed": false,
+      "week": 16
+    },
+    {
+      "faab": 0,
+      "id": "6e956c9d-a699-49ef-8a4b-1a609f28148b",
+      "items": [
+        {
+          "fromSlug": "jivan-gubbi",
+          "playerId": "4866",
+          "toSlug": null
+        }
+      ],
+      "kind": "drop",
+      "ownerSlugs": [
+        "jivan-gubbi"
+      ],
+      "timestamp": 1798074981880,
+      "vetoed": false,
+      "week": 16
+    },
+    {
+      "faab": 0,
+      "id": "912b037c-0674-4d88-b421-05139b6d3578",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "9225",
+          "toSlug": "jivan-gubbi"
+        }
+      ],
+      "kind": "add",
+      "ownerSlugs": [
+        "jivan-gubbi"
+      ],
+      "timestamp": 1798074998548,
+      "vetoed": false,
+      "week": 16
     }
   ]
 }

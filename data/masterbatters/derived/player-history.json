@@ -4998,6 +4998,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "srishti-dhawan",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798046366214,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "5906": [
@@ -5940,6 +5952,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 6
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "lindsey-freeze",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798054161205,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "6801": [
@@ -6392,6 +6416,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 8
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "lindsey-freeze",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798054629150,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "7021": [
@@ -7815,6 +7851,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 15
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "lindsey-freeze",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798054629150,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "8112": [
@@ -9923,6 +9971,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 15
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "lindsey-freeze",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798054161205,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "9480": [
@@ -12319,6 +12379,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 15
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "lindsey-freeze",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798054485621,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "11439": [
@@ -12607,6 +12679,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 8
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "srishti-dhawan",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798046390659,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "11563": [
@@ -14483,6 +14567,20 @@
       "week": 7
     }
   ],
+  "11653": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "srishti-dhawan",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798044045099,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
+    }
+  ],
   "11655": [
     {
       "action": "draft",
@@ -15361,6 +15459,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 10
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "lindsey-freeze",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798054485621,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "12472": [
@@ -19468,6 +19578,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 9
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "srishti-dhawan",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798044045099,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "ARI": [
@@ -19642,6 +19764,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 13
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "ross-bechtel",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798044502459,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "BAL": [
@@ -21222,6 +21356,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "ross-bechtel",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798044502459,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "HOU": [
