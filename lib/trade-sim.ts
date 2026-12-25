@@ -190,15 +190,16 @@ export interface SimInput {
   /** Postseason weeks in order. */
   playoffWeeks: readonly number[];
   /**
-   * A postseason week ALREADY UNDER WAY: each team's live distribution — score
-   * so far plus what is left — for one week of `playoffWeeks`.
+   * Postseason weeks ALREADY PLAYED OR UNDER WAY, week -> roster id -> score:
+   * the final score with no spread for a finished week, the live distribution
+   * — score so far plus what is left — for one in progress.
    *
-   * The regular `fixed` cannot reach it, because a playoff week is not a
-   * regular week, and without it a team up 40 in the semifinal would still
-   * read as a coin flip. Same override, same shape, applied at that week's
-   * index among `playoffWeeks` instead of among `regular`.
+   * The regular `fixed` cannot reach them, because a playoff week is not a
+   * regular week. EVERY FINISHED ROUND HAS TO BE HERE: the bracket is replayed
+   * from round 1 in every simulated season, and a week with neither a
+   * projection nor a score is 0-0, which the seeding tiebreak then decides.
    */
-  playoffFixed?: { week: number; fixed: ReadonlyMap<number, ScoreDist> };
+  playoffFixed?: ReadonlyMap<number, ReadonlyMap<number, ScoreDist>>;
   /**
    * How last place is decided among the teams that miss the playoffs.
    *
@@ -289,23 +290,22 @@ export function simulate(input: SimInput): Array<Map<number, Odds>> {
       }
     }
   });
-  // The same override for a postseason week already under way — see
-  // `playoffFixed` on the input. Its index is past the regular weeks.
-  const playoffFix = input.playoffFixed;
-  if (playoffFix) {
-    const k = regular.length + playoffWeeks.indexOf(playoffFix.week);
-    if (k >= regular.length && k < K) {
-      for (const t of teams) {
-        const d = playoffFix.fixed.get(t.rosterId);
-        if (!d) continue;
-        const i = k * T + idx.get(t.rosterId)!;
-        for (let s = 0; s < S; s++) {
-          mean[s][i] = d.mean;
-          sd[s][i] = d.sd;
-        }
+  // The same override for postseason weeks played or under way — see
+  // `playoffFixed` on the input. Their indices are past the regular weeks.
+  playoffWeeks.forEach((w, p) => {
+    const fixed = input.playoffFixed?.get(w);
+    if (!fixed) return;
+    const k = regular.length + p;
+    for (const t of teams) {
+      const d = fixed.get(t.rosterId);
+      if (!d) continue;
+      const i = k * T + idx.get(t.rosterId)!;
+      for (let s = 0; s < S; s++) {
+        mean[s][i] = d.mean;
+        sd[s][i] = d.sd;
       }
     }
-  }
+  });
 
   const games = regular.map((r) =>
     r.games

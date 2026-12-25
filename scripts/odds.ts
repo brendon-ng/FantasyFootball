@@ -144,9 +144,10 @@ async function sample(): Promise<SampleResult> {
   const poolWeek = Math.min(clock.firstOpen, format.finalWeek);
   const pool = espn ? null : await cached(`pool-${season}-${poolWeek}`, 360, () => fetchPlayerPool(season, poolWeek));
   if (!espn && !pool) return { status: "idle", reason: "player pool unavailable" };
+  const throughWeek = core.gamesThroughWeek(live, format);
   const games =
-    (await cached(`games-${season}-${format.regularSeasonWeeks}`, 360, async () => {
-      const g = await provider.seasonGames(ref.id, season, format.regularSeasonWeeks);
+    (await cached(`games-${season}-${throughWeek}`, 360, async () => {
+      const g = await provider.seasonGames(ref.id, season, throughWeek);
       return Object.keys(g).length ? g : null;
     })) ?? {};
   if (!Object.keys(games).length) return { status: "idle", reason: "no fixtures" };
@@ -195,7 +196,7 @@ async function sample(): Promise<SampleResult> {
     clock,
     format,
     before,
-    fixtures: core.oddsFixtures(games),
+    games,
     liveTotals: totals,
     espn,
   });
