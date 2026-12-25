@@ -2917,29 +2917,6 @@
     },
     {
       "faab": 0,
-      "id": "f42e8a82-640a-44b5-b395-bfa114f4178b",
-      "items": [
-        {
-          "fromSlug": null,
-          "playerId": "CHI",
-          "toSlug": "eric-wong"
-        },
-        {
-          "fromSlug": "eric-wong",
-          "playerId": "CIN",
-          "toSlug": null
-        }
-      ],
-      "kind": "waiver",
-      "ownerSlugs": [
-        "eric-wong"
-      ],
-      "timestamp": 1793783008718,
-      "vetoed": false,
-      "week": 9
-    },
-    {
-      "faab": 0,
       "id": "bb350e15-b146-43f1-beac-fb5e34023c5e",
       "items": [
         {
@@ -2956,6 +2933,29 @@
       "kind": "waiver",
       "ownerSlugs": [
         "isaac-edejer"
+      ],
+      "timestamp": 1793783008718,
+      "vetoed": false,
+      "week": 9
+    },
+    {
+      "faab": 0,
+      "id": "f42e8a82-640a-44b5-b395-bfa114f4178b",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "CHI",
+          "toSlug": "eric-wong"
+        },
+        {
+          "fromSlug": "eric-wong",
+          "playerId": "CIN",
+          "toSlug": null
+        }
+      ],
+      "kind": "waiver",
+      "ownerSlugs": [
+        "eric-wong"
       ],
       "timestamp": 1793783008718,
       "vetoed": false,
@@ -5440,6 +5440,29 @@
         "jivan-gubbi"
       ],
       "timestamp": 1798074998548,
+      "vetoed": false,
+      "week": 16
+    },
+    {
+      "faab": 0,
+      "id": "561a0c79-67ed-4105-bcbf-87fe1f48b482",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "LAR",
+          "toSlug": "mark-mcgreal"
+        },
+        {
+          "fromSlug": "mark-mcgreal",
+          "playerId": "JAX",
+          "toSlug": null
+        }
+      ],
+      "kind": "add",
+      "ownerSlugs": [
+        "mark-mcgreal"
+      ],
+      "timestamp": 1798189275410,
       "vetoed": false,
       "week": 16
     }

@@ -17653,6 +17653,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 12
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "lauren-gross",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798146500446,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "4179": [
@@ -27009,6 +27021,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "reagan-schmidt",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798199394083,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "5878": [
@@ -31928,6 +31952,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 13
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "lauren-gross",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798146459638,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "6813": [
@@ -38946,6 +38982,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 15
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "reagan-schmidt",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798199369941,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "8112": [
@@ -43690,6 +43738,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "lauren-gross",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798146413766,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "9226": [
@@ -49516,6 +49576,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 4
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "lauren-gross",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798146413766,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "11638": [
@@ -49964,6 +50036,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "reagan-schmidt",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798199394083,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "11729": [
@@ -52195,6 +52279,20 @@
       "week": 0
     }
   ],
+  "12535": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "reagan-schmidt",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798199369941,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
+    }
+  ],
   "12540": [
     {
       "action": "add",
@@ -52829,6 +52927,20 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 9
+    }
+  ],
+  "13297": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "lauren-gross",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798146500446,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "13298": [
@@ -57657,6 +57769,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 12
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "safvet-besen",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798157933683,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "HOU": [
@@ -59663,6 +59787,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 11
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "safvet-besen",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798157933683,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "LAR": [

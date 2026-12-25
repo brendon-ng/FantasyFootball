@@ -35933,6 +35933,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 8
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "mark-mcgreal",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798189275410,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "KC": [
@@ -36911,6 +36923,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 11
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "mark-mcgreal",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798189275410,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "LV": [
