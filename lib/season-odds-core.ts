@@ -32,6 +32,12 @@ export const SEASON_ODDS_SIMS = 20000;
 /** Fixed, so a reload and a screenshot show the same numbers. Same as the analyzer. */
 export const SEASON_ODDS_SEED = 20261019;
 
+/** The provider's season board: week -> games, in roster ids. */
+export type SeasonGames = Record<
+  number,
+  ReadonlyArray<{ sides: ReadonlyArray<{ rosterId: number; points: number }> }>
+>;
+
 /** week -> roster id -> that team's best lineup. */
 export type Lineups = Map<number, Map<number, Lineup>>;
 
@@ -69,6 +75,38 @@ export function oddsClock(season: LiveSeason | null, format: SeasonFormat): Odds
     projWeeks: liveWeek ? [liveWeek, ...openWeeks] : openWeeks,
     available: !!season && !season.unavailable && firstOpen <= format.finalWeek,
   };
+}
+
+/**
+ * How far through the season to fetch the scoreboard: the regular season, plus
+ * every playoff week already scored. It moves when a playoff week closes, so a
+ * caller keying a cache on it refetches then rather than reusing a board from
+ * before the week was over.
+ */
+export const gamesThroughWeek = (season: LiveSeason | null, format: SeasonFormat): number =>
+  Math.max(format.regularSeasonWeeks, Math.min(season?.lastScoredLeg ?? 0, format.finalWeek));
+
+/**
+ * The finished playoff weeks at their final scores, no spread. Null when one of
+ * them is missing from the scoreboard: the simulation would replay it as a 0-0
+ * tie and send the wrong teams through, so no odds is the honest answer.
+ *
+ * Masterbatters' 2026 week 15 is why. Josh beat Joe 133.70 to 107.38 in the
+ * toilet bowl, and the moment the week was scored the odds had Josh finishing
+ * last 36% of the time and Joe never.
+ */
+export function finishedPlayoffWeeks(
+  games: SeasonGames,
+  season: LiveSeason,
+  format: SeasonFormat,
+): Map<number, Map<number, ScoreDist>> | null {
+  const out = new Map<number, Map<number, ScoreDist>>();
+  for (const w of range(format.playoffWeekStart, gamesThroughWeek(season, format))) {
+    const list = games[w];
+    if (!list?.length) return null;
+    out.set(w, new Map(list.flatMap((g) => g.sides.map((x) => [x.rosterId, { mean: x.points, sd: 0 }] as const))));
+  }
+  return out;
 }
 
 export const teamStatesOf = (teams: readonly LiveTeam[]): TeamState[] =>
@@ -199,8 +237,9 @@ export function liveWeekFixed(input: {
 
 /**
  * The odds, keyed by roster id. Plays out the playoffs too: the title and
- * last-place races are the whole point of weeks 15–17, and a playoff week
- * already under way counts at its live distributions through `playoffFixed`.
+ * last-place races are the whole point of weeks 15–17. Through `playoffFixed`, a
+ * finished playoff week counts at its real scores and one under way at its live
+ * distributions.
  */
 export function seasonOdds(input: {
   season: LiveSeason;
@@ -209,12 +248,15 @@ export function seasonOdds(input: {
   clock: OddsClock;
   format: SeasonFormat;
   before: Lineups;
-  fixtures: Map<number, Array<readonly [number, number]>>;
+  games: SeasonGames;
   liveTotals: LiveTotals["byTeam"] | null;
   espn: boolean;
 }): Map<number, Odds> | null {
-  const { season, teams, clock, format, before, fixtures } = input;
+  const { season, teams, clock, format, before, games } = input;
   if (!clock.available || teams.length === 0) return null;
+  const playoffFixed = finishedPlayoffWeeks(games, season, format);
+  if (!playoffFixed) return null;
+  const fixtures = oddsFixtures(games);
   const totals = (L: Lineups) =>
     new Map([...L].map(([w, m]) => [w, new Map([...m].map(([r, l]) => [r, l.total]))]));
   const fixedFor = (week: number) =>
@@ -237,8 +279,7 @@ export function seasonOdds(input: {
   }
   // A live PLAYOFF week counts at its live odds too, through `playoffFixed`
   // — the regular `fixed` cannot reach a week that is not a regular week.
-  const playoffFixed =
-    liveWeek && liveWeek >= format.playoffWeekStart ? { week: liveWeek, fixed: fixedFor(liveWeek).fixed } : undefined;
+  if (liveWeek && liveWeek >= format.playoffWeekStart) playoffFixed.set(liveWeek, fixedFor(liveWeek).fixed);
   return (
     simulate({
       teams: input.teamStates,

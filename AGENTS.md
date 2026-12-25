@@ -2067,6 +2067,16 @@ which is harmless on a matchup card but left a finished team a third of a point
 of noise here: apartment-401's 2026 week 14 had Diana beat Jay 105.98 to 105.86
 with both teams done, and her clinched playoff spot read 64%.
 
+A FINISHED PLAYOFF WEEK ENTERS AT ITS REAL SCORES, through the same
+`playoffFixed`. The simulation replays the bracket from round 1 every time, and
+once a week was scored it was neither live nor projected, so it played as 0-0
+and the seeding tiebreak picked every winner. Masterbatters' 2026 week 15 showed
+it: Josh beat Joe 133.70 to 107.38 in the toilet bowl, and the moment the week
+closed Josh read 36% for last place and Joe 0%. `finishedPlayoffWeeks` supplies
+the scores, and returns null — no odds at all — if one of those weeks is missing
+from the scoreboard. The analyzer has no such input and still does not model a
+season already in its playoffs.
+
 A WEEK ALREADY UNDER WAY IS LOCKED TO THE TRADE. Once a matchup has points on the
 board, that week enters the simulation at each team's LIVE distribution — score
 so far plus `useLiveProjections` — identically in both scenarios, and the trade's

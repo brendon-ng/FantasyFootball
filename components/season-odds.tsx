@@ -15,8 +15,8 @@ import {
 import { sanitizeProjections } from "@/lib/projection-sanity";
 import {
   freeAgentsOf,
+  gamesThroughWeek,
   oddsClock,
-  oddsFixtures,
   oddsLineups,
   playerLookup,
   seasonOdds,
@@ -54,8 +54,9 @@ import type { LiveSeason, LiveTeam } from "@/lib/types";
  * final week means there is nothing left to play out. Unlike the analyzer,
  * which stops modelling once the regular season ends, this plays out the
  * playoffs too: the standings are final by then, and the title and last-place
- * races are the whole point of weeks 15–17. A playoff week already under way
- * counts at its live distributions, through `playoffFixed` on the simulation.
+ * races are the whole point of weeks 15–17. A finished playoff week
+ * counts at its real scores and one under way at its live distributions,
+ * through `playoffFixed` on the simulation.
  *
  * THE MATHS LIVES IN `lib/season-odds-core.ts`, and this is only the fetching.
  * The odds recorder (`scripts/odds.ts`) runs the same core in Node, so a point
@@ -126,7 +127,7 @@ export function useSeasonOdds(input: {
   );
 
   // ----------------------------------------------------------------- the data
-  const games = useSeasonGames(ref, format.regularSeasonWeeks);
+  const games = useSeasonGames(ref, gamesThroughWeek(season, format));
   const sleeperProj = useWeekProjections(espn ? null : ref, projWeeks);
   const proj = espn ? { ready: espnPool.ready, byWeek: espnPool.pool?.byWeek ?? {} } : sleeperProj;
   const pool = usePlayerPool(season?.season ?? 0, Math.min(firstOpen, format.finalWeek));
@@ -153,15 +154,14 @@ export function useSeasonOdds(input: {
         : null,
     [ready, projWeeks, projected, teamStates, rosterPositions, lookup, freeAgents],
   );
-  const fixtures = useMemo(() => oddsFixtures(games), [games]);
 
   // ------------------------------------------------------------- the seasons
   const odds = useMemo(
     () =>
       before && gamesReady && season
-        ? seasonOdds({ season, teams, teamStates, clock, format, before, fixtures, liveTotals, espn })
+        ? seasonOdds({ season, teams, teamStates, clock, format, before, games, liveTotals, espn })
         : null,
-    [before, gamesReady, season, teams, teamStates, clock, format, fixtures, liveTotals, espn],
+    [before, gamesReady, season, teams, teamStates, clock, format, games, liveTotals, espn],
   );
 
   // The clinching scenarios' percentages read the same distributions.
