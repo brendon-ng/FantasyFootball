@@ -23589,6 +23589,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 7
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "sam-ellison",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798233253860,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "8155": [
@@ -31659,6 +31671,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 15
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "sam-ellison",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798233253860,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "12961": [
