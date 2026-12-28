@@ -12946,6 +12946,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 8
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "lindsey-freeze",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798440994452,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
     }
   ],
   "11566": [
@@ -14822,6 +14834,18 @@
       "preseason": false,
       "season": 2026,
       "timestamp": 1798320936072,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 16
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "lindsey-freeze",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798440994452,
       "toSlug": null,
       "type": "free_agent",
       "week": 16
