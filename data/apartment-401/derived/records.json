@@ -455,6 +455,51 @@
   ],
   "lowestCombined": [
     {
+      "opponentPoints": 0,
+      "opponentSlug": "isaac-edejer",
+      "ownerSlug": "charlie-stoksik",
+      "points": 0,
+      "season": 2026,
+      "total": 0,
+      "week": 17
+    },
+    {
+      "opponentPoints": 0,
+      "opponentSlug": "haley-rao",
+      "ownerSlug": "sam-ellison",
+      "points": 0,
+      "season": 2026,
+      "total": 0,
+      "week": 17
+    },
+    {
+      "opponentPoints": 0,
+      "opponentSlug": "diana-gonzalez",
+      "ownerSlug": "brendon-ng",
+      "points": 0,
+      "season": 2026,
+      "total": 0,
+      "week": 17
+    },
+    {
+      "opponentPoints": 0,
+      "opponentSlug": "jay-uppuluri",
+      "ownerSlug": "jivan-gubbi",
+      "points": 0,
+      "season": 2026,
+      "total": 0,
+      "week": 17
+    },
+    {
+      "opponentPoints": 0,
+      "opponentSlug": "mark-mcgreal",
+      "ownerSlug": "eric-wong",
+      "points": 0,
+      "season": 2026,
+      "total": 0,
+      "week": 17
+    },
+    {
       "opponentPoints": 61.42,
       "opponentSlug": "jay-uppuluri",
       "ownerSlug": "charlie-stoksik",
@@ -633,51 +678,6 @@
       "season": 2021,
       "total": 167.66,
       "week": 9
-    },
-    {
-      "opponentPoints": 71.24,
-      "opponentSlug": "kate-grillo",
-      "ownerSlug": "mark-mcgreal",
-      "points": 96.64,
-      "season": 2023,
-      "total": 167.88,
-      "week": 5
-    },
-    {
-      "opponentPoints": 84.16,
-      "opponentSlug": "mark-mcgreal",
-      "ownerSlug": "diana-gonzalez",
-      "points": 85.62,
-      "season": 2023,
-      "total": 169.78,
-      "week": 7
-    },
-    {
-      "opponentPoints": 63.46,
-      "opponentSlug": "charlie-stoksik",
-      "ownerSlug": "haley-rao",
-      "points": 106.7,
-      "season": 2022,
-      "total": 170.16,
-      "week": 2
-    },
-    {
-      "opponentPoints": 72.62,
-      "opponentSlug": "haley-rao",
-      "ownerSlug": "eric-wong",
-      "points": 98.1,
-      "season": 2025,
-      "total": 170.72,
-      "week": 5
-    },
-    {
-      "opponentPoints": 68.98,
-      "opponentSlug": "isaac-edejer",
-      "ownerSlug": "sam-ellison",
-      "points": 101.86,
-      "season": 2025,
-      "total": 170.84,
-      "week": 14
     }
   ],
   "narrowestWin": [
@@ -727,6 +727,15 @@
       "week": 1
     },
     {
+      "margin": 0.28,
+      "opponentPoints": 117.5,
+      "opponentSlug": "jay-uppuluri",
+      "ownerSlug": "jivan-gubbi",
+      "points": 117.78,
+      "season": 2026,
+      "week": 15
+    },
+    {
       "margin": 0.32,
       "opponentPoints": 139.4,
       "opponentSlug": "jay-uppuluri",
@@ -770,6 +779,15 @@
       "points": 105.2,
       "season": 2026,
       "week": 7
+    },
+    {
+      "margin": 0.54,
+      "opponentPoints": 98.7,
+      "opponentSlug": "eric-wong",
+      "ownerSlug": "mark-mcgreal",
+      "points": 99.24,
+      "season": 2026,
+      "week": 15
     },
     {
       "margin": 0.88,
@@ -887,24 +905,6 @@
       "points": 119.24,
       "season": 2024,
       "week": 15
-    },
-    {
-      "margin": 2.1,
-      "opponentPoints": 118.06,
-      "opponentSlug": "kate-grillo",
-      "ownerSlug": "brendon-ng",
-      "points": 120.16,
-      "season": 2022,
-      "week": 4
-    },
-    {
-      "margin": 2.12,
-      "opponentPoints": 142.3,
-      "opponentSlug": "eric-wong",
-      "ownerSlug": "mark-mcgreal",
-      "points": 144.42,
-      "season": 2024,
-      "week": 12
     }
   ],
   "playerHigh": [
@@ -1313,6 +1313,86 @@
   ],
   "weeklyLow": [
     {
+      "opponentPoints": 0,
+      "opponentSlug": "isaac-edejer",
+      "ownerSlug": "charlie-stoksik",
+      "points": 0,
+      "season": 2026,
+      "week": 17
+    },
+    {
+      "opponentPoints": 0,
+      "opponentSlug": "charlie-stoksik",
+      "ownerSlug": "isaac-edejer",
+      "points": 0,
+      "season": 2026,
+      "week": 17
+    },
+    {
+      "opponentPoints": 0,
+      "opponentSlug": "haley-rao",
+      "ownerSlug": "sam-ellison",
+      "points": 0,
+      "season": 2026,
+      "week": 17
+    },
+    {
+      "opponentPoints": 0,
+      "opponentSlug": "sam-ellison",
+      "ownerSlug": "haley-rao",
+      "points": 0,
+      "season": 2026,
+      "week": 17
+    },
+    {
+      "opponentPoints": 0,
+      "opponentSlug": "diana-gonzalez",
+      "ownerSlug": "brendon-ng",
+      "points": 0,
+      "season": 2026,
+      "week": 17
+    },
+    {
+      "opponentPoints": 0,
+      "opponentSlug": "brendon-ng",
+      "ownerSlug": "diana-gonzalez",
+      "points": 0,
+      "season": 2026,
+      "week": 17
+    },
+    {
+      "opponentPoints": 0,
+      "opponentSlug": "jay-uppuluri",
+      "ownerSlug": "jivan-gubbi",
+      "points": 0,
+      "season": 2026,
+      "week": 17
+    },
+    {
+      "opponentPoints": 0,
+      "opponentSlug": "jivan-gubbi",
+      "ownerSlug": "jay-uppuluri",
+      "points": 0,
+      "season": 2026,
+      "week": 17
+    },
+    {
+      "opponentPoints": 0,
+      "opponentSlug": "mark-mcgreal",
+      "ownerSlug": "eric-wong",
+      "points": 0,
+      "season": 2026,
+      "week": 17
+    },
+    {
+      "opponentPoints": 0,
+      "opponentSlug": "eric-wong",
+      "ownerSlug": "mark-mcgreal",
+      "points": 0,
+      "season": 2026,
+      "week": 17
+    },
+    {
       "opponentPoints": 79,
       "opponentSlug": "eric-wong",
       "ownerSlug": "kate-grillo",
@@ -1431,86 +1511,6 @@
       "points": 61.38,
       "season": 2022,
       "week": 11
-    },
-    {
-      "opponentPoints": 69.58,
-      "opponentSlug": "charlie-stoksik",
-      "ownerSlug": "jay-uppuluri",
-      "points": 61.42,
-      "season": 2022,
-      "week": 4
-    },
-    {
-      "opponentPoints": 100.86,
-      "opponentSlug": "haley-rao",
-      "ownerSlug": "diana-gonzalez",
-      "points": 62.68,
-      "season": 2021,
-      "week": 15
-    },
-    {
-      "opponentPoints": 160.66,
-      "opponentSlug": "charlie-stoksik",
-      "ownerSlug": "jivan-gubbi",
-      "points": 63.44,
-      "season": 2026,
-      "week": 13
-    },
-    {
-      "opponentPoints": 106.7,
-      "opponentSlug": "haley-rao",
-      "ownerSlug": "charlie-stoksik",
-      "points": 63.46,
-      "season": 2022,
-      "week": 2
-    },
-    {
-      "opponentPoints": 100.5,
-      "opponentSlug": "sam-ellison",
-      "ownerSlug": "charlie-stoksik",
-      "points": 63.68,
-      "season": 2022,
-      "week": 8
-    },
-    {
-      "opponentPoints": 85.12,
-      "opponentSlug": "charlie-stoksik",
-      "ownerSlug": "sam-ellison",
-      "points": 63.68,
-      "season": 2023,
-      "week": 5
-    },
-    {
-      "opponentPoints": 97.3,
-      "opponentSlug": "brendon-ng",
-      "ownerSlug": "mark-mcgreal",
-      "points": 64.82,
-      "season": 2026,
-      "week": 13
-    },
-    {
-      "opponentPoints": 165,
-      "opponentSlug": "sam-ellison",
-      "ownerSlug": "brendon-ng",
-      "points": 65.34,
-      "season": 2021,
-      "week": 14
-    },
-    {
-      "opponentPoints": 95.32,
-      "opponentSlug": "mark-mcgreal",
-      "ownerSlug": "diana-gonzalez",
-      "points": 66.32,
-      "season": 2026,
-      "week": 7
-    },
-    {
-      "opponentPoints": 135.68,
-      "opponentSlug": "haley-rao",
-      "ownerSlug": "kate-grillo",
-      "points": 66.7,
-      "season": 2022,
-      "week": 14
     }
   ]
 }

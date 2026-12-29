@@ -2373,5 +2373,539 @@
         "winner": "mark-mcgreal"
       }
     ]
+  },
+  {
+    "champion": null,
+    "extraBrackets": [
+      {
+        "finalLabel": "🥉 3rd Place",
+        "finalPlace": 3,
+        "key": "winners-consolation",
+        "ladder": true,
+        "matches": [
+          {
+            "inverted": false,
+            "isBye": false,
+            "label": null,
+            "loser": "diana-gonzalez",
+            "matchId": 200,
+            "placesFor": null,
+            "points": {
+              "brendon-ng": 122.84,
+              "diana-gonzalez": 103.4
+            },
+            "round": 2,
+            "team1": "diana-gonzalez",
+            "team1From": null,
+            "team2": "brendon-ng",
+            "team2From": null,
+            "week": 16,
+            "winner": "brendon-ng"
+          },
+          {
+            "inverted": false,
+            "isBye": false,
+            "label": null,
+            "loser": "haley-rao",
+            "matchId": 201,
+            "placesFor": [
+              0,
+              0
+            ],
+            "points": {
+              "haley-rao": 0,
+              "sam-ellison": 0
+            },
+            "round": 3,
+            "team1": "haley-rao",
+            "team1From": null,
+            "team2": "sam-ellison",
+            "team2From": null,
+            "week": 17,
+            "winner": "sam-ellison"
+          },
+          {
+            "inverted": false,
+            "isBye": false,
+            "label": null,
+            "loser": "diana-gonzalez",
+            "matchId": 202,
+            "placesFor": [
+              0,
+              0
+            ],
+            "points": {
+              "brendon-ng": 0,
+              "diana-gonzalez": 0
+            },
+            "round": 3,
+            "team1": "diana-gonzalez",
+            "team1From": null,
+            "team2": "brendon-ng",
+            "team2From": null,
+            "week": 17,
+            "winner": "brendon-ng"
+          }
+        ],
+        "note": "Teams knocked out of the championship bracket, playing for 3rd through 6th.",
+        "title": "Winner's Consolation Ladder"
+      }
+    ],
+    "finalized": true,
+    "finalizedThroughWeek": 17,
+    "imported": true,
+    "ladderConsolation": true,
+    "lastPlace": null,
+    "leagueId": "espn-2026",
+    "leagueName": "Den Ops Fantasy Football (ESPN)",
+    "losersBracket": [
+      {
+        "inverted": false,
+        "isBye": false,
+        "label": null,
+        "loser": "jay-uppuluri",
+        "matchId": 300,
+        "placesFor": null,
+        "points": {
+          "jay-uppuluri": 117.5,
+          "jivan-gubbi": 117.78
+        },
+        "round": 1,
+        "team1": "jay-uppuluri",
+        "team1From": null,
+        "team2": "jivan-gubbi",
+        "team2From": null,
+        "week": 15,
+        "winner": "jivan-gubbi"
+      },
+      {
+        "inverted": false,
+        "isBye": false,
+        "label": null,
+        "loser": "eric-wong",
+        "matchId": 301,
+        "placesFor": null,
+        "points": {
+          "eric-wong": 98.7,
+          "mark-mcgreal": 99.24
+        },
+        "round": 1,
+        "team1": "mark-mcgreal",
+        "team1From": null,
+        "team2": "eric-wong",
+        "team2From": null,
+        "week": 15,
+        "winner": "mark-mcgreal"
+      },
+      {
+        "inverted": false,
+        "isBye": false,
+        "label": null,
+        "loser": "mark-mcgreal",
+        "matchId": 302,
+        "placesFor": null,
+        "points": {
+          "jivan-gubbi": 150.68,
+          "mark-mcgreal": 87.24
+        },
+        "round": 2,
+        "team1": "mark-mcgreal",
+        "team1From": null,
+        "team2": "jivan-gubbi",
+        "team2From": null,
+        "week": 16,
+        "winner": "jivan-gubbi"
+      },
+      {
+        "inverted": false,
+        "isBye": false,
+        "label": null,
+        "loser": "eric-wong",
+        "matchId": 303,
+        "placesFor": null,
+        "points": {
+          "eric-wong": 83.1,
+          "jay-uppuluri": 90.86
+        },
+        "round": 2,
+        "team1": "eric-wong",
+        "team1From": null,
+        "team2": "jay-uppuluri",
+        "team2From": null,
+        "week": 16,
+        "winner": "jay-uppuluri"
+      },
+      {
+        "inverted": false,
+        "isBye": false,
+        "label": null,
+        "loser": "jay-uppuluri",
+        "matchId": 304,
+        "placesFor": [
+          0,
+          0
+        ],
+        "points": {
+          "jay-uppuluri": 0,
+          "jivan-gubbi": 0
+        },
+        "round": 3,
+        "team1": "jay-uppuluri",
+        "team1From": null,
+        "team2": "jivan-gubbi",
+        "team2From": null,
+        "week": 17,
+        "winner": "jivan-gubbi"
+      },
+      {
+        "inverted": false,
+        "isBye": false,
+        "label": null,
+        "loser": "mark-mcgreal",
+        "matchId": 305,
+        "placesFor": [
+          0,
+          0
+        ],
+        "points": {
+          "eric-wong": 0,
+          "mark-mcgreal": 0
+        },
+        "round": 3,
+        "team1": "mark-mcgreal",
+        "team1From": null,
+        "team2": "eric-wong",
+        "team2From": null,
+        "week": 17,
+        "winner": "eric-wong"
+      }
+    ],
+    "regularSeasonWeeks": 14,
+    "rosterPositions": [
+      "QB",
+      "RB",
+      "RB",
+      "WR",
+      "WR",
+      "TE",
+      "FLEX",
+      "D/ST",
+      "K"
+    ],
+    "runnerUp": null,
+    "season": 2026,
+    "standings": [
+      {
+        "finalPlace": 0,
+        "losses": 3,
+        "madePlayoffs": true,
+        "ownerSlug": "charlie-stoksik",
+        "ownerSlugs": [
+          "charlie-stoksik"
+        ],
+        "pointsAgainst": 1462.92,
+        "pointsFor": 1897.26,
+        "rosterId": 1,
+        "seed": 1,
+        "teamName": "Child McBride",
+        "ties": 0,
+        "wins": 11
+      },
+      {
+        "finalPlace": 0,
+        "losses": 4,
+        "madePlayoffs": true,
+        "ownerSlug": "sam-ellison",
+        "ownerSlugs": [
+          "sam-ellison"
+        ],
+        "pointsAgainst": 1599.2,
+        "pointsFor": 1748.6,
+        "rosterId": 2,
+        "seed": 2,
+        "teamName": "Gibbs Free Energy",
+        "ties": 0,
+        "wins": 10
+      },
+      {
+        "finalPlace": 0,
+        "losses": 5,
+        "madePlayoffs": true,
+        "ownerSlug": "isaac-edejer",
+        "ownerSlugs": [
+          "isaac-edejer"
+        ],
+        "pointsAgainst": 1719.94,
+        "pointsFor": 1774.8,
+        "rosterId": 3,
+        "seed": 3,
+        "teamName": "waiting for goedert",
+        "ties": 0,
+        "wins": 9
+      },
+      {
+        "finalPlace": 0,
+        "losses": 5,
+        "madePlayoffs": true,
+        "ownerSlug": "haley-rao",
+        "ownerSlugs": [
+          "haley-rao"
+        ],
+        "pointsAgainst": 1685.66,
+        "pointsFor": 1757.06,
+        "rosterId": 4,
+        "seed": 4,
+        "teamName": "Shraderbrau",
+        "ties": 0,
+        "wins": 9
+      },
+      {
+        "finalPlace": 0,
+        "losses": 6,
+        "madePlayoffs": true,
+        "ownerSlug": "brendon-ng",
+        "ownerSlugs": [
+          "brendon-ng"
+        ],
+        "pointsAgainst": 1645.92,
+        "pointsFor": 1730.5,
+        "rosterId": 5,
+        "seed": 5,
+        "teamName": "Too much dairy got me Tuten",
+        "ties": 0,
+        "wins": 8
+      },
+      {
+        "finalPlace": 0,
+        "losses": 8,
+        "madePlayoffs": true,
+        "ownerSlug": "diana-gonzalez",
+        "ownerSlugs": [
+          "diana-gonzalez"
+        ],
+        "pointsAgainst": 1623.52,
+        "pointsFor": 1436.96,
+        "rosterId": 6,
+        "seed": 6,
+        "teamName": "Summer I turned Purdy",
+        "ties": 0,
+        "wins": 6
+      },
+      {
+        "finalPlace": 0,
+        "losses": 9,
+        "madePlayoffs": false,
+        "ownerSlug": "jivan-gubbi",
+        "ownerSlugs": [
+          "jivan-gubbi"
+        ],
+        "pointsAgainst": 1826.26,
+        "pointsFor": 1662.84,
+        "rosterId": 7,
+        "seed": 7,
+        "teamName": "McConkey Kong",
+        "ties": 0,
+        "wins": 5
+      },
+      {
+        "finalPlace": 0,
+        "losses": 9,
+        "madePlayoffs": false,
+        "ownerSlug": "jay-uppuluri",
+        "ownerSlugs": [
+          "jay-uppuluri"
+        ],
+        "pointsAgainst": 1610.86,
+        "pointsFor": 1455.46,
+        "rosterId": 8,
+        "seed": 8,
+        "teamName": "El Diablo",
+        "ties": 0,
+        "wins": 5
+      },
+      {
+        "finalPlace": 0,
+        "losses": 10,
+        "madePlayoffs": false,
+        "ownerSlug": "eric-wong",
+        "ownerSlugs": [
+          "eric-wong"
+        ],
+        "pointsAgainst": 1643.86,
+        "pointsFor": 1624.68,
+        "rosterId": 9,
+        "seed": 9,
+        "teamName": "Eric's In Paris",
+        "ties": 0,
+        "wins": 4
+      },
+      {
+        "finalPlace": 0,
+        "losses": 11,
+        "madePlayoffs": false,
+        "ownerSlug": "mark-mcgreal",
+        "ownerSlugs": [
+          "mark-mcgreal"
+        ],
+        "pointsAgainst": 1740.14,
+        "pointsFor": 1470.12,
+        "rosterId": 10,
+        "seed": 10,
+        "teamName": "Dobbins Is A Free Elf",
+        "ties": 0,
+        "wins": 3
+      }
+    ],
+    "status": "complete",
+    "teams": 10,
+    "thirdPlace": null,
+    "winnersBracket": [
+      {
+        "inverted": false,
+        "isBye": true,
+        "label": null,
+        "loser": null,
+        "matchId": 100,
+        "placesFor": null,
+        "points": {
+          "charlie-stoksik": 164.34
+        },
+        "round": 1,
+        "team1": "charlie-stoksik",
+        "team1From": null,
+        "team2": null,
+        "team2From": null,
+        "week": 15,
+        "winner": "charlie-stoksik"
+      },
+      {
+        "inverted": false,
+        "isBye": false,
+        "label": null,
+        "loser": "brendon-ng",
+        "matchId": 101,
+        "placesFor": null,
+        "points": {
+          "brendon-ng": 96.66,
+          "haley-rao": 126.94
+        },
+        "round": 1,
+        "team1": "brendon-ng",
+        "team1From": null,
+        "team2": "haley-rao",
+        "team2From": null,
+        "week": 15,
+        "winner": "haley-rao"
+      },
+      {
+        "inverted": false,
+        "isBye": false,
+        "label": null,
+        "loser": "diana-gonzalez",
+        "matchId": 102,
+        "placesFor": null,
+        "points": {
+          "diana-gonzalez": 117.18,
+          "isaac-edejer": 156.86
+        },
+        "round": 1,
+        "team1": "diana-gonzalez",
+        "team1From": null,
+        "team2": "isaac-edejer",
+        "team2From": null,
+        "week": 15,
+        "winner": "isaac-edejer"
+      },
+      {
+        "inverted": false,
+        "isBye": true,
+        "label": null,
+        "loser": null,
+        "matchId": 103,
+        "placesFor": null,
+        "points": {
+          "sam-ellison": 83.18
+        },
+        "round": 1,
+        "team1": "sam-ellison",
+        "team1From": null,
+        "team2": null,
+        "team2From": null,
+        "week": 15,
+        "winner": "sam-ellison"
+      },
+      {
+        "inverted": false,
+        "isBye": false,
+        "label": null,
+        "loser": "haley-rao",
+        "matchId": 104,
+        "placesFor": null,
+        "points": {
+          "charlie-stoksik": 120.44,
+          "haley-rao": 87.04
+        },
+        "round": 2,
+        "team1": "haley-rao",
+        "team1From": {
+          "winnerOf": 101
+        },
+        "team2": "charlie-stoksik",
+        "team2From": {
+          "winnerOf": 100
+        },
+        "week": 16,
+        "winner": "charlie-stoksik"
+      },
+      {
+        "inverted": false,
+        "isBye": false,
+        "label": null,
+        "loser": "sam-ellison",
+        "matchId": 105,
+        "placesFor": null,
+        "points": {
+          "isaac-edejer": 112.7,
+          "sam-ellison": 93.68
+        },
+        "round": 2,
+        "team1": "isaac-edejer",
+        "team1From": {
+          "winnerOf": 102
+        },
+        "team2": "sam-ellison",
+        "team2From": {
+          "winnerOf": 103
+        },
+        "week": 16,
+        "winner": "isaac-edejer"
+      },
+      {
+        "inverted": false,
+        "isBye": false,
+        "label": null,
+        "loser": "isaac-edejer",
+        "matchId": 106,
+        "placesFor": [
+          1,
+          2
+        ],
+        "points": {
+          "charlie-stoksik": 0,
+          "isaac-edejer": 0
+        },
+        "round": 3,
+        "team1": "isaac-edejer",
+        "team1From": {
+          "winnerOf": 105
+        },
+        "team2": "charlie-stoksik",
+        "team2From": {
+          "winnerOf": 104
+        },
+        "week": 17,
+        "winner": "charlie-stoksik"
+      }
+    ]
   }
 ]

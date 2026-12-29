@@ -376,7 +376,7 @@
       "kind": "weekly-low",
       "label": "Lowest score in league history",
       "ownerSlug": "kate-grillo",
-      "stillStands": true,
+      "stillStands": false,
       "value": 23.6
     }
   ],
@@ -386,7 +386,7 @@
       "label": "Lowest scoring matchup in league history",
       "opponentSlug": "jay-uppuluri",
       "ownerSlug": "charlie-stoksik",
-      "stillStands": true,
+      "stillStands": false,
       "value": 131
     }
   ],
@@ -448,6 +448,23 @@
       "ownerSlug": "charlie-stoksik",
       "stillStands": true,
       "value": 97.22
+    }
+  ],
+  "2026-17-charlie-stoksik-vs-isaac-edejer": [
+    {
+      "kind": "weekly-low",
+      "label": "Lowest score in league history",
+      "ownerSlug": "charlie-stoksik",
+      "stillStands": true,
+      "value": 0
+    },
+    {
+      "kind": "combined-low",
+      "label": "Lowest scoring matchup in league history",
+      "opponentSlug": "isaac-edejer",
+      "ownerSlug": "charlie-stoksik",
+      "stillStands": true,
+      "value": 0
     }
   ]
 }

@@ -1,11 +1,305 @@
 {
-  "finalWeek": 16,
-  "games": [],
+  "finalWeek": 17,
+  "games": [
+    {
+      "gameId": null,
+      "round": 1,
+      "routing": null,
+      "section": "winners",
+      "teams": [
+        {
+          "points": 164.34,
+          "seed": 1,
+          "teamName": "Child McBride"
+        }
+      ],
+      "week": 15
+    },
+    {
+      "gameId": null,
+      "round": 1,
+      "routing": null,
+      "section": "winners",
+      "teams": [
+        {
+          "points": 96.66,
+          "seed": 5,
+          "teamName": "Too much dairy got me Tuten"
+        },
+        {
+          "points": 126.94,
+          "seed": 4,
+          "teamName": "Shraderbrau"
+        }
+      ],
+      "week": 15
+    },
+    {
+      "gameId": null,
+      "round": 1,
+      "routing": null,
+      "section": "winners",
+      "teams": [
+        {
+          "points": 117.18,
+          "seed": 6,
+          "teamName": "Summer I turned Purdy"
+        },
+        {
+          "points": 156.86,
+          "seed": 3,
+          "teamName": "waiting for goedert"
+        }
+      ],
+      "week": 15
+    },
+    {
+      "gameId": null,
+      "round": 1,
+      "routing": null,
+      "section": "winners",
+      "teams": [
+        {
+          "points": 83.18,
+          "seed": 2,
+          "teamName": "Gibbs Free Energy"
+        }
+      ],
+      "week": 15
+    },
+    {
+      "gameId": null,
+      "round": 1,
+      "routing": null,
+      "section": "consolation",
+      "teams": [
+        {
+          "points": 117.5,
+          "seed": 8,
+          "teamName": "El Diablo"
+        },
+        {
+          "points": 117.78,
+          "seed": 7,
+          "teamName": "McConkey Kong"
+        }
+      ],
+      "week": 15
+    },
+    {
+      "gameId": null,
+      "round": 1,
+      "routing": null,
+      "section": "consolation",
+      "teams": [
+        {
+          "points": 99.24,
+          "seed": 10,
+          "teamName": "Dobbins Is A Free Elf"
+        },
+        {
+          "points": 98.7,
+          "seed": 9,
+          "teamName": "Eric's In Paris"
+        }
+      ],
+      "week": 15
+    },
+    {
+      "gameId": null,
+      "round": 2,
+      "routing": null,
+      "section": "winners",
+      "teams": [
+        {
+          "points": 87.04,
+          "seed": 4,
+          "teamName": "Shraderbrau"
+        },
+        {
+          "points": 120.44,
+          "seed": 1,
+          "teamName": "Child McBride"
+        }
+      ],
+      "week": 16
+    },
+    {
+      "gameId": null,
+      "round": 2,
+      "routing": null,
+      "section": "winners",
+      "teams": [
+        {
+          "points": 112.7,
+          "seed": 3,
+          "teamName": "waiting for goedert"
+        },
+        {
+          "points": 93.68,
+          "seed": 2,
+          "teamName": "Gibbs Free Energy"
+        }
+      ],
+      "week": 16
+    },
+    {
+      "gameId": null,
+      "round": 2,
+      "routing": null,
+      "section": "winners-consolation",
+      "teams": [
+        {
+          "points": 103.4,
+          "seed": 6,
+          "teamName": "Summer I turned Purdy"
+        },
+        {
+          "points": 122.84,
+          "seed": 5,
+          "teamName": "Too much dairy got me Tuten"
+        }
+      ],
+      "week": 16
+    },
+    {
+      "gameId": null,
+      "round": 2,
+      "routing": null,
+      "section": "consolation",
+      "teams": [
+        {
+          "points": 87.24,
+          "seed": 10,
+          "teamName": "Dobbins Is A Free Elf"
+        },
+        {
+          "points": 150.68,
+          "seed": 7,
+          "teamName": "McConkey Kong"
+        }
+      ],
+      "week": 16
+    },
+    {
+      "gameId": null,
+      "round": 2,
+      "routing": null,
+      "section": "consolation",
+      "teams": [
+        {
+          "points": 83.1,
+          "seed": 9,
+          "teamName": "Eric's In Paris"
+        },
+        {
+          "points": 90.86,
+          "seed": 8,
+          "teamName": "El Diablo"
+        }
+      ],
+      "week": 16
+    },
+    {
+      "gameId": null,
+      "round": 3,
+      "routing": null,
+      "section": "winners",
+      "teams": [
+        {
+          "points": 0,
+          "seed": 3,
+          "teamName": "waiting for goedert"
+        },
+        {
+          "points": 0,
+          "seed": 1,
+          "teamName": "Child McBride"
+        }
+      ],
+      "week": 17
+    },
+    {
+      "gameId": null,
+      "round": 3,
+      "routing": null,
+      "section": "winners-consolation",
+      "teams": [
+        {
+          "points": 0,
+          "seed": 4,
+          "teamName": "Shraderbrau"
+        },
+        {
+          "points": 0,
+          "seed": 2,
+          "teamName": "Gibbs Free Energy"
+        }
+      ],
+      "week": 17
+    },
+    {
+      "gameId": null,
+      "round": 3,
+      "routing": null,
+      "section": "winners-consolation",
+      "teams": [
+        {
+          "points": 0,
+          "seed": 6,
+          "teamName": "Summer I turned Purdy"
+        },
+        {
+          "points": 0,
+          "seed": 5,
+          "teamName": "Too much dairy got me Tuten"
+        }
+      ],
+      "week": 17
+    },
+    {
+      "gameId": null,
+      "round": 3,
+      "routing": null,
+      "section": "consolation",
+      "teams": [
+        {
+          "points": 0,
+          "seed": 8,
+          "teamName": "El Diablo"
+        },
+        {
+          "points": 0,
+          "seed": 7,
+          "teamName": "McConkey Kong"
+        }
+      ],
+      "week": 17
+    },
+    {
+      "gameId": null,
+      "round": 3,
+      "routing": null,
+      "section": "consolation",
+      "teams": [
+        {
+          "points": 0,
+          "seed": 10,
+          "teamName": "Dobbins Is A Free Elf"
+        },
+        {
+          "points": 0,
+          "seed": 9,
+          "teamName": "Eric's In Paris"
+        }
+      ],
+      "week": 17
+    }
+  ],
   "hasDrafts": false,
   "hasRosters": true,
   "hasWeeklyMatchups": true,
   "imported": true,
-  "inProgress": true,
   "matchups": [
     {
       "away": {
@@ -846,6 +1140,174 @@
       },
       "kind": "regular",
       "week": 14
+    },
+    {
+      "away": {
+        "ownerSlug": "brendon-ng",
+        "points": 96.66
+      },
+      "home": {
+        "ownerSlug": "haley-rao",
+        "points": 126.94
+      },
+      "kind": "playoff",
+      "week": 15
+    },
+    {
+      "away": {
+        "ownerSlug": "diana-gonzalez",
+        "points": 117.18
+      },
+      "home": {
+        "ownerSlug": "isaac-edejer",
+        "points": 156.86
+      },
+      "kind": "playoff",
+      "week": 15
+    },
+    {
+      "away": {
+        "ownerSlug": "jay-uppuluri",
+        "points": 117.5
+      },
+      "home": {
+        "ownerSlug": "jivan-gubbi",
+        "points": 117.78
+      },
+      "kind": "consolation",
+      "week": 15
+    },
+    {
+      "away": {
+        "ownerSlug": "mark-mcgreal",
+        "points": 99.24
+      },
+      "home": {
+        "ownerSlug": "eric-wong",
+        "points": 98.7
+      },
+      "kind": "consolation",
+      "week": 15
+    },
+    {
+      "away": {
+        "ownerSlug": "haley-rao",
+        "points": 87.04
+      },
+      "home": {
+        "ownerSlug": "charlie-stoksik",
+        "points": 120.44
+      },
+      "kind": "playoff",
+      "week": 16
+    },
+    {
+      "away": {
+        "ownerSlug": "isaac-edejer",
+        "points": 112.7
+      },
+      "home": {
+        "ownerSlug": "sam-ellison",
+        "points": 93.68
+      },
+      "kind": "playoff",
+      "week": 16
+    },
+    {
+      "away": {
+        "ownerSlug": "diana-gonzalez",
+        "points": 103.4
+      },
+      "home": {
+        "ownerSlug": "brendon-ng",
+        "points": 122.84
+      },
+      "kind": "consolation",
+      "week": 16
+    },
+    {
+      "away": {
+        "ownerSlug": "mark-mcgreal",
+        "points": 87.24
+      },
+      "home": {
+        "ownerSlug": "jivan-gubbi",
+        "points": 150.68
+      },
+      "kind": "consolation",
+      "week": 16
+    },
+    {
+      "away": {
+        "ownerSlug": "eric-wong",
+        "points": 83.1
+      },
+      "home": {
+        "ownerSlug": "jay-uppuluri",
+        "points": 90.86
+      },
+      "kind": "consolation",
+      "week": 16
+    },
+    {
+      "away": {
+        "ownerSlug": "isaac-edejer",
+        "points": 0
+      },
+      "home": {
+        "ownerSlug": "charlie-stoksik",
+        "points": 0
+      },
+      "kind": "playoff",
+      "week": 17
+    },
+    {
+      "away": {
+        "ownerSlug": "haley-rao",
+        "points": 0
+      },
+      "home": {
+        "ownerSlug": "sam-ellison",
+        "points": 0
+      },
+      "kind": "consolation",
+      "week": 17
+    },
+    {
+      "away": {
+        "ownerSlug": "diana-gonzalez",
+        "points": 0
+      },
+      "home": {
+        "ownerSlug": "brendon-ng",
+        "points": 0
+      },
+      "kind": "consolation",
+      "week": 17
+    },
+    {
+      "away": {
+        "ownerSlug": "jay-uppuluri",
+        "points": 0
+      },
+      "home": {
+        "ownerSlug": "jivan-gubbi",
+        "points": 0
+      },
+      "kind": "consolation",
+      "week": 17
+    },
+    {
+      "away": {
+        "ownerSlug": "mark-mcgreal",
+        "points": 0
+      },
+      "home": {
+        "ownerSlug": "eric-wong",
+        "points": 0
+      },
+      "kind": "consolation",
+      "week": 17
     }
   ],
   "playoffTeams": 6,

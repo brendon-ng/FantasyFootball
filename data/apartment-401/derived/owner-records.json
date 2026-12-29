@@ -1,7 +1,7 @@
 [
   {
-    "averageFinish": 3.4,
-    "bestFinish": 1,
+    "averageFinish": 2.83,
+    "bestFinish": 0,
     "championships": 1,
     "finishes": [
       {
@@ -28,42 +28,47 @@
         "place": 2,
         "season": 2025,
         "seed": 2
+      },
+      {
+        "place": 0,
+        "season": 2026,
+        "seed": 4
       }
     ],
     "lastPlaces": 0,
-    "losses": 39,
+    "losses": 40,
     "ownerSlug": "haley-rao",
-    "playoffAppearances": 4,
-    "pointsAgainst": 11051.28,
-    "pointsAgainstPerGame": 118.83,
-    "pointsFor": 11623.68,
-    "pointsForPerGame": 124.99,
+    "playoffAppearances": 5,
+    "pointsAgainst": 11268.38,
+    "pointsAgainstPerGame": 117.38,
+    "pointsFor": 11837.66,
+    "pointsForPerGame": 123.31,
     "runnerUps": 1,
-    "seasonsPlayed": 5,
+    "seasonsPlayed": 6,
     "thirdPlaces": 0,
-    "ties": 0,
+    "ties": 1,
     "vs": {
       "brendon-ng": {
         "losses": 3,
         "playoff": {
           "losses": 0,
           "ties": 0,
-          "wins": 1
+          "wins": 2
         },
-        "pointsAgainst": 920.9,
-        "pointsFor": 934.04,
+        "pointsAgainst": 1017.56,
+        "pointsFor": 1060.98,
         "ties": 0,
-        "wins": 4
+        "wins": 5
       },
       "charlie-stoksik": {
-        "losses": 7,
+        "losses": 8,
         "playoff": {
-          "losses": 0,
+          "losses": 1,
           "ties": 0,
           "wins": 1
         },
-        "pointsAgainst": 1679.5,
-        "pointsFor": 1671.42,
+        "pointsAgainst": 1799.94,
+        "pointsFor": 1758.46,
         "ties": 0,
         "wins": 6
       },
@@ -155,22 +160,22 @@
         "losses": 4,
         "playoff": {
           "losses": 0,
-          "ties": 0,
+          "ties": 1,
           "wins": 1
         },
         "pointsAgainst": 1015.52,
         "pointsFor": 1013.96,
-        "ties": 0,
+        "ties": 1,
         "wins": 5
       }
     },
-    "winPct": 0.5806,
-    "wins": 54,
+    "winPct": 0.5781,
+    "wins": 55,
     "worstFinish": 5
   },
   {
-    "averageFinish": 5.8,
-    "bestFinish": 1,
+    "averageFinish": 4.83,
+    "bestFinish": 0,
     "championships": 1,
     "finishes": [
       {
@@ -197,20 +202,25 @@
         "place": 9,
         "season": 2025,
         "seed": 8
+      },
+      {
+        "place": 0,
+        "season": 2026,
+        "seed": 1
       }
     ],
     "lastPlaces": 0,
     "losses": 43,
     "ownerSlug": "charlie-stoksik",
-    "playoffAppearances": 1,
-    "pointsAgainst": 10781.62,
-    "pointsAgainstPerGame": 114.7,
-    "pointsFor": 11215.84,
-    "pointsForPerGame": 119.32,
+    "playoffAppearances": 2,
+    "pointsAgainst": 10868.66,
+    "pointsAgainstPerGame": 113.22,
+    "pointsFor": 11336.28,
+    "pointsForPerGame": 118.09,
     "runnerUps": 0,
-    "seasonsPlayed": 5,
+    "seasonsPlayed": 6,
     "thirdPlaces": 0,
-    "ties": 0,
+    "ties": 1,
     "vs": {
       "brendon-ng": {
         "losses": 2,
@@ -253,23 +263,23 @@
         "playoff": {
           "losses": 1,
           "ties": 0,
-          "wins": 0
+          "wins": 1
         },
-        "pointsAgainst": 1671.42,
-        "pointsFor": 1679.5,
+        "pointsAgainst": 1758.46,
+        "pointsFor": 1799.94,
         "ties": 0,
-        "wins": 7
+        "wins": 8
       },
       "isaac-edejer": {
         "losses": 3,
         "playoff": {
           "losses": 1,
-          "ties": 0,
+          "ties": 1,
           "wins": 0
         },
         "pointsAgainst": 411.22,
         "pointsFor": 397.96,
-        "ties": 0,
+        "ties": 1,
         "wins": 1
       },
       "jay-uppuluri": {
@@ -333,177 +343,13 @@
         "wins": 3
       }
     },
-    "winPct": 0.5426,
-    "wins": 51,
+    "winPct": 0.5469,
+    "wins": 52,
     "worstFinish": 9
   },
   {
-    "averageFinish": 3.25,
-    "bestFinish": 1,
-    "championships": 1,
-    "finishes": [
-      {
-        "place": 3,
-        "season": 2022,
-        "seed": 2
-      },
-      {
-        "place": 6,
-        "season": 2023,
-        "seed": 6
-      },
-      {
-        "place": 1,
-        "season": 2024,
-        "seed": 1
-      },
-      {
-        "place": 3,
-        "season": 2025,
-        "seed": 4
-      }
-    ],
-    "lastPlaces": 0,
-    "losses": 34,
-    "ownerSlug": "eric-wong",
-    "playoffAppearances": 4,
-    "pointsAgainst": 9081,
-    "pointsAgainstPerGame": 114.95,
-    "pointsFor": 9632.38,
-    "pointsForPerGame": 121.93,
-    "runnerUps": 0,
-    "seasonsPlayed": 4,
-    "thirdPlaces": 2,
-    "ties": 0,
-    "vs": {
-      "brendon-ng": {
-        "losses": 5,
-        "playoff": {
-          "losses": 1,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 1402.38,
-        "pointsFor": 1447.2,
-        "ties": 0,
-        "wins": 6
-      },
-      "charlie-stoksik": {
-        "losses": 3,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 707.02,
-        "pointsFor": 701.12,
-        "ties": 0,
-        "wins": 3
-      },
-      "diana-gonzalez": {
-        "losses": 3,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 1
-        },
-        "pointsAgainst": 1118.74,
-        "pointsFor": 1320.72,
-        "ties": 0,
-        "wins": 8
-      },
-      "haley-rao": {
-        "losses": 5,
-        "playoff": {
-          "losses": 1,
-          "ties": 0,
-          "wins": 1
-        },
-        "pointsAgainst": 1263.42,
-        "pointsFor": 1298.06,
-        "ties": 0,
-        "wins": 6
-      },
-      "isaac-edejer": {
-        "losses": 2,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 208.6,
-        "pointsFor": 195.44,
-        "ties": 0,
-        "wins": 0
-      },
-      "jay-uppuluri": {
-        "losses": 0,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 0
-        },
-        "pointsAgainst": 455.04,
-        "pointsFor": 617.14,
-        "ties": 0,
-        "wins": 5
-      },
-      "jivan-gubbi": {
-        "losses": 2,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 1
-        },
-        "pointsAgainst": 792.9,
-        "pointsFor": 762.4,
-        "ties": 0,
-        "wins": 4
-      },
-      "kate-grillo": {
-        "losses": 2,
-        "playoff": {
-          "losses": 0,
-          "ties": 0,
-          "wins": 1
-        },
-        "pointsAgainst": 509.9,
-        "pointsFor": 602.28,
-        "ties": 0,
-        "wins": 3
-      },
-      "mark-mcgreal": {
-        "losses": 7,
-        "playoff": {
-          "losses": 1,
-          "ties": 0,
-          "wins": 1
-        },
-        "pointsAgainst": 1387.28,
-        "pointsFor": 1433.34,
-        "ties": 0,
-        "wins": 4
-      },
-      "sam-ellison": {
-        "losses": 5,
-        "playoff": {
-          "losses": 1,
-          "ties": 0,
-          "wins": 1
-        },
-        "pointsAgainst": 1235.72,
-        "pointsFor": 1254.68,
-        "ties": 0,
-        "wins": 6
-      }
-    },
-    "winPct": 0.5696,
-    "wins": 45,
-    "worstFinish": 6
-  },
-  {
-    "averageFinish": 5.6,
-    "bestFinish": 1,
+    "averageFinish": 4.67,
+    "bestFinish": 0,
     "championships": 1,
     "finishes": [
       {
@@ -530,20 +376,25 @@
         "place": 5,
         "season": 2025,
         "seed": 5
+      },
+      {
+        "place": 0,
+        "season": 2026,
+        "seed": 7
       }
     ],
     "lastPlaces": 1,
     "losses": 50,
     "ownerSlug": "jivan-gubbi",
     "playoffAppearances": 3,
-    "pointsAgainst": 11354.8,
-    "pointsAgainstPerGame": 119.52,
-    "pointsFor": 11589.94,
-    "pointsForPerGame": 122,
+    "pointsAgainst": 11559.54,
+    "pointsAgainstPerGame": 117.95,
+    "pointsFor": 11858.4,
+    "pointsForPerGame": 121,
     "runnerUps": 0,
-    "seasonsPlayed": 5,
+    "seasonsPlayed": 6,
     "thirdPlaces": 1,
-    "ties": 0,
+    "ties": 1,
     "vs": {
       "brendon-ng": {
         "losses": 7,
@@ -621,13 +472,13 @@
         "losses": 4,
         "playoff": {
           "losses": 1,
-          "ties": 0,
-          "wins": 2
+          "ties": 1,
+          "wins": 3
         },
-        "pointsAgainst": 1459.86,
-        "pointsFor": 1574.4,
-        "ties": 0,
-        "wins": 9
+        "pointsAgainst": 1577.36,
+        "pointsFor": 1692.18,
+        "ties": 1,
+        "wins": 10
       },
       "kate-grillo": {
         "losses": 6,
@@ -646,12 +497,12 @@
         "playoff": {
           "losses": 0,
           "ties": 0,
-          "wins": 0
+          "wins": 1
         },
-        "pointsAgainst": 841.86,
-        "pointsFor": 742.88,
+        "pointsAgainst": 929.1,
+        "pointsFor": 893.56,
         "ties": 0,
-        "wins": 1
+        "wins": 2
       },
       "sam-ellison": {
         "losses": 4,
@@ -666,13 +517,182 @@
         "wins": 6
       }
     },
-    "winPct": 0.4737,
-    "wins": 45,
+    "winPct": 0.4847,
+    "wins": 47,
     "worstFinish": 10
   },
   {
-    "averageFinish": 5.25,
-    "bestFinish": 1,
+    "averageFinish": 2.6,
+    "bestFinish": 0,
+    "championships": 1,
+    "finishes": [
+      {
+        "place": 3,
+        "season": 2022,
+        "seed": 2
+      },
+      {
+        "place": 6,
+        "season": 2023,
+        "seed": 6
+      },
+      {
+        "place": 1,
+        "season": 2024,
+        "seed": 1
+      },
+      {
+        "place": 3,
+        "season": 2025,
+        "seed": 4
+      },
+      {
+        "place": 0,
+        "season": 2026,
+        "seed": 9
+      }
+    ],
+    "lastPlaces": 0,
+    "losses": 36,
+    "ownerSlug": "eric-wong",
+    "playoffAppearances": 4,
+    "pointsAgainst": 9271.1,
+    "pointsAgainstPerGame": 113.06,
+    "pointsFor": 9814.18,
+    "pointsForPerGame": 119.69,
+    "runnerUps": 0,
+    "seasonsPlayed": 5,
+    "thirdPlaces": 2,
+    "ties": 1,
+    "vs": {
+      "brendon-ng": {
+        "losses": 5,
+        "playoff": {
+          "losses": 1,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 1402.38,
+        "pointsFor": 1447.2,
+        "ties": 0,
+        "wins": 6
+      },
+      "charlie-stoksik": {
+        "losses": 3,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 707.02,
+        "pointsFor": 701.12,
+        "ties": 0,
+        "wins": 3
+      },
+      "diana-gonzalez": {
+        "losses": 3,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 1
+        },
+        "pointsAgainst": 1118.74,
+        "pointsFor": 1320.72,
+        "ties": 0,
+        "wins": 8
+      },
+      "haley-rao": {
+        "losses": 5,
+        "playoff": {
+          "losses": 1,
+          "ties": 0,
+          "wins": 1
+        },
+        "pointsAgainst": 1263.42,
+        "pointsFor": 1298.06,
+        "ties": 0,
+        "wins": 6
+      },
+      "isaac-edejer": {
+        "losses": 2,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 208.6,
+        "pointsFor": 195.44,
+        "ties": 0,
+        "wins": 0
+      },
+      "jay-uppuluri": {
+        "losses": 1,
+        "playoff": {
+          "losses": 1,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsAgainst": 545.9,
+        "pointsFor": 700.24,
+        "ties": 0,
+        "wins": 5
+      },
+      "jivan-gubbi": {
+        "losses": 2,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 1
+        },
+        "pointsAgainst": 792.9,
+        "pointsFor": 762.4,
+        "ties": 0,
+        "wins": 4
+      },
+      "kate-grillo": {
+        "losses": 2,
+        "playoff": {
+          "losses": 0,
+          "ties": 0,
+          "wins": 1
+        },
+        "pointsAgainst": 509.9,
+        "pointsFor": 602.28,
+        "ties": 0,
+        "wins": 3
+      },
+      "mark-mcgreal": {
+        "losses": 8,
+        "playoff": {
+          "losses": 2,
+          "ties": 1,
+          "wins": 1
+        },
+        "pointsAgainst": 1486.52,
+        "pointsFor": 1532.04,
+        "ties": 1,
+        "wins": 4
+      },
+      "sam-ellison": {
+        "losses": 5,
+        "playoff": {
+          "losses": 1,
+          "ties": 0,
+          "wins": 1
+        },
+        "pointsAgainst": 1235.72,
+        "pointsFor": 1254.68,
+        "ties": 0,
+        "wins": 6
+      }
+    },
+    "winPct": 0.5549,
+    "wins": 45,
+    "worstFinish": 6
+  },
+  {
+    "averageFinish": 4.2,
+    "bestFinish": 0,
     "championships": 1,
     "finishes": [
       {
@@ -694,20 +714,25 @@
         "place": 1,
         "season": 2025,
         "seed": 1
+      },
+      {
+        "place": 0,
+        "season": 2026,
+        "seed": 10
       }
     ],
     "lastPlaces": 1,
-    "losses": 39,
+    "losses": 40,
     "ownerSlug": "mark-mcgreal",
     "playoffAppearances": 2,
-    "pointsAgainst": 9537.8,
-    "pointsAgainstPerGame": 120.73,
-    "pointsFor": 9517.54,
-    "pointsForPerGame": 120.48,
+    "pointsAgainst": 9787.18,
+    "pointsAgainstPerGame": 119.36,
+    "pointsFor": 9704.02,
+    "pointsForPerGame": 118.34,
     "runnerUps": 0,
-    "seasonsPlayed": 4,
+    "seasonsPlayed": 5,
     "thirdPlaces": 1,
-    "ties": 0,
+    "ties": 1,
     "vs": {
       "brendon-ng": {
         "losses": 7,
@@ -749,13 +774,13 @@
         "losses": 4,
         "playoff": {
           "losses": 1,
-          "ties": 0,
-          "wins": 1
+          "ties": 1,
+          "wins": 2
         },
-        "pointsAgainst": 1433.34,
-        "pointsFor": 1387.28,
-        "ties": 0,
-        "wins": 7
+        "pointsAgainst": 1532.04,
+        "pointsFor": 1486.52,
+        "ties": 1,
+        "wins": 8
       },
       "haley-rao": {
         "losses": 4,
@@ -794,14 +819,14 @@
         "wins": 3
       },
       "jivan-gubbi": {
-        "losses": 1,
+        "losses": 2,
         "playoff": {
-          "losses": 0,
+          "losses": 1,
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 742.88,
-        "pointsFor": 841.86,
+        "pointsAgainst": 893.56,
+        "pointsFor": 929.1,
         "ties": 0,
         "wins": 6
       },
@@ -830,13 +855,13 @@
         "wins": 5
       }
     },
-    "winPct": 0.5063,
-    "wins": 40,
+    "winPct": 0.5061,
+    "wins": 41,
     "worstFinish": 10
   },
   {
-    "averageFinish": 4.4,
-    "bestFinish": 2,
+    "averageFinish": 3.67,
+    "bestFinish": 0,
     "championships": 0,
     "finishes": [
       {
@@ -863,20 +888,25 @@
         "place": 4,
         "season": 2025,
         "seed": 3
+      },
+      {
+        "place": 0,
+        "season": 2026,
+        "seed": 2
       }
     ],
     "lastPlaces": 0,
-    "losses": 43,
+    "losses": 44,
     "ownerSlug": "sam-ellison",
-    "playoffAppearances": 4,
-    "pointsAgainst": 11088.82,
-    "pointsAgainstPerGame": 116.72,
-    "pointsFor": 11242.66,
-    "pointsForPerGame": 118.34,
+    "playoffAppearances": 5,
+    "pointsAgainst": 11201.52,
+    "pointsAgainstPerGame": 115.48,
+    "pointsFor": 11336.34,
+    "pointsForPerGame": 116.87,
     "runnerUps": 2,
-    "seasonsPlayed": 5,
+    "seasonsPlayed": 6,
     "thirdPlaces": 0,
-    "ties": 0,
+    "ties": 1,
     "vs": {
       "brendon-ng": {
         "losses": 7,
@@ -930,23 +960,23 @@
         "losses": 5,
         "playoff": {
           "losses": 1,
-          "ties": 0,
+          "ties": 1,
           "wins": 0
         },
         "pointsAgainst": 1013.96,
         "pointsFor": 1015.52,
-        "ties": 0,
+        "ties": 1,
         "wins": 4
       },
       "isaac-edejer": {
-        "losses": 1,
+        "losses": 2,
         "playoff": {
-          "losses": 0,
+          "losses": 1,
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 281.48,
-        "pointsFor": 350.44,
+        "pointsAgainst": 394.18,
+        "pointsFor": 444.12,
         "ties": 0,
         "wins": 2
       },
@@ -999,13 +1029,13 @@
         "wins": 4
       }
     },
-    "winPct": 0.5474,
+    "winPct": 0.5412,
     "wins": 52,
     "worstFinish": 8
   },
   {
-    "averageFinish": 4,
-    "bestFinish": 2,
+    "averageFinish": 3.33,
+    "bestFinish": 0,
     "championships": 0,
     "finishes": [
       {
@@ -1032,20 +1062,25 @@
         "place": 6,
         "season": 2025,
         "seed": 6
+      },
+      {
+        "place": 0,
+        "season": 2026,
+        "seed": 5
       }
     ],
     "lastPlaces": 0,
-    "losses": 44,
+    "losses": 45,
     "ownerSlug": "brendon-ng",
-    "playoffAppearances": 5,
-    "pointsAgainst": 11129.44,
-    "pointsAgainstPerGame": 118.4,
-    "pointsFor": 11448.34,
-    "pointsForPerGame": 121.79,
+    "playoffAppearances": 6,
+    "pointsAgainst": 11359.78,
+    "pointsAgainstPerGame": 117.11,
+    "pointsFor": 11667.84,
+    "pointsForPerGame": 120.29,
     "runnerUps": 1,
-    "seasonsPlayed": 5,
+    "seasonsPlayed": 6,
     "thirdPlaces": 1,
-    "ties": 0,
+    "ties": 1,
     "vs": {
       "charlie-stoksik": {
         "losses": 6,
@@ -1063,13 +1098,13 @@
         "losses": 5,
         "playoff": {
           "losses": 0,
-          "ties": 0,
-          "wins": 0
+          "ties": 1,
+          "wins": 1
         },
-        "pointsAgainst": 1222.56,
-        "pointsFor": 1271.08,
-        "ties": 0,
-        "wins": 6
+        "pointsAgainst": 1325.96,
+        "pointsFor": 1393.92,
+        "ties": 1,
+        "wins": 7
       },
       "eric-wong": {
         "losses": 6,
@@ -1084,14 +1119,14 @@
         "wins": 5
       },
       "haley-rao": {
-        "losses": 4,
+        "losses": 5,
         "playoff": {
-          "losses": 1,
+          "losses": 2,
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 934.04,
-        "pointsFor": 920.9,
+        "pointsAgainst": 1060.98,
+        "pointsFor": 1017.56,
         "ties": 0,
         "wins": 3
       },
@@ -1168,13 +1203,13 @@
         "wins": 7
       }
     },
-    "winPct": 0.5319,
-    "wins": 50,
+    "winPct": 0.5309,
+    "wins": 51,
     "worstFinish": 6
   },
   {
-    "averageFinish": 7.4,
-    "bestFinish": 4,
+    "averageFinish": 6.17,
+    "bestFinish": 0,
     "championships": 0,
     "finishes": [
       {
@@ -1201,20 +1236,25 @@
         "place": 7,
         "season": 2025,
         "seed": 7
+      },
+      {
+        "place": 0,
+        "season": 2026,
+        "seed": 8
       }
     ],
     "lastPlaces": 1,
-    "losses": 55,
+    "losses": 56,
     "ownerSlug": "jay-uppuluri",
     "playoffAppearances": 1,
-    "pointsAgainst": 11093.78,
-    "pointsAgainstPerGame": 116.78,
-    "pointsFor": 10394.36,
-    "pointsForPerGame": 109.41,
+    "pointsAgainst": 11294.66,
+    "pointsAgainstPerGame": 115.25,
+    "pointsFor": 10602.72,
+    "pointsForPerGame": 108.19,
     "runnerUps": 0,
-    "seasonsPlayed": 5,
+    "seasonsPlayed": 6,
     "thirdPlaces": 0,
-    "ties": 0,
+    "ties": 1,
     "vs": {
       "brendon-ng": {
         "losses": 7,
@@ -1257,12 +1297,12 @@
         "playoff": {
           "losses": 0,
           "ties": 0,
-          "wins": 0
+          "wins": 1
         },
-        "pointsAgainst": 617.14,
-        "pointsFor": 455.04,
+        "pointsAgainst": 700.24,
+        "pointsFor": 545.9,
         "ties": 0,
-        "wins": 0
+        "wins": 1
       },
       "haley-rao": {
         "losses": 8,
@@ -1289,15 +1329,15 @@
         "wins": 4
       },
       "jivan-gubbi": {
-        "losses": 9,
+        "losses": 10,
         "playoff": {
-          "losses": 2,
-          "ties": 0,
+          "losses": 3,
+          "ties": 1,
           "wins": 1
         },
-        "pointsAgainst": 1574.4,
-        "pointsFor": 1459.86,
-        "ties": 0,
+        "pointsAgainst": 1692.18,
+        "pointsFor": 1577.36,
+        "ties": 1,
         "wins": 4
       },
       "kate-grillo": {
@@ -1337,13 +1377,13 @@
         "wins": 3
       }
     },
-    "winPct": 0.4211,
-    "wins": 40,
+    "winPct": 0.4235,
+    "wins": 41,
     "worstFinish": 10
   },
   {
-    "averageFinish": 6.4,
-    "bestFinish": 2,
+    "averageFinish": 5.33,
+    "bestFinish": 0,
     "championships": 0,
     "finishes": [
       {
@@ -1370,31 +1410,36 @@
         "place": 10,
         "season": 2025,
         "seed": 10
+      },
+      {
+        "place": 0,
+        "season": 2026,
+        "seed": 6
       }
     ],
     "lastPlaces": 1,
-    "losses": 60,
+    "losses": 62,
     "ownerSlug": "diana-gonzalez",
-    "playoffAppearances": 1,
-    "pointsAgainst": 11423.12,
-    "pointsAgainstPerGame": 120.24,
-    "pointsFor": 10475.48,
-    "pointsForPerGame": 110.27,
+    "playoffAppearances": 2,
+    "pointsAgainst": 11702.82,
+    "pointsAgainstPerGame": 119.42,
+    "pointsFor": 10696.06,
+    "pointsForPerGame": 109.14,
     "runnerUps": 1,
-    "seasonsPlayed": 5,
+    "seasonsPlayed": 6,
     "thirdPlaces": 0,
-    "ties": 0,
+    "ties": 1,
     "vs": {
       "brendon-ng": {
-        "losses": 6,
+        "losses": 7,
         "playoff": {
-          "losses": 0,
-          "ties": 0,
+          "losses": 1,
+          "ties": 1,
           "wins": 0
         },
-        "pointsAgainst": 1271.08,
-        "pointsFor": 1222.56,
-        "ties": 0,
+        "pointsAgainst": 1393.92,
+        "pointsFor": 1325.96,
+        "ties": 1,
         "wins": 5
       },
       "charlie-stoksik": {
@@ -1434,14 +1479,14 @@
         "wins": 4
       },
       "isaac-edejer": {
-        "losses": 4,
+        "losses": 5,
         "playoff": {
-          "losses": 1,
+          "losses": 2,
           "ties": 0,
           "wins": 0
         },
-        "pointsAgainst": 512.8,
-        "pointsFor": 374.82,
+        "pointsAgainst": 669.66,
+        "pointsFor": 492,
         "ties": 0,
         "wins": 0
       },
@@ -1506,7 +1551,7 @@
         "wins": 4
       }
     },
-    "winPct": 0.3684,
+    "winPct": 0.3622,
     "wins": 35,
     "worstFinish": 10
   },
@@ -1663,28 +1708,33 @@
     "worstFinish": 9
   },
   {
-    "averageFinish": 8,
-    "bestFinish": 8,
+    "averageFinish": 4,
+    "bestFinish": 0,
     "championships": 0,
     "finishes": [
       {
         "place": 8,
         "season": 2025,
         "seed": 9
+      },
+      {
+        "place": 0,
+        "season": 2026,
+        "seed": 3
       }
     ],
     "lastPlaces": 0,
     "losses": 15,
     "ownerSlug": "isaac-edejer",
-    "playoffAppearances": 0,
-    "pointsAgainst": 3564.96,
-    "pointsAgainstPerGame": 115,
-    "pointsFor": 3333,
-    "pointsForPerGame": 107.52,
+    "playoffAppearances": 1,
+    "pointsAgainst": 3775.82,
+    "pointsAgainstPerGame": 111.05,
+    "pointsFor": 3602.56,
+    "pointsForPerGame": 105.96,
     "runnerUps": 0,
-    "seasonsPlayed": 1,
+    "seasonsPlayed": 2,
     "thirdPlaces": 0,
-    "ties": 0,
+    "ties": 1,
     "vs": {
       "brendon-ng": {
         "losses": 2,
@@ -1702,12 +1752,12 @@
         "losses": 1,
         "playoff": {
           "losses": 0,
-          "ties": 0,
+          "ties": 1,
           "wins": 1
         },
         "pointsAgainst": 397.96,
         "pointsFor": 411.22,
-        "ties": 0,
+        "ties": 1,
         "wins": 3
       },
       "diana-gonzalez": {
@@ -1715,12 +1765,12 @@
         "playoff": {
           "losses": 0,
           "ties": 0,
-          "wins": 1
+          "wins": 2
         },
-        "pointsAgainst": 374.82,
-        "pointsFor": 512.8,
+        "pointsAgainst": 492,
+        "pointsFor": 669.66,
         "ties": 0,
-        "wins": 4
+        "wins": 5
       },
       "eric-wong": {
         "losses": 0,
@@ -1787,16 +1837,16 @@
         "playoff": {
           "losses": 0,
           "ties": 0,
-          "wins": 0
+          "wins": 1
         },
-        "pointsAgainst": 350.44,
-        "pointsFor": 281.48,
+        "pointsAgainst": 444.12,
+        "pointsFor": 394.18,
         "ties": 0,
-        "wins": 1
+        "wins": 2
       }
     },
-    "winPct": 0.5161,
-    "wins": 16,
+    "winPct": 0.5441,
+    "wins": 18,
     "worstFinish": 8
   }
 ]
