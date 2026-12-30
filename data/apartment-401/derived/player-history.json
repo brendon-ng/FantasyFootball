@@ -4787,6 +4787,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 14
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "eric-wong",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798592294342,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 17
     }
   ],
   "3164": [
@@ -25131,6 +25143,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 15
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "eric-wong",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798620044137,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 17
     }
   ],
   "9480": [
@@ -30487,6 +30511,20 @@
       "week": 0
     }
   ],
+  "12482": [
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "isaac-edejer",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798620044137,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 17
+    }
+  ],
   "12484": [
     {
       "action": "draft",
@@ -32025,6 +32063,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 15
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "isaac-edejer",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798620044137,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 17
     }
   ],
   "13330": [
@@ -35969,6 +36019,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 16
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "eric-wong",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798620044137,
+      "toSlug": null,
+      "type": "waiver",
+      "week": 17
     }
   ],
   "KC": [

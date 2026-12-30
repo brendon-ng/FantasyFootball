@@ -3329,24 +3329,6 @@
     },
     {
       "faab": 0,
-      "id": "d5e7ebd3-5b78-49e6-8538-8ffe2bf49b88",
-      "items": [
-        {
-          "fromSlug": null,
-          "playerId": "2505",
-          "toSlug": "jivan-gubbi"
-        }
-      ],
-      "kind": "waiver",
-      "ownerSlugs": [
-        "jivan-gubbi"
-      ],
-      "timestamp": 1794384310028,
-      "vetoed": false,
-      "week": 10
-    },
-    {
-      "faab": 0,
       "id": "a66e673b-abbf-4766-ae77-3f9eb5e8f9cb",
       "items": [
         {
@@ -3363,6 +3345,24 @@
       "kind": "waiver",
       "ownerSlugs": [
         "sam-ellison"
+      ],
+      "timestamp": 1794384310028,
+      "vetoed": false,
+      "week": 10
+    },
+    {
+      "faab": 0,
+      "id": "d5e7ebd3-5b78-49e6-8538-8ffe2bf49b88",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "2505",
+          "toSlug": "jivan-gubbi"
+        }
+      ],
+      "kind": "waiver",
+      "ownerSlugs": [
+        "jivan-gubbi"
       ],
       "timestamp": 1794384310028,
       "vetoed": false,
@@ -3552,22 +3552,22 @@
     },
     {
       "faab": 0,
-      "id": "e7ba899a-7383-4c1e-b26e-388fbf198fa0",
+      "id": "ce63a9d6-a710-46b4-8aae-79d58be068c8",
       "items": [
         {
           "fromSlug": null,
-          "playerId": "9500",
-          "toSlug": "diana-gonzalez"
+          "playerId": "KC",
+          "toSlug": "brendon-ng"
         },
         {
-          "fromSlug": "diana-gonzalez",
-          "playerId": "espn-4427728",
+          "fromSlug": "brendon-ng",
+          "playerId": "LAR",
           "toSlug": null
         }
       ],
       "kind": "waiver",
       "ownerSlugs": [
-        "diana-gonzalez"
+        "brendon-ng"
       ],
       "timestamp": 1794989112048,
       "vetoed": false,
@@ -3598,22 +3598,22 @@
     },
     {
       "faab": 0,
-      "id": "ce63a9d6-a710-46b4-8aae-79d58be068c8",
+      "id": "e7ba899a-7383-4c1e-b26e-388fbf198fa0",
       "items": [
         {
           "fromSlug": null,
-          "playerId": "KC",
-          "toSlug": "brendon-ng"
+          "playerId": "9500",
+          "toSlug": "diana-gonzalez"
         },
         {
-          "fromSlug": "brendon-ng",
-          "playerId": "LAR",
+          "fromSlug": "diana-gonzalez",
+          "playerId": "espn-4427728",
           "toSlug": null
         }
       ],
       "kind": "waiver",
       "ownerSlugs": [
-        "brendon-ng"
+        "diana-gonzalez"
       ],
       "timestamp": 1794989112048,
       "vetoed": false,
@@ -4207,29 +4207,6 @@
     },
     {
       "faab": 0,
-      "id": "525406c3-a12b-43c9-bc45-39fab442ba00",
-      "items": [
-        {
-          "fromSlug": null,
-          "playerId": "TB",
-          "toSlug": "eric-wong"
-        },
-        {
-          "fromSlug": "eric-wong",
-          "playerId": "WAS",
-          "toSlug": null
-        }
-      ],
-      "kind": "waiver",
-      "ownerSlugs": [
-        "eric-wong"
-      ],
-      "timestamp": 1796202532855,
-      "vetoed": false,
-      "week": 13
-    },
-    {
-      "faab": 0,
       "id": "73c35c3c-b701-4f0c-bb07-eae52f47712b",
       "items": [
         {
@@ -4269,6 +4246,29 @@
       "kind": "waiver",
       "ownerSlugs": [
         "isaac-edejer"
+      ],
+      "timestamp": 1796202532855,
+      "vetoed": false,
+      "week": 13
+    },
+    {
+      "faab": 0,
+      "id": "525406c3-a12b-43c9-bc45-39fab442ba00",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "TB",
+          "toSlug": "eric-wong"
+        },
+        {
+          "fromSlug": "eric-wong",
+          "playerId": "WAS",
+          "toSlug": null
+        }
+      ],
+      "kind": "waiver",
+      "ownerSlugs": [
+        "eric-wong"
       ],
       "timestamp": 1796202532855,
       "vetoed": false,
@@ -5488,6 +5488,70 @@
       "timestamp": 1798233253860,
       "vetoed": false,
       "week": 16
+    },
+    {
+      "faab": 0,
+      "id": "9f10191e-0892-42ac-b747-974df230c00a",
+      "items": [
+        {
+          "fromSlug": "eric-wong",
+          "playerId": "3163",
+          "toSlug": null
+        }
+      ],
+      "kind": "drop",
+      "ownerSlugs": [
+        "eric-wong"
+      ],
+      "timestamp": 1798592294342,
+      "vetoed": false,
+      "week": 17
+    },
+    {
+      "faab": 0,
+      "id": "b1bb60e8-4f63-49ab-956c-d37fff2a0ca4",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "JAX",
+          "toSlug": "eric-wong"
+        },
+        {
+          "fromSlug": "eric-wong",
+          "playerId": "9229",
+          "toSlug": null
+        }
+      ],
+      "kind": "waiver",
+      "ownerSlugs": [
+        "eric-wong"
+      ],
+      "timestamp": 1798620044137,
+      "vetoed": false,
+      "week": 17
+    },
+    {
+      "faab": 0,
+      "id": "b8ff313c-89c3-4acf-8620-45e746a4a704",
+      "items": [
+        {
+          "fromSlug": null,
+          "playerId": "12482",
+          "toSlug": "isaac-edejer"
+        },
+        {
+          "fromSlug": "isaac-edejer",
+          "playerId": "13317",
+          "toSlug": null
+        }
+      ],
+      "kind": "waiver",
+      "ownerSlugs": [
+        "isaac-edejer"
+      ],
+      "timestamp": 1798620044137,
+      "vetoed": false,
+      "week": 17
     }
   ]
 }
