@@ -13620,6 +13620,18 @@
       "toSlug": null,
       "type": "draft",
       "week": 0
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "charlie-stoksik",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798667000155,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 17
     }
   ],
   "5906": [
@@ -28686,6 +28698,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "charlie-stoksik",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798667000155,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 17
     }
   ],
   "11581": [

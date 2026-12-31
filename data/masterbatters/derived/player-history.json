@@ -9056,6 +9056,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 15
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "kate-olson",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798646661917,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 17
     }
   ],
   "8155": [
@@ -18963,6 +18975,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 13
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "kate-olson",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798646661917,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 17
     }
   ],
   "13305": [
