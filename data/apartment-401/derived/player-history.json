@@ -23625,6 +23625,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 16
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "sam-ellison",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798765656918,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 17
     }
   ],
   "8155": [
@@ -30108,6 +30120,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 8
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "sam-ellison",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798765656918,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 17
     }
   ],
   "11729": [
@@ -32281,6 +32305,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 14
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "eric-wong",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798761917534,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 17
     }
   ],
   "13417": [
@@ -39821,6 +39857,18 @@
       "toSlug": null,
       "type": "waiver",
       "week": 13
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "eric-wong",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798761917534,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 17
     }
   ],
   "TEN": [

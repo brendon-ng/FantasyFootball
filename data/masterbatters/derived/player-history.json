@@ -12475,6 +12475,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 16
+    },
+    {
+      "action": "drop",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "lindsey-freeze",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798764647962,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 17
     }
   ],
   "11439": [
@@ -14921,6 +14933,18 @@
       "toSlug": null,
       "type": "free_agent",
       "week": 16
+    },
+    {
+      "action": "add",
+      "faabSpent": null,
+      "fromSlug": null,
+      "ownerSlug": "robbie-goodman",
+      "preseason": false,
+      "season": 2026,
+      "timestamp": 1798769461462,
+      "toSlug": null,
+      "type": "free_agent",
+      "week": 17
     }
   ],
   "11729": [
